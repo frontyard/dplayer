@@ -1,0 +1,146 @@
+# Dux Player
+
+A lightweight audio/video player built on **libmpv** with a **Quickshell/QML**
+interface. It follows the Dux Modular Shell design language — including live
+DMS/matugen theming — and exposes a standard **MPRIS** interface, so it works
+with DankMaterialShell as well as any Linux desktop.
+
+## Architecture
+
+```
+        ┌──────────────┐   unix socket   ┌────────────────────────┐
+        │  qs (QML UI) │◄── JSON lines ─►│  dplayer daemon (Go)   │
+        │  MpvItem     │  req/rep + pub/ │  IPC + MPRIS + state   │
+        │  (libmpv GL) │  sub topics     │                        │
+        └──────────────┘                 └────────────────────────┘
+               ▲                                  ▲
+               │ QML2_IMPORT_PATH                 │ org.mpris.MediaPlayer2.dplayer
+     qml-plugin/libdplayer.so         playerctl / DMS media widget / desktop
+```
+
+- **`qml-plugin/`** — C++ Qt plugin exposing `MpvItem`, a
+  `QQuickFramebufferObject` driven by the mpv render API. Hardware decoding is
+  enabled via `hwdec=auto` (mpv picks a zero-copy interop mode like
+  vaapi/dmabuf-wayland, falling back to copy/software where unavailable);
+  override with `DPLAYER_HWDEC` (`auto`, `vaapi`, `no`, ...). Loaded into `qs` through
+  `QML2_IMPORT_PATH`.
+- **`core/`** — Go daemon (`dplayer`). Supervises the `qs` UI process, serves
+  a JSON-lines IPC socket in `$XDG_RUNTIME_DIR`, owns the MPRIS name, and
+  relays commands (`player.cmd` events to the UI) and state
+  (`player.report`/`player` topic back). The UI runs on the bundled
+  `libdux-qt-base` Quickshell runtime when present (packaged builds), or on
+  a system `qs` from PATH as fallback (`--qs-child` forces the fallback).
+- **`quickshell/`** — the QML UI. Uses `dux-qml-common` (DCommon widgets,
+  `DCommon -> ../dux-qml-common/DCommon` symlink) plus a trimmed copy of the
+  dux-files `Common/` theme layer, which auto-loads
+  `~/.cache/dms/dms-colors.json` when DMS is present.
+## Building
+
+Requirements: Go ≥ 1.27 (older toolchains auto-download it), Qt6 base +
+declarative dev packages, libmpv dev headers, `moc`.
+
+```sh
+make            # dev build: core/bin/dplayer (needs -c) + qml plugin
+make release    # embeds the QML tree into the binary (-tags withshell)
+sudo make install           # PREFIX=/usr/local by default
+make install PREFIX=$HOME/.local
+```
+
+`make release` first runs `shell-embed`: `tar -h` copies `quickshell/` into
+`core/internal/shellembed/dist`, dereferencing the `DCommon` symlink since
+`go:embed` rejects symlinks.
+
+### Distro packages
+
+```sh
+make package-deb     # .deb  (needs dpkg-dev, on Debian/Ubuntu)
+make package-rpm     # .rpm  (needs rpm-build, on Fedora)
+make package-arch    # .pkg.tar.zst (needs makepkg, on Arch)
+```
+
+Artifacts land in `build/`. Each builds `dplayer`, the QML plugin and a
+bundled copy of `libdux-qt-base.so.0` (the Quickshell runtime compiled as a
+shared library, from `packaging/build-qtbase.sh`, pinned via
+`QTBASE_VERSION`), and installs to `/usr`. Fedora additionally uses
+`%{_libdir}` for the plugin (`/usr/lib64/dplayer/qml`); the runtime always
+lands in `/usr/lib/dplayer/` because the daemon's locator probes
+`<exe>/../lib/<exe>` literally.
+
+Since the runtime is bundled, **installed packages need no quickshell
+binary** — Qt6/mpv are the only distro deps. Building the runtime pulls
+private Qt headers and must match the target's Qt release, which is why
+each package build compiles it inside its own distro container. Dev builds
+straight from the repo still use `qs` from PATH (or `DPLAYER_QS_CHILD=1`
+on packaged installs).
+
+CI (`.github/workflows/ci.yml`) builds all three packages in matching
+containers on every push/PR, and attaches them to a GitHub release when a
+`v*` tag is pushed.
+
+## Running
+
+```sh
+dplayer video.mp4            # open in the running instance (cold-starts it)
+dplayer run                  # foreground daemon + UI
+dplayer run -d               # daemonized
+dplayer -c quickshell run    # dev: QML straight from the repo (hot-reloadable)
+dplayer status               # last reported state (incl. hwdecCurrent)
+dplayer status -w            # stream state changes
+dplayer ipc player.seek offset=-30
+dplayer open --append a.mp3 b.mp3
+```
+
+Player keys (mpv-style): `space`/`k` play-pause, `←→` ±5 s (`shift` ±1 s),
+`↑↓` ±60 s, `wheel`/`m` volume/mute, `f` fullscreen, `l` loop, `b` playlist,
+`a` aspect cycle (original/16:9/4:3/2.35:1/stretch), `+`/`-`/`0` zoom/reset,
+`ctrl`+`wheel` zoom, `,`/`.` frame step, `[`/`]` speed, `o` open file dialog,
+`q` quit, `esc` leave fullscreen / close panels / hide window. The fit button resizes the
+window to the video aspect (floating) or crop-fills (tiled). Drag-and-drop of
+files/URLs onto the window replaces the playlist with the dropped items.
+
+### niri
+
+On niri the window opens tiled by default — tiled windows are compositor-sized
+so client resizes are ignored and "fit to video" falls back to crop-fill.
+`assets/niri.kdl` ships a ready rule (`open-floating` for `co.frontyard.player`);
+`make install` drops it at `$(PREFIX)/share/dplayer/niri.kdl`. Include it from
+`config.kdl`, copy it into `windows.kdl`, or add the same rule through
+DMS Settings → Window Rules — niri live-reloads config, no restart needed.
+
+## IPC
+
+Socket: `$XDG_RUNTIME_DIR/dplayer-<pid>.sock` — JSON lines
+`{"id","method","params"}` → `{"id","result"|"error"}`; events arrive as
+`{"event": topic, "data": ...}` after `{"method":"subscribe"}`.
+
+| method | params | topic/data |
+|---|---|---|
+| `player.open` | `urls`, `append` | → `player.cmd` `{action:"open",...}` |
+| `player.play/pause/toggle/stop/next/previous/quit` | — | → `player.cmd` |
+| `player.seek` / `player.seekTo` / `player.setPosition` | `offset` / `position` | → `player.cmd` |
+| `player.volume` `player.mute` `player.speed` `player.loop` `player.shuffle` | `value` / `mode` | → `player.cmd` |
+| `player.command` | `args:[...]` raw mpv cmd | → `player.cmd` |
+| `player.report` | full snapshot | → `player` topic broadcast |
+| `player.status` | — | returns snapshot |
+| `ui.show` | — | → `ui` topic |
+| `system.colorScheme.get` | — | portal color-scheme |
+| `app.quit`, `version`, `describe`, `ping` | — | — |
+
+MPRIS: `org.mpris.MediaPlayer2.dplayer` (PlaybackStatus, LoopStatus, Rate,
+Shuffle, Volume, Position, Metadata, Seeked, OpenUri, Raise/Quit).
+
+## DMS integration
+
+The UI theme follows `~/.cache/dms/dms-colors.json` automatically when DMS is
+running, and the MPRIS interface means DMS's built-in media widget controls
+the player out of the box — no extra plugin needed.
+
+## Layout
+
+```
+core/           Go daemon (cmd/dplayer, internal/{app,ipc,mpris,state,shellembed,tray})
+qml-plugin/     C++ MpvItem plugin → build/qml/DuxPlayer/libdplayer.so
+quickshell/     QML UI (shell.qml, Common/ theme, Modules/, Services/, DCommon→)
+assets/         .desktop, icon, AppStream metainfo, D-Bus activation service,
+                niri rule, KDE servicemenu
+```

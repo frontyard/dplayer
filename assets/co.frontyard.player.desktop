@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Dux Player
+GenericName=Media Player
+Comment=Play audio and video files
+Exec=dplayer %U
+Icon=co.frontyard.player
+Type=Application
+Terminal=false
+Categories=AudioVideo;Audio;Video;Player;Qt;
+Keywords=media;video;audio;player;mpv;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/mpeg;video/quicktime;video/x-ms-wmv;video/x-flv;video/3gpp;video/mp2t;audio/mpeg;audio/mp4;audio/ogg;audio/flac;audio/wav;audio/x-wav;audio/x-m4a;audio/aac;audio/webm;audio/opus;application/ogg;audio/x-mpegurl;application/vnd.apple.mpegurl;
+StartupNotify=true
+StartupWMClass=co.frontyard.player
+X-DBUS-StartupType=Multi
+X-DBUS-ServiceName=org.mpris.MediaPlayer2.dplayer

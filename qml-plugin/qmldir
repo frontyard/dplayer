@@ -1,0 +1,4 @@
+module DuxPlayer
+plugin dplayer
+classname DuxPlayerPlugin
+typeinfo plugins.qmltypes

@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to dplayer are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- mpv-backed audio/video playback through a C++ `MpvItem` Quickshell plugin
+- Playlist panel with shuffle (mpv `playlist-shuffle`), loop modes and seek
+- Controls bar: play/pause, previous/next, scrubber, volume, speed, loop,
+  shuffle, file-open and view controls
+- View controls: aspect-ratio cycle (original/16:9/4:3/2.35:1/stretch),
+  continuous zoom (keys, Ctrl+wheel, buttons), fit-to-video window resize
+  with crop-fill fallback for tiled windows, auto-fit on file load
+- Info panel with media metadata/codec stats
+- File open dialog (`o`/`Ctrl+O`), drag & drop of files/URLs onto the window
+- Bidirectional volume sync with the system mixer (`ao-volume` polling on
+  `ao=pulse`)
+- MPRIS (`org.mpris.MediaPlayer2.dplayer`) with D-Bus activation service
+- System tray (StatusNotifierItem + dbusmenu): show/hide, play/pause,
+  previous/next, quit; close-to-tray; icon shipped as real `IconPixmap`
+  pixels so it works without the icon theme installed
+- Desktop integration: freedesktop entry with MimeType, KDE servicemenu
+  (Play with / Enqueue in), DMS-compatible styling via dux-qml-common
+- IPC CLI: `dplayer open|status|ipc` for scripting and the DMS plugin
+- Bundled `libdux-qt-base` Quickshell runtime in all packages — installed
+  builds need no external `qs` and run the UI inside the `dplayer` binary;
+  `dplayer run --qs-child` falls back to a system quickshell
+- Packaging: `.deb`, `.rpm` and Arch `PKGBUILD` builds driven by
+  `make package-{deb,rpm,arch}`, plus a shipped `niri.kdl` window-rule snippet
+- GitHub CI: per-distro container package builds, gofmt/vet/build check,
+  release-on-tag
+
+[Unreleased]: https://github.com/frontyard/dplayer/commits/main

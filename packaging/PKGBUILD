@@ -1,0 +1,39 @@
+# Maintainer: Dux Labs <noreply@duxlabs.dev>
+# build-arch.sh regenerates pkgver from the git tag/snapshot before invoking
+# makepkg, so the pkgver line below is only a fallback for manual use.
+pkgname=dplayer
+pkgver=0.0.0
+pkgrel=1
+pkgdesc="mpv-based media player with a Quickshell UI"
+arch=('x86_64')
+url="https://github.com/frontyard/dplayer"
+# FIXME: project has no LICENSE file yet — update when one is added.
+license=('custom')
+# qt6-wayland/svg + libxkbcommon are the bundled Quickshell runtime's
+# needs (qt6-svg is a dlopen'd plugin: icons/images won't render without it)
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv'
+         'libxkbcommon' 'wayland' 'glibc')
+makedepends=('go>=1.21' 'git' 'make' 'gcc' 'pkgconf' 'cmake' 'ninja'
+             'cli11' 'spirv-tools' 'qt6-shadertools' 'libdrm'
+             'wayland-protocols')
+source=("dplayer-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "dplayer-$pkgver"
+  export GOTOOLCHAIN=auto
+  make release plugin VERSION="$pkgver"
+  # bundled Quickshell runtime — clones+builds dux-qt-base
+  QTBASE_WORKDIR="$srcdir/qtbase-work" \
+    packaging/build-qtbase.sh "$srcdir/qtbase-root"
+}
+
+package() {
+  cd "dplayer-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+  # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dplayer
+  mkdir -p "$pkgdir"/usr/lib/dplayer
+  cp -a "$srcdir/qtbase-root/usr/lib/dplayer/." "$pkgdir"/usr/lib/dplayer/
+  rm -f "$pkgdir"/usr/share/applications/mimeinfo.cache \
+        "$pkgdir"/usr/share/icons/hicolor/icon-theme.cache
+}

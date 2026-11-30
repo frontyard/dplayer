@@ -1,0 +1,15 @@
+// dplayer niri integration.
+//
+// Floats the player window so "fit to video" can resize it — tiled windows
+// are compositor-sized and ignore client resize requests (the button then
+// falls back to crop-fill zoom instead).
+//
+// Install: copy this block into ~/.config/niri/windows.kdl
+//   or add `include "/usr/share/dplayer/niri.kdl"` to config.kdl.
+// On DankMaterialShell, add the same rule via Settings -> Window Rules.
+// niri live-reloads config.kdl; no restart needed.
+
+window-rule {
+    match app-id="co.frontyard.player"
+    open-floating true
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>co.frontyard.player</id>
+  <name>Dux Player</name>
+  <summary>Play audio and video files</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer>
+    <name>Dux Labs</name>
+  </developer>
+  <description>
+    <p>
+      Dux Player is a lightweight audio/video player built on libmpv with a
+      Quickshell QML interface. It follows the Dux Modular Shell design
+      language and exposes a standard MPRIS interface, so it integrates with
+      DankMaterialShell as well as any Linux desktop.
+    </p>
+  </description>
+  <launchable type="desktop-id">co.frontyard.player.desktop</launchable>
+  <provides>
+    <mediatype>video/mp4</mediatype>
+    <mediatype>video/x-matroska</mediatype>
+    <mediatype>video/webm</mediatype>
+    <mediatype>audio/mpeg</mediatype>
+    <mediatype>audio/flac</mediatype>
+    <mediatype>audio/ogg</mediatype>
+  </provides>
+</component>

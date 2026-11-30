@@ -1,0 +1,102 @@
+name: Release
+
+# Manual release flow: pick patch/minor/major or type an explicit tag.
+# Computes the next version, folds CHANGELOG's Unreleased section into a
+# dated release section, commits, tags and pushes — the tag push then runs
+# ci.yml's package builds and creates the GitHub release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (ignored when 'tag' is given)
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      tag:
+        description: Explicit tag, e.g. v1.4.0 (overrides bump)
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need full history + tags to compute the bump
+
+      - name: Compute version
+        id: ver
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag }}"
+          prev=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          if [ -n "$tag" ]; then
+            case "$tag" in v*) ;; *) tag="v$tag" ;; esac
+          else
+            nums="${prev#v}"
+            IFS=. read -r major minor patch <<< "${nums:-0.0.0}"
+            : "${major:=0}" "${minor:=0}" "${patch:=0}"
+            case "${{ inputs.bump }}" in
+              major) major=$((major + 1)); minor=0; patch=0 ;;
+              minor) minor=$((minor + 1)); patch=0 ;;
+              patch) patch=$((patch + 1)) ;;
+            esac
+            tag="v$major.$minor.$patch"
+          fi
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "tag $tag already exists" >&2
+            exit 1
+          fi
+          echo "new=$tag" >> "$GITHUB_OUTPUT"
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag (previous: ${prev:-none})"
+
+      - name: Fold CHANGELOG Unreleased into version section
+        run: |
+          python3 - "${{ steps.ver.outputs.new }}" "$(date +%F)" "${{ steps.ver.outputs.prev }}" <<'EOF'
+          import re, sys
+          new, date, prev = sys.argv[1], sys.argv[2], sys.argv[3]
+          ver = new.lstrip('v')
+          path = 'CHANGELOG.md'
+          text = open(path).read()
+
+          # section ends at next ## heading or at the link-def block
+          m = re.search(r'## \[Unreleased\][ \t]*\n(.*?)(?=\n## |\n\[|\Z)', text, re.S)
+          if not m or not m.group(1).strip():
+              print('Unreleased section is empty — leaving CHANGELOG untouched')
+              sys.exit(0)
+
+          body = m.group(1).strip()
+          text = text[:m.start()] + f'## [Unreleased]\n\n## [{ver}] - {date}\n\n{body}\n' + text[m.end():]
+
+          # rewrite the link-def block: Unreleased compares new...HEAD, and
+          # the new version links to its diff (or the tag when it is the first)
+          links = f'[Unreleased]: https://github.com/frontyard/dplayer/compare/{new}...HEAD\n'
+          if prev:
+              links += f'[{ver}]: https://github.com/frontyard/dplayer/compare/{prev}...{new}'
+          else:
+              links += f'[{ver}]: https://github.com/frontyard/dplayer/releases/tag/{new}'
+          # keep older version links that already exist
+          existing = re.findall(r'^(\[[0-9][^\]]*\]: .*)$', text, re.M)
+          if existing:
+              links += '\n' + '\n'.join(existing)
+          text = re.sub(r'\n\[Unreleased\]:.*$', '', text, flags=re.S).rstrip() + '\n\n' + links + '\n'
+          open(path, 'w').write(text)
+          EOF
+
+      - name: Commit release notes, tag and push
+        env:
+          TAG: ${{ steps.ver.outputs.new }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "chore: release $TAG" || echo "CHANGELOG unchanged — tagging current commit"
+          git tag "$TAG"
+          git push origin "HEAD:${{ github.ref_name }}"
+          git push origin "refs/tags/$TAG"
