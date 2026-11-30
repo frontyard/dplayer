@@ -47,12 +47,17 @@ jobs:
       # this git describe fails and go build dies on VCS stamping
       - run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install build deps
+        # dux-qt-base's wayland background_effect needs ext-background-effect-v1
+        # (wayland-protocols >= 1.45); trixie ships 1.44, backports has 1.47
         run: |
+          printf 'Types: deb\nURIs: http://deb.debian.org/debian\nSuites: trixie-backports\nComponents: main\n' \
+            > /etc/apt/sources.list.d/trixie-backports.sources
+          apt-get update
           apt-get install -y --no-install-recommends \
             golang-go make g++ pkg-config dpkg-dev \
             qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpv-dev \
             cmake ninja-build libcli11-dev spirv-tools libdrm-dev \
-            libxkbcommon-dev libwayland-dev wayland-protocols \
+            libxkbcommon-dev libwayland-dev wayland-protocols/trixie-backports \
             qt6-base-private-dev qt6-declarative-private-dev \
             qt6-wayland-dev qt6-wayland-private-dev qt6-shadertools-dev \
             libgbm-dev libegl-dev libvulkan-dev libunwind-dev
