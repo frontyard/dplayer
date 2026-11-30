@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-30
+
 ### Added
 
 - mpv-backed audio/video playback through a C++ `MpvItem` Quickshell plugin
@@ -36,4 +38,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   builds on tag pushes and manual runs; manual release workflow
   (bump → CHANGELOG → tag → build → GitHub release)
 
-[Unreleased]: https://github.com/frontyard/dplayer/commits/main
+[Unreleased]: https://github.com/frontyard/dplayer/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/frontyard/dplayer/releases/tag/v0.1.0
