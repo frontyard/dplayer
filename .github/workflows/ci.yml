@@ -54,7 +54,7 @@ jobs:
             cmake ninja-build libcli11-dev spirv-tools libdrm-dev \
             libxkbcommon-dev libwayland-dev wayland-protocols \
             qt6-base-private-dev qt6-declarative-private-dev \
-            qt6-wayland-dev qt6-shadertools-dev libcpptrace-dev
+            qt6-wayland-dev qt6-shadertools-dev libunwind-dev
       - name: Build .deb
         # distro go bootstraps the go1.27 toolchain required by go.mod
         run: GOTOOLCHAIN=auto make package-deb
@@ -81,7 +81,7 @@ jobs:
             libdrm-devel libxkbcommon-devel wayland-devel \
             wayland-protocols-devel qt6-qtbase-private-devel \
             qt6-qtdeclarative-private-devel qt6-qtwayland-devel \
-            qt6-qtshadertools-devel cpptrace-devel
+            qt6-qtshadertools-devel libunwind-devel
       - name: Build .rpm
         run: GOTOOLCHAIN=auto make package-rpm
       - uses: actions/upload-artifact@v4
@@ -106,7 +106,7 @@ jobs:
         run: |
           pacman -S --noconfirm --needed go base-devel qt6-base qt6-declarative mpv ca-certificates \
             cmake ninja cli11 spirv-tools qt6-wayland qt6-shadertools \
-            libdrm libxkbcommon wayland-protocols cpptrace
+            libdrm libxkbcommon wayland-protocols libunwind
       - name: Build pacman package
         # makepkg refuses root; build-arch.sh re-runs it as 'builder'
         run: GOTOOLCHAIN=auto make package-arch

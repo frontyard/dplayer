@@ -19,7 +19,7 @@ BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel
 BuildRequires:  cmake ninja-build
 BuildRequires:  qt6-qtbase-private-devel qt6-qtdeclarative-private-devel
 BuildRequires:  qt6-qtwayland-devel
-BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel cpptrace-devel
+BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel libunwind-devel
 BuildRequires:  libdrm-devel libxkbcommon-devel wayland-devel wayland-protocols-devel
 # SVG icons/images render only with the qt6-svg plugin (dlopen'd at
 # runtime, so shlibdeps can't see it) — weak dep, safe to drop.

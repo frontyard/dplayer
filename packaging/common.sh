@@ -34,12 +34,14 @@ resolve_version() {
 # Packs the whole checkout (incl. the dux-qml-common submodule working tree)
 # as a pristine source tarball that unpacks into <dirname>/.
 make_src_tarball() {
+    # The transform anchors on "./" because it also rewrites symlink targets —
+    # "^." alone would mangle "../dux-qml-common/DCommon" into a dangling link.
     tar --exclude-vcs \
         --exclude='./build' \
         --exclude='./.history' \
         --exclude='./core/bin' \
         --exclude='./core/internal/shellembed/dist' \
         --exclude='./qml-plugin/build' \
-        --transform "s,^\.,$2," \
+        --transform "s,^\./,$2/," \
         -czf "$1" -C . .
 }

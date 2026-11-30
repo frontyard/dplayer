@@ -12,9 +12,10 @@
 #
 # Needs: git cmake ninja + qt6{base,declarative,wayland,shadertools} dev
 # incl. private headers, cli11, spirv-tools, libdrm, libxkbcommon,
-# wayland-protocols. The library links private Qt APIs and must be built
-# against the same Qt release it runs with — always build inside the
-# target distro (this is why the CI package jobs build it per-container).
+# wayland-protocols, libunwind (for vendored cpptrace). The library links
+# private Qt APIs and must be built against the same Qt release it runs
+# with — always build inside the target distro (this is why the CI
+# package jobs build it per-container).
 set -eu
 
 HERE=$(CDPATH='' cd -- "$(dirname "$0")" && pwd)
@@ -29,12 +30,15 @@ echo "qtbase: building dux-qt-base $QTBASE_VERSION"
 src="$WORK/src"
 git clone --depth 1 --branch "$QTBASE_VERSION" \
     https://github.com/duxlabs-dev/dux-qt-base "$src"
+# VENDOR_CPPTRACE: cpptrace is only packaged on some distros; vendoring
+# keeps the build uniform and links it statically into the crash handler.
 cmake -S "$src" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DGIT_REVISION="$QTBASE_VERSION" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
-    -DDISTRIBUTOR="dplayer package"
+    -DDISTRIBUTOR="dplayer package" \
+    -DVENDOR_CPPTRACE=ON
 cmake --build "$WORK/build"
 DESTDIR="$WORK/dest" cmake --install "$WORK/build" >/dev/null
 

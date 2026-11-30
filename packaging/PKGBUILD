@@ -9,13 +9,14 @@ arch=('x86_64')
 url="https://github.com/frontyard/dplayer"
 # FIXME: project has no LICENSE file yet — update when one is added.
 license=('custom')
-# qt6-wayland/svg + libxkbcommon are the bundled Quickshell runtime's
-# needs (qt6-svg is a dlopen'd plugin: icons/images won't render without it)
+# qt6-wayland/svg + libxkbcommon/libunwind are the bundled Quickshell
+# runtime's needs (qt6-svg is a dlopen'd plugin: icons/images won't render
+# without it; libunwind backs the vendored cpptrace crash handler)
 depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv'
-         'libxkbcommon' 'wayland' 'glibc')
+         'libxkbcommon' 'wayland' 'libunwind' 'glibc')
 makedepends=('go>=1.21' 'git' 'make' 'gcc' 'pkgconf' 'cmake' 'ninja'
              'cli11' 'spirv-tools' 'qt6-shadertools' 'libdrm'
-             'wayland-protocols' 'cpptrace')
+             'wayland-protocols' 'libunwind')
 source=("dplayer-$pkgver.tar.gz")
 sha256sums=('SKIP')
 
