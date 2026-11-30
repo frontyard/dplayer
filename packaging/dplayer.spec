@@ -18,8 +18,8 @@ BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel
 # libdux-qt-base (bundled Quickshell runtime) build deps
 BuildRequires:  cmake ninja-build
 BuildRequires:  qt6-qtbase-private-devel qt6-qtdeclarative-private-devel
-BuildRequires:  qt6-qtwayland-devel qt6-qtwayland-private-devel
-BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel
+BuildRequires:  qt6-qtwayland-devel
+BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel cpptrace-devel
 BuildRequires:  libdrm-devel libxkbcommon-devel wayland-devel wayland-protocols-devel
 # SVG icons/images render only with the qt6-svg plugin (dlopen'd at
 # runtime, so shlibdeps can't see it) — weak dep, safe to drop.
@@ -61,5 +61,5 @@ rm -f %{buildroot}%{_datadir}/applications/mimeinfo.cache \
 %{_datadir}/dbus-1/services/org.mpris.MediaPlayer2.dplayer.service
 
 %changelog
-* Thu Jan 01 1970 Dux Labs <noreply@duxlabs.dev> - %{dplayer_version}-%{dplayer_release}
+* @CHANGELOG_DATE@ Dux Labs <noreply@duxlabs.dev> - %{dplayer_version}-%{dplayer_release}
 - Automated package build.

@@ -46,7 +46,7 @@ sudo make install           # PREFIX=/usr/local by default
 make install PREFIX=$HOME/.local
 ```
 
-`make release` first runs `shell-embed`: `tar -h` copies `quickshell/` into
+`make release` first runs `shell-embed`: `cp -aL` copies `quickshell/` into
 `core/internal/shellembed/dist`, dereferencing the `DCommon` symlink since
 `go:embed` rejects symlinks.
 

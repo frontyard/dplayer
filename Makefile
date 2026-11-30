@@ -13,21 +13,23 @@ LDFLAGS := -X main.Version=$(VERSION)
 all: build plugin
 
 # Fast dev build: no embedded UI, run with `dplayer -c quickshell run`.
+# -buildvcs=false: version comes via -X, and package builds run from
+# extracted tarballs inside this tree where VCS stamping fails anyway.
 build:
-	cd core && go build -ldflags '$(LDFLAGS)' -o bin/dplayer ./cmd/dplayer
+	cd core && go build -buildvcs=false -ldflags '$(LDFLAGS)' -o bin/dplayer ./cmd/dplayer
 
 plugin:
 	$(MAKE) -C qml-plugin
 
-# Copy the QML tree into the embed dir. tar -h dereferences the DCommon
+# Copy the QML tree into the embed dir. cp -L dereferences the DCommon
 # symlink into real files because go:embed rejects symlinks.
 shell-embed:
 	rm -rf core/internal/shellembed/dist
 	mkdir -p core/internal/shellembed/dist
-	tar -h -C quickshell -cf - . | tar -xf - -C core/internal/shellembed/dist
+	cp -aL quickshell/. core/internal/shellembed/dist/
 
 release: shell-embed
-	cd core && go build -tags withshell -ldflags '$(LDFLAGS)' -o bin/dplayer ./cmd/dplayer
+	cd core && go build -buildvcs=false -tags withshell -ldflags '$(LDFLAGS)' -o bin/dplayer ./cmd/dplayer
 
 install: release plugin
 	install -Dm755 core/bin/dplayer '$(DESTDIR)$(BINDIR)/dplayer'

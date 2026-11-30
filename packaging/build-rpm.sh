@@ -12,7 +12,8 @@ mkdir -p "$TOP/BUILD" "$TOP/RPMS" "$TOP/SOURCES" "$TOP/SPECS" "$TOP/SRPMS" build
 
 TARBALL="dplayer-$RPMVER.tar.gz"
 make_src_tarball "$TOP/SOURCES/$TARBALL" "dplayer-$RPMVER"
-cp packaging/dplayer.spec "$TOP/SPECS/"
+sed "s/@CHANGELOG_DATE@/$(date '+%a %b %d %Y')/" \
+    packaging/dplayer.spec > "$TOP/SPECS/dplayer.spec"
 
 rpmbuild -bb \
     --define "_topdir $TOP" \

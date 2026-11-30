@@ -15,7 +15,7 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv'
          'libxkbcommon' 'wayland' 'glibc')
 makedepends=('go>=1.21' 'git' 'make' 'gcc' 'pkgconf' 'cmake' 'ninja'
              'cli11' 'spirv-tools' 'qt6-shadertools' 'libdrm'
-             'wayland-protocols')
+             'wayland-protocols' 'cpptrace')
 source=("dplayer-$pkgver.tar.gz")
 sha256sums=('SKIP')
 
