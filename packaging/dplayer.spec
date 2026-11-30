@@ -21,6 +21,7 @@ BuildRequires:  qt6-qtbase-private-devel qt6-qtdeclarative-private-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel libunwind-devel
 BuildRequires:  libdrm-devel libxkbcommon-devel wayland-devel wayland-protocols-devel
+BuildRequires:  mesa-libgbm-devel mesa-libEGL-devel vulkan-headers
 # SVG icons/images render only with the qt6-svg plugin (dlopen'd at
 # runtime, so shlibdeps can't see it) — weak dep, safe to drop.
 Recommends:     qt6-qtsvg

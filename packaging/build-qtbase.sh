@@ -22,7 +22,9 @@ HERE=$(CDPATH='' cd -- "$(dirname "$0")" && pwd)
 . "$HERE/common.sh"
 
 QTBASE_VERSION=${QTBASE_VERSION:-v0.4.75}
-STAGING=$(CDPATH='' cd -- "${1:?usage: build-qtbase.sh <staging-root>}" && pwd)
+STAGING=${1:?usage: build-qtbase.sh <staging-root>}
+mkdir -p "$STAGING"
+STAGING=$(CDPATH='' cd -- "$STAGING" && pwd)
 WORK=${QTBASE_WORKDIR:-$(mktemp -d)}
 trap '[ -n "${QTBASE_WORKDIR:-}" ] || rm -rf "$WORK"' EXIT
 
@@ -32,13 +34,23 @@ git clone --depth 1 --branch "$QTBASE_VERSION" \
     https://github.com/duxlabs-dev/dux-qt-base "$src"
 # VENDOR_CPPTRACE: cpptrace is only packaged on some distros; vendoring
 # keeps the build uniform and links it statically into the crash handler.
+# The SERVICE_*/BLUETOOTH/NETWORK/X11/I3 features are off — dplayer's QML
+# imports only Quickshell/.Wayland/.Io/.Widgets and the daemon does its own
+# MPRIS/tray — so the library stays free of polkit/pipewire/pam/xcb/DBus
+# runtime deps. Everything the wayland UI needs (incl. screencopy and
+# dmabuf render control → gbm/egl/vulkan-headers) stays on.
 cmake -S "$src" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DGIT_REVISION="$QTBASE_VERSION" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DDISTRIBUTOR="dplayer package" \
-    -DVENDOR_CPPTRACE=ON
+    -DVENDOR_CPPTRACE=ON \
+    -DX11=OFF -DI3=OFF \
+    -DBLUETOOTH=OFF -DNETWORK=OFF \
+    -DSERVICE_STATUS_NOTIFIER=OFF -DSERVICE_PIPEWIRE=OFF -DSERVICE_MPRIS=OFF \
+    -DSERVICE_PAM=OFF -DSERVICE_POLKIT=OFF -DSERVICE_GREETD=OFF \
+    -DSERVICE_UPOWER=OFF -DSERVICE_NOTIFICATIONS=OFF
 cmake --build "$WORK/build"
 DESTDIR="$WORK/dest" cmake --install "$WORK/build" >/dev/null
 
