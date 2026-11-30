@@ -32,13 +32,20 @@ echo "qtbase: building dux-qt-base $QTBASE_VERSION"
 src="$WORK/src"
 git clone --depth 1 --branch "$QTBASE_VERSION" \
     https://github.com/duxlabs-dev/dux-qt-base "$src"
+# rendercontrol.cpp uses QHash::tryEmplace (Qt 6.9+) though upstream
+# declares QT_MIN_VERSION 6.8 — drop render control where Qt is too old.
+case $(pkg-config --modversion Qt6Core 2>/dev/null || echo 0) in
+    6.[0-8].*) RENDER_CONTROL=OFF ;;
+    *) RENDER_CONTROL=ON ;;
+esac
+
 # VENDOR_CPPTRACE: cpptrace is only packaged on some distros; vendoring
 # keeps the build uniform and links it statically into the crash handler.
 # The SERVICE_*/BLUETOOTH/NETWORK/X11/I3 features are off — dplayer's QML
 # imports only Quickshell/.Wayland/.Io/.Widgets and the daemon does its own
 # MPRIS/tray — so the library stays free of polkit/pipewire/pam/xcb/DBus
-# runtime deps. Everything the wayland UI needs (incl. screencopy and
-# dmabuf render control → gbm/egl/vulkan-headers) stays on.
+# runtime deps. Everything the wayland UI needs (incl. screencopy and,
+# where Qt allows, dmabuf render control → gbm/egl/vulkan-headers) stays on.
 cmake -S "$src" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DGIT_REVISION="$QTBASE_VERSION" \
@@ -46,6 +53,7 @@ cmake -S "$src" -B "$WORK/build" -G Ninja \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DDISTRIBUTOR="dplayer package" \
     -DVENDOR_CPPTRACE=ON \
+    -DWAYLAND_RENDER_CONTROL=$RENDER_CONTROL \
     -DX11=OFF -DI3=OFF \
     -DBLUETOOTH=OFF -DNETWORK=OFF \
     -DSERVICE_STATUS_NOTIFIER=OFF -DSERVICE_PIPEWIRE=OFF -DSERVICE_MPRIS=OFF \
