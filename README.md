@@ -73,9 +73,11 @@ each package build compiles it inside its own distro container. Dev builds
 straight from the repo still use `qs` from PATH (or `DPLAYER_QS_CHILD=1`
 on packaged installs).
 
-CI (`.github/workflows/ci.yml`) builds all three packages in matching
-containers on every push/PR, and attaches them to a GitHub release when a
-`v*` tag is pushed.
+CI (`.github/workflows/ci.yml`) runs gofmt/vet/build on every push/PR and
+builds all three packages in matching containers on `v*` tag pushes and
+manual `workflow_dispatch` runs, attaching them to a GitHub release on tags.
+`.github/workflows/release.yml` drives the release: version bump →
+CHANGELOG fold → tag → dispatch ci.yml on the tag.
 
 ## Running
 

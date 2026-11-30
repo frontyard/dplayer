@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   continuous zoom (keys, Ctrl+wheel, buttons), fit-to-video window resize
   with crop-fill fallback for tiled windows, auto-fit on file load
 - Info panel with media metadata/codec stats
-- File open dialog (`o`/`Ctrl+O`), drag & drop of files/URLs onto the window
+- File open dialog (`o`), drag & drop of files/URLs onto the window
 - Bidirectional volume sync with the system mixer (`ao-volume` polling on
   `ao=pulse`)
 - MPRIS (`org.mpris.MediaPlayer2.dplayer`) with D-Bus activation service
@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `dplayer run --qs-child` falls back to a system quickshell
 - Packaging: `.deb`, `.rpm` and Arch `PKGBUILD` builds driven by
   `make package-{deb,rpm,arch}`, plus a shipped `niri.kdl` window-rule snippet
-- GitHub CI: per-distro container package builds, gofmt/vet/build check,
-  release-on-tag
+- GitHub CI: gofmt/vet/build check on push/PR; per-distro container package
+  builds on tag pushes and manual runs; manual release workflow
+  (bump → CHANGELOG → tag → build → GitHub release)
 
 [Unreleased]: https://github.com/frontyard/dplayer/commits/main

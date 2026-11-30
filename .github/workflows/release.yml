@@ -2,8 +2,9 @@ name: Release
 
 # Manual release flow: pick patch/minor/major or type an explicit tag.
 # Computes the next version, folds CHANGELOG's Unreleased section into a
-# dated release section, commits, tags and pushes — the tag push then runs
-# ci.yml's package builds and creates the GitHub release.
+# dated release section, commits, tags and pushes — then dispatches ci.yml
+# on the new tag (a GITHUB_TOKEN push does not trigger workflows itself),
+# whose package jobs build the binaries and create the GitHub release.
 
 on:
   workflow_dispatch:
@@ -19,7 +20,8 @@ on:
         required: false
 
 permissions:
-  contents: write
+  contents: write # commit, tag and push the release commit
+  actions: write  # dispatch ci.yml onto the new tag
 
 jobs:
   tag:
@@ -100,3 +102,9 @@ jobs:
           git tag "$TAG"
           git push origin "HEAD:${{ github.ref_name }}"
           git push origin "refs/tags/$TAG"
+
+      - name: Trigger package builds on the new tag
+        env:
+          TAG: ${{ steps.ver.outputs.new }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci.yml --ref "$TAG"
