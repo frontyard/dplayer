@@ -66,6 +66,25 @@ func joinList(ss []string) string {
 	return out
 }
 
+// devShellDir returns the repo's quickshell/ dir when the binary sits at
+// <repo>/core/bin/dplayer — dev-build convenience so plain `bin/dplayer`
+// works without -c. Empty unless shell.qml exists there.
+func devShellDir() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	d := filepath.Join(filepath.Dir(exe), "..", "..", "quickshell")
+	if st, err := os.Stat(filepath.Join(d, "shell.qml")); err != nil || st.IsDir() {
+		return ""
+	}
+	abs, err := filepath.Abs(d)
+	if err != nil {
+		return ""
+	}
+	return abs
+}
+
 type embeddedShell struct{}
 
 func (embeddedShell) Available() bool { return shellembed.Available() }

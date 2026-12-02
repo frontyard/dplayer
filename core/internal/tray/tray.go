@@ -194,36 +194,22 @@ func (s *Service) items() []itemProps {
 	playing := snap.Loaded() && !snap.Paused
 	canNav := snap.PlaylistCount > 1
 	return []itemProps{
-		{idShow, props(map[string]any{
-			"label":     "Show Player",
-			"icon-name": "co.frontyard.player",
-			"icon-data": trayIconPNG(),
-		})},
+		{idShow, props(map[string]any{"label": "Show Player"})},
 		{idSep1, props(map[string]any{"type": "separator"})},
 		{idPlay, props(map[string]any{
-			"label":     map[bool]string{true: "Pause", false: "Play"}[playing],
-			"icon-name": map[bool]string{true: "media-playback-pause", false: "media-playback-start"}[playing],
-			"icon-data": menuIconPNG(map[bool]string{true: "pause", false: "play"}[playing]),
-			"enabled":   snap.Loaded(),
+			"label":   map[bool]string{true: "Pause", false: "Play"}[playing],
+			"enabled": snap.Loaded(),
 		})},
 		{idPrev, props(map[string]any{
-			"label":     "Previous",
-			"icon-name": "media-skip-backward",
-			"icon-data": menuIconPNG("prev"),
-			"enabled":   canNav,
+			"label":   "Previous",
+			"enabled": canNav,
 		})},
 		{idNext, props(map[string]any{
-			"label":     "Next",
-			"icon-name": "media-skip-forward",
-			"icon-data": menuIconPNG("next"),
-			"enabled":   canNav,
+			"label":   "Next",
+			"enabled": canNav,
 		})},
 		{idSep2, props(map[string]any{"type": "separator"})},
-		{idQuit, props(map[string]any{
-			"label":     "Quit",
-			"icon-name": "application-exit",
-			"icon-data": menuIconPNG("quit"),
-		})},
+		{idQuit, props(map[string]any{"label": "Quit"})},
 	}
 }
 

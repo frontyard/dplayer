@@ -7,6 +7,7 @@ import (
 
 	"github.com/duxlabs-dev/dux-go/log"
 	"github.com/duxlabs-dev/dux-go/qtbase"
+	"github.com/frontyard/dplayer/core/internal/shellembed"
 )
 
 var (
@@ -24,6 +25,13 @@ func main() {
 			if _, err := exec.LookPath(qtbase.NativeBinary); err == nil {
 				_ = os.Setenv("DPLAYER_QS_CHILD", "1")
 			}
+		}
+	}
+	// Dev-build convenience: with no embedded shell, point at the repo's
+	// quickshell/ when nothing else configured a dir (-c still wins).
+	if os.Getenv("DPLAYER_SHELL_DIR") == "" && !shellembed.Available() {
+		if d := devShellDir(); d != "" {
+			_ = os.Setenv("DPLAYER_SHELL_DIR", d)
 		}
 	}
 	qtbase.MaybeRunAndExit(nil)

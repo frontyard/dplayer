@@ -7,9 +7,7 @@ package tray
 // downsampled for antialiasing; pure Go, no assets needed.
 
 import (
-	"bytes"
 	"image"
-	"image/png"
 	"math"
 	"sync"
 )
@@ -26,7 +24,6 @@ type sniPixmap struct {
 var (
 	iconOnce    sync.Once
 	iconPixmaps []sniPixmap
-	iconPNG     []byte
 )
 
 func buildIcons() {
@@ -35,96 +32,12 @@ func buildIcons() {
 		iconPixmaps = append(iconPixmaps, sniPixmap{
 			W: int32(sz), H: int32(sz), Data: argbBytes(img),
 		})
-		if sz == 64 {
-			var buf bytes.Buffer
-			if err := png.Encode(&buf, img); err == nil {
-				iconPNG = buf.Bytes()
-			}
-		}
 	}
 }
 
 func trayPixmaps() []sniPixmap {
 	iconOnce.Do(buildIcons)
 	return iconPixmaps
-}
-
-// trayIconPNG is the 64px PNG used as the menu item's icon-data.
-func trayIconPNG() []byte {
-	iconOnce.Do(buildIcons)
-	return iconPNG
-}
-
-// --- menu icons -------------------------------------------------------------
-// Freedesktop icon-names resolve through the host's theme; icon-data PNGs
-// are the fallback for hosts without them. Menu glyphs are drawn on a
-// 24x24 grid in a neutral mid-tone that reads on light and dark menus.
-
-var menuCol = rgb{0.63, 0.63, 0.66} // ~#A0A0A8
-
-func inRect(px, py, x, y, w, h float64) bool {
-	return px >= x && px <= x+w && py >= y && py <= y+h
-}
-
-// segDist is the distance from (px,py) to the segment (x1,y1)-(x2,y2).
-func segDist(px, py, x1, y1, x2, y2 float64) float64 {
-	dx, dy := x2-x1, y2-y1
-	l2 := dx*dx + dy*dy
-	if l2 == 0 {
-		return dist(px, py, x1, y1)
-	}
-	t := ((px-x1)*dx + (py-y1)*dy) / l2
-	if t < 0 {
-		t = 0
-	} else if t > 1 {
-		t = 1
-	}
-	return dist(px, py, x1+t*dx, y1+t*dy)
-}
-
-// glyph paints one menu icon (play|pause|prev|next|quit) at (px,py) in a
-// 24-unit grid; returns false when the pixel is outside the glyph.
-func glyph(kind string, px, py float64) bool {
-	const w = 2.4 // stroke width
-	switch kind {
-	case "play":
-		return inTri(px, py, 8, 5, 8, 19, 19, 12)
-	case "pause":
-		return inRect(px, py, 7, 5, 3.6, 14) || inRect(px, py, 13.4, 5, 3.6, 14)
-	case "prev":
-		return inRect(px, py, 5.5, 5, 2.6, 14) || inTri(px, py, 18.5, 5, 18.5, 19, 8.8, 12)
-	case "next":
-		return inRect(px, py, 15.9, 5, 2.6, 14) || inTri(px, py, 5.5, 5, 5.5, 19, 15.2, 12)
-	case "quit":
-		return segDist(px, py, 7, 7, 17, 17) <= w/2 || segDist(px, py, 17, 7, 7, 17) <= w/2
-	}
-	return false
-}
-
-// menuIconPNG renders a 24px PNG for a dbusmenu icon-data property.
-func menuIconPNG(kind string) []byte {
-	size := 24
-	w := size * ss
-	scale := float64(w) / 24.0
-	hi := image.NewNRGBA(image.Rect(0, 0, w, w))
-	for y := 0; y < w; y++ {
-		for x := 0; x < w; x++ {
-			px := (float64(x) + 0.5) / scale
-			py := (float64(y) + 0.5) / scale
-			if glyph(kind, px, py) {
-				i := hi.PixOffset(x, y)
-				hi.Pix[i+0] = uint8(menuCol[0]*255 + 0.5)
-				hi.Pix[i+1] = uint8(menuCol[1]*255 + 0.5)
-				hi.Pix[i+2] = uint8(menuCol[2]*255 + 0.5)
-				hi.Pix[i+3] = 255
-			}
-		}
-	}
-	var buf bytes.Buffer
-	if err := png.Encode(&buf, downsample(hi, size)); err != nil {
-		return nil
-	}
-	return buf.Bytes()
 }
 
 // argbBytes converts straight-alpha NRGBA to premultiplied ARGB (A,R,G,B

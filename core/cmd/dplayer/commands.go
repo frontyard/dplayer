@@ -29,13 +29,13 @@ var rootCmd = &cobra.Command{
 	DisableFlagsInUseLine: true,
 	RunE: func(_ *cobra.Command, args []string) error {
 		if len(args) == 0 {
-			return shellApp.CallOrLaunch("ui.show", nil)
+			return callOrLaunch("ui.show", nil)
 		}
 		urls := make([]string, 0, len(args))
 		for _, a := range args {
 			urls = append(urls, toURL(a))
 		}
-		return shellApp.CallOrLaunch("player.open", map[string]any{"urls": urls})
+		return callOrLaunch("player.open", map[string]any{"urls": urls})
 	},
 }
 
@@ -49,7 +49,7 @@ var openCmd = &cobra.Command{
 			urls = append(urls, toURL(a))
 		}
 		append, _ := cmd.Flags().GetBool("append")
-		return shellApp.CallOrLaunch("player.open", map[string]any{"urls": urls, "append": append})
+		return callOrLaunch("player.open", map[string]any{"urls": urls, "append": append})
 	},
 }
 
@@ -122,6 +122,17 @@ func init() {
 	statusCmd.Flags().BoolP("watch", "w", false, "Stream player state changes")
 	rootCmd.AddCommand(openCmd, statusCmd, ipcCmd)
 	rootCmd.AddCommand(shellApp.Commands()...)
+}
+
+// callOrLaunch resolves the UI config before CallOrLaunch so a cold start
+// with unresolvable config (dev build without -c/DPLAYER_SHELL_DIR) fails
+// here with the real error — the spawned daemon-child would otherwise exit
+// silently and the caller only sees "timed out waiting".
+func callOrLaunch(method string, params map[string]any) error {
+	if err := shellApp.ResolveConfig(nil, nil); err != nil {
+		return err
+	}
+	return shellApp.CallOrLaunch(method, params)
 }
 
 func toURL(arg string) string {
