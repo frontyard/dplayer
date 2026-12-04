@@ -271,6 +271,7 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     observe("playlist", MPV_FORMAT_NODE);
     observe("track-list", MPV_FORMAT_NODE);
     observe("metadata", MPV_FORMAT_NODE);
+    observe("video-params", MPV_FORMAT_NODE);
     observe("loop-file", MPV_FORMAT_STRING);
     observe("loop-playlist", MPV_FORMAT_STRING);
     observe("aid", MPV_FORMAT_INT64);
@@ -424,6 +425,8 @@ void MpvItem::handlePropertyChange(const mpv_event_property *prop) {
             updateMember(m_hasVideo, video, this, &MpvItem::hasVideoChanged);
         } else if (name == QLatin1String("metadata")) {
             updateMember(m_metadata, value.toMap(), this, &MpvItem::metadataChanged);
+        } else if (name == QLatin1String("video-params")) {
+            updateMember(m_videoParams, value.toMap(), this, &MpvItem::videoParamsChanged);
         }
         return;
     }
@@ -490,6 +493,11 @@ void MpvItem::handlePropertyChange(const mpv_event_property *prop) {
 }
 
 // ---- commands ---------------------------------------------------------------
+
+void MpvItem::resizeWindow(int w, int h) {
+    if (auto *win = window())
+        win->resize(w, h);
+}
 
 void MpvItem::command(const QVariantList &args) {
     if (!m_mpv || args.isEmpty())

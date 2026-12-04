@@ -19,6 +19,9 @@ Rectangle {
     signal zoomInRequested
     signal zoomOutRequested
 
+    readonly property bool compact: width < 860
+    readonly property bool tight: width < 610
+
     height: layout.implicitHeight + 14
     radius: Theme.cornerRadiusL
     color: Theme.overlaySurface
@@ -75,6 +78,7 @@ Rectangle {
         }
 
         RowLayout {
+            id: buttonRow
             Layout.fillWidth: true
             spacing: 4
 
@@ -96,11 +100,12 @@ Rectangle {
             DIconButton {
                 iconName: "stop"
                 enabled: !player.idleActive
+                visible: !bar.compact
                 onClicked: player.stop()
             }
 
             StyledText {
-                text: bar.fmtTime(player.position) + " / " + bar.fmtTime(player.duration)
+                text: bar.tight ? bar.fmtTime(player.position) : bar.fmtTime(player.position) + " / " + bar.fmtTime(player.duration)
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeSmall
                 Layout.leftMargin: 6
@@ -114,6 +119,7 @@ Rectangle {
             }
             DSlider {
                 id: volumeSlider
+                visible: !bar.tight
                 Layout.preferredWidth: 90
                 minimum: 0
                 maximum: 100
@@ -134,6 +140,7 @@ Rectangle {
             }
 
             StyledText {
+                visible: !bar.compact
                 text: player.speed !== 1 ? player.speed.toFixed(2) + "x" : ""
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeXSmall
@@ -144,12 +151,14 @@ Rectangle {
                 iconName: "shuffle"
                 checkable: true
                 checked: player.shuffle
+                visible: !bar.tight
                 onClicked: player.setShuffle(!player.shuffle)
             }
             DIconButton {
                 iconName: player.loopFile === "inf" ? "repeat_one" : "repeat"
                 checkable: true
                 checked: player.loopFile === "inf" || player.loopPlaylist === "inf"
+                visible: !bar.tight
                 onClicked: {
                     if (player.loopFile === "inf")
                         player.setLoop("no");
@@ -159,24 +168,28 @@ Rectangle {
             }
             DIconButton {
                 iconName: "aspect_ratio"
+                visible: !bar.compact
                 tooltipText: "Aspect ratio"
                 enabled: player.hasVideo
                 onClicked: bar.aspectCycleRequested()
             }
             DIconButton {
                 iconName: "zoom_out"
+                visible: !bar.compact
                 tooltipText: "Zoom out"
                 enabled: player.hasVideo
                 onClicked: bar.zoomOutRequested()
             }
             DIconButton {
                 iconName: "zoom_in"
+                visible: !bar.compact
                 tooltipText: "Zoom in"
                 enabled: player.hasVideo
                 onClicked: bar.zoomInRequested()
             }
             DIconButton {
                 iconName: "fit_screen"
+                visible: !bar.compact
                 tooltipText: "Fit window to video"
                 enabled: player.hasVideo
                 onClicked: bar.fitToVideoRequested()

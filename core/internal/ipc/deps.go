@@ -5,6 +5,7 @@ package ipc
 import (
 	"sync"
 
+	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	"github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/frontyard/dplayer/core/internal/state"
 )
@@ -30,6 +31,9 @@ type Deps struct {
 	Version string
 	Store   *state.Store
 	Bus     *ipc.EventBus
+
+	// Files serves the files.* protocol behind the picker's file browser.
+	Files *duxfiles.Service
 
 	// Quit asks the daemon to shut down (window closed / app.quit).
 	Quit func()

@@ -39,6 +39,7 @@ class MpvItem : public QQuickFramebufferObject {
     Q_PROPERTY(QVariantList playlist READ playlist NOTIFY playlistChanged)
     Q_PROPERTY(QVariantList trackList READ trackList NOTIFY trackListChanged)
     Q_PROPERTY(QVariantMap metadata READ metadata NOTIFY metadataChanged)
+    Q_PROPERTY(QVariantMap videoParams READ videoParams NOTIFY videoParamsChanged)
     Q_PROPERTY(QString loopFile READ loopFile NOTIFY loopFileChanged)
     Q_PROPERTY(QString loopPlaylist READ loopPlaylist NOTIFY loopPlaylistChanged)
     Q_PROPERTY(bool shuffle READ shuffle NOTIFY shuffleChanged)
@@ -83,6 +84,10 @@ public:
     Q_INVOKABLE void setLoop(const QString &mode); // "no" | "file" | "playlist"
     Q_INVOKABLE void setShuffle(bool shuffle);
     Q_INVOKABLE void screenshot();
+    // Resizes the backing window directly. Quickshell's ProxyFloatingWindow
+    // ignores size changes once visible, so aspect-fitting goes around the
+    // proxy and straight to the QWindow.
+    Q_INVOKABLE void resizeWindow(int w, int h);
 
     // Generic escape hatches for anything not wrapped above.
     Q_INVOKABLE void command(const QVariantList &args);
@@ -107,6 +112,7 @@ public:
     QVariantList playlist() const { return m_playlist; }
     QVariantList trackList() const { return m_trackList; }
     QVariantMap metadata() const { return m_metadata; }
+    QVariantMap videoParams() const { return m_videoParams; }
     QString loopFile() const { return m_loopFile; }
     QString loopPlaylist() const { return m_loopPlaylist; }
     bool shuffle() const { return m_shuffle; }
@@ -137,6 +143,7 @@ signals:
     void playlistChanged();
     void trackListChanged();
     void metadataChanged();
+    void videoParamsChanged();
     void loopFileChanged();
     void loopPlaylistChanged();
     void shuffleChanged();
@@ -198,6 +205,7 @@ private:
     QVariantList m_playlist;
     QVariantList m_trackList;
     QVariantMap m_metadata;
+    QVariantMap m_videoParams;
     QString m_loopFile = QStringLiteral("no");
     QString m_loopPlaylist = QStringLiteral("no");
     bool m_shuffle = false;

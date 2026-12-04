@@ -9,10 +9,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Dev binaries at `core/bin/dplayer` auto-detect the repo's `quickshell/`
-  dir, so `./bin/dplayer` works without `-c`/`DPLAYER_SHELL_DIR`
+- File open dialog is now the Dux file browser (`FileBrowserModal`):
+  grid/list views, path bar with completion, preview pane, thumbnails and
+  live directory watching, backed by a real filesystem service in the
+  daemon (`dux-go/files` over IPC) instead of the Qt platform dialog.
+  Picker state (last location, view mode, zoom) persists across restarts
+- `files.resolveLocation`/`files.preview`/`files.imageSize` IPC methods
+  backing the picker's path bar, text preview pane and image dimensions
+- Mouse movement anywhere in the window keeps the floating controls
+  visible; resting the cursor on either bar pins them indefinitely.
+  Sensor jitter is filtered through a movement deadzone plus a
+  net-displacement check when the autohide timer fires
+
+### Changed
+
+- Header and controls bar are floating semi-transparent overlay cards in
+  all window modes, with timeout autohide applying windowed too
+- Default fit-to-video window size is capped at 60% of the screen per
+  dimension instead of nearly filling it; small videos open at native
+  size without upscaling
+- Controls bar is responsive: below ~860px window width the geometry
+  buttons (aspect/zoom/fit) and speed indicator drop out, below ~610px
+  shuffle/loop/volume slider follow and the time label compacts
 
 ### Fixed
+
+- Fit-to-video on file load never resized the window: the aspect was
+  polled before mpv populated `video-params` (now observed as a reactive
+  node property in the plugin), and the window resize itself was a no-op
+  because Quickshell floating windows ignore size changes once visible —
+  resizing now goes through `MpvItem.resizeWindow()` on the backing
+  QWindow directly
+- Controls no longer auto-hide while paused or idle: `reveal()` used to
+  force-restart the hide timer in states where it should never run, and
+  pausing now reveals the controls if they were hidden
+- Overlay autohide never fired with the mouse inside the window: the
+  bars' HoverHandlers got stuck `hovered` (Qt leave-detection quirk) —
+  bar hit-testing is now a plain geometry check against the tracked
+  cursor position
+- Info/playlist panels sat flush against the header/footer bars — anchor
+  margins now account for the overlay insets so the panels float with
+  matching gaps
+- Filesystem watch events from the files service were published to a
+  private event bus instead of the server's — subscribers now receive
+  create/rename/delete batches
 
 - Tray context menu items no longer carry icons — hosts whose icon theme
   lacks the `media-playback-*`/`application-exit` names drew broken

@@ -3,7 +3,10 @@ package ipc
 import (
 	"context"
 	"encoding/json"
+	"os"
+	"strings"
 
+	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	dankipc "github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
 	"github.com/frontyard/dplayer/core/internal/state"
@@ -19,14 +22,23 @@ func NewServer(deps *Deps) *Server {
 	if deps.Bus == nil {
 		deps.Bus = dankipc.NewEventBus()
 	}
+	if deps.Files == nil {
+		cacheHome, err := os.UserCacheDir()
+		if err != nil {
+			cacheHome = os.TempDir()
+		}
+		deps.Files = duxfiles.NewService(deps.Bus, cacheHome, nil)
+	}
 
 	cfg := dankipc.Config{
 		AppName:    "dplayer",
 		APIVersion: APIVersion,
+		Bus:        deps.Bus,
 		Capabilities: []string{
-			"subscribe", "ui", "player",
+			"subscribe", "ui", "player", "files",
 		},
-		OnSubscribe: func(_ []string, _ *Subscriber) {
+		OnSubscribe: func(topics []string, _ *Subscriber) {
+			deps.Files.Attach(topics)
 			deps.FlushPending()
 		},
 	}
@@ -36,7 +48,11 @@ func NewServer(deps *Deps) *Server {
 	})
 }
 
-func route(_ context.Context, w *ConnWriter, req Request, deps *Deps) {
+func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
+	if strings.HasPrefix(req.Method, "files.") {
+		routeFiles(ctx, w, req, deps)
+		return
+	}
 	switch req.Method {
 	case "version":
 		w.Respond(req.ID, map[string]any{"version": deps.Version, "apiVersion": APIVersion})
@@ -80,6 +96,10 @@ var methods = []string{
 	"player.volume", "player.mute", "player.speed",
 	"player.loop", "player.shuffle", "player.command",
 	"ui.show", "app.quit", "system.colorScheme.get",
+	"files.list", "files.watch", "files.unwatch", "files.stat",
+	"files.count", "files.thumbnail", "files.icon", "files.userDirs",
+	"files.size", "files.sizeCancel", "files.mkdir", "files.rename",
+	"files.trash", "files.resolveLocation", "files.preview", "files.imageSize",
 }
 
 // readColorScheme queries the xdg-desktop-portal Settings interface for the

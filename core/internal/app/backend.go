@@ -17,6 +17,7 @@ type Backend struct {
 	srv    *dankipc.Server
 	mpris  *mpris.Service
 	tray   *tray.Service
+	deps   *dankipc.Deps
 	cancel context.CancelFunc
 }
 
@@ -58,12 +59,15 @@ func Boot(ctx context.Context, version string) (*Backend, error) {
 		tr = t
 	}
 
-	return &Backend{srv: srv, mpris: svc, tray: tr, cancel: cancel}, nil
+	return &Backend{srv: srv, mpris: svc, tray: tr, deps: deps, cancel: cancel}, nil
 }
 
 func (b *Backend) SocketPath() string { return b.srv.SocketPath() }
 
 func (b *Backend) Close() {
+	if b.deps.Files != nil {
+		b.deps.Files.Close()
+	}
 	if b.tray != nil {
 		b.tray.Close()
 	}

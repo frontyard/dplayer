@@ -2,11 +2,11 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Window
-import QtQuick.Dialogs as Dialogs
 import Quickshell
 import Quickshell.Wayland
 import DuxPlayer
 import qs.Common
+import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 import qs.DCommon.Common as DC
 import qs.Services
@@ -24,7 +24,14 @@ FloatingWindow {
         }
         return null;
     }
-    property real videoAspect: 0
+    readonly property real videoAspect: {
+        const params = player.videoParams;
+        if (params && params.aspect !== undefined && params.aspect !== 0)
+            return params.aspect;
+        if (params && params.w > 0 && params.h > 0)
+            return params.w / params.h;
+        return 0;
+    }
     property string osdText: ""
     property bool playlistOpen: false
     property bool infoOpen: false
@@ -38,6 +45,12 @@ FloatingWindow {
 
     // Window close is app quit: tell the daemon so it can tear down cleanly.
     onClosed: DuxPlayerService.quit()
+
+    // Entering fullscreen briefly reveals the floating strips before autohide.
+    onFullscreenChanged: {
+        if (window.fullscreen)
+            controlsLayer.reveal();
+    }
 
     FloatingWindowControls {
         id: windowControls
@@ -58,17 +71,22 @@ FloatingWindow {
 
 
 
-    Dialogs.FileDialog {
+    FileBrowserModal {
         id: openDialog
-        fileMode: Dialogs.FileDialog.OpenFiles
-        nameFilters: [
-            I18n.tr("Media files") + " (*.mp4 *.mkv *.webm *.avi *.mpg *.mpeg *.ts *.m2ts *.m4v *.mov *.wmv *.flv *.3gp *.mp3 *.m4a *.flac *.ogg *.opus *.wav *.aac *.wma)",
-            I18n.tr("All files") + " (*)"
+        multiple: true
+        bucket: "player"
+        browserTitle: I18n.tr("Open Media", "file picker window title")
+        fileExtensions: [
+            "*.mp4", "*.mkv", "*.webm", "*.avi", "*.mpg", "*.mpeg", "*.ts", "*.m2ts",
+            "*.m4v", "*.mov", "*.wmv", "*.flv", "*.3gp", "*.3g2", "*.vob", "*.ogv",
+            "*.divx", "*.asf", "*.rm", "*.rmvb", "*.m2v", "*.f4v",
+            "*.mp3", "*.m4a", "*.flac", "*.ogg", "*.opus", "*.wav", "*.aac", "*.wma",
+            "*.ape", "*.aiff", "*.aif", "*.wv", "*.mpc", "*.oga", "*.ac3", "*.dts", "*.eac3"
         ]
-        onAccepted: {
+        onAccepted: paths => {
             const urls = [];
-            for (const u of selectedFiles)
-                urls.push(u.toString());
+            for (const path of paths)
+                urls.push(FilePaths.toFileUrl(path));
             window.openUrls(urls, false);
         }
     }
@@ -87,16 +105,6 @@ FloatingWindow {
         const mm = (m < 10 && h > 0 ? "0" : "") + m;
         const ss = (s < 10 ? "0" : "") + s;
         return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
-    }
-
-    function refreshVideoParams() {
-        const params = player.getMpvProperty("video-params");
-        if (params && params.aspect !== undefined && params.aspect !== 0)
-            videoAspect = params.aspect; // -1 = aspect override "stretch": item fills stage
-        else if (params && params.w > 0 && params.h > 0)
-            videoAspect = params.w / params.h;
-        else
-            videoAspect = 0;
     }
 
     // ---- daemon commands -----------------------------------------------------
@@ -211,8 +219,14 @@ FloatingWindow {
 
     Connections {
         target: player
-        function onPausedChanged() { window.reportNow(); }
-        function onPathChanged() { window.reportNow(); window.refreshVideoParams(); }
+        function onPausedChanged() {
+            window.reportNow();
+            // the autohide timer only runs while playing; reveal on pause so
+            // the controls never stay hidden in a state they can't re-hide.
+            if (player.paused)
+                controlsLayer.reveal();
+        }
+        function onPathChanged() { window.reportNow(); }
         function onIdleActiveChanged() { window.reportNow(); }
         function onSpeedChanged() { window.reportNow(); }
         function onVolumeChanged() { window.reportNow(); }
@@ -222,11 +236,6 @@ FloatingWindow {
         function onLoopFileChanged() { window.reportNow(); }
         function onLoopPlaylistChanged() { window.reportNow(); }
         function onShuffleChanged() { window.reportNow(); }
-        function onFileLoaded() {
-            window.refreshVideoParams();
-            if (SettingsData.autoFitWindow)
-                window.trimWindowToVideo();
-        }
     }
 
     // ---- video ------------------------------------------------------------------
@@ -325,11 +334,72 @@ FloatingWindow {
         }
 
         Keys.onPressed: event => window.handleKey(event)
+
+        // OSD text
+        StyledText {
+            id: osd
+            anchors.top: parent.top
+            anchors.topMargin: 12
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: window.osdText
+            color: "white"
+            font.pixelSize: 26
+            opacity: osdTimer.running ? 1 : 0
+            style: Text.Outline
+            styleColor: Qt.rgba(0, 0, 0, 0.8)
+
+            Behavior on opacity {
+                NumberAnimation { duration: 250 }
+            }
+        }
+
+        Timer {
+            id: osdTimer
+            interval: 1200
+        }
     }
 
     Shortcut {
         sequence: "Escape"
         onActivated: window.escapePressed()
+    }
+
+    // Any mouse movement anywhere in the window keeps the chrome alive.
+    // Sensors emit constant jitter and slow drift when physically still,
+    // which would re-arm the autohide forever — the autohide therefore only
+    // looks at net displacement between timer runs, and the visual reveal
+    // uses the same displacement so noise can't undo a hide either.
+    HoverHandler {
+        id: winHover
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        property point anchor: Qt.point(-1000, -1000)
+        readonly property real movedDistance: {
+            const dx = point.position.x - anchor.x;
+            const dy = point.position.y - anchor.y;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        onPointChanged: {
+            if (movedDistance > 25) {
+                controlsLayer.reveal();
+                anchor = point.position;
+            }
+        }
+        function resetAnchor() {
+            anchor = point.position;
+        }
+
+        // controlsLayer's children coordinates match ours (both fill the
+        // window), so the bar hit-tests are plain rect checks. HoverHandler
+        // instances on the bars themselves can't be trusted: their hovered
+        // state depends on leave-event delivery and gets stuck true.
+        function overBar() {
+            const p = point.position;
+            if (p.x < 12 || p.x > controlsLayer.width - 12)
+                return false;
+            if (p.y >= 12 && p.y <= 12 + topBar.height)
+                return true;
+            return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
+        }
     }
 
     function toggleFullscreen() {
@@ -349,12 +419,34 @@ FloatingWindow {
     property int aspectModeIndex: 0
 
     function trimWindowToVideo() {
-        if (window.videoAspect <= 0)
+        if (window.videoAspect <= 0 || window.fullscreen)
             return;
-        if (window.width / window.height > window.videoAspect)
-            window.width = Math.round(window.height * window.videoAspect);
-        else
-            window.height = Math.round(window.width / window.videoAspect);
+        const maxW = Math.round((window.screen ? window.screen.width : 1920) * 0.6);
+        const maxH = Math.round((window.screen ? window.screen.height : 1080) * 0.6);
+        const aspect = window.videoAspect;
+        // Aim for the video's native size, scaled down into the screen when
+        // it does not fit, always keeping the video aspect.
+        let w = player.videoParams.w > 0 ? player.videoParams.w : window.width;
+        let h = w / aspect;
+        if (w > maxW || h > maxH) {
+            const scale = Math.min(maxW / w, maxH / h);
+            w *= scale;
+            h *= scale;
+        }
+        w = Math.round(w);
+        h = Math.round(h);
+        window.implicitWidth = w;
+        window.implicitHeight = h;
+        player.resizeWindow(w, h);
+    }
+
+    // Size the window to the video aspect once it is known — this covers the
+    // file passed on the command line as well as anything opened later. The
+    // params arrive asynchronously after file-loaded, which is why fitting on
+    // the aspect change instead of the load event avoids the race.
+    onVideoAspectChanged: {
+        if (window.videoAspect > 0 && player.hasVideo && SettingsData.autoFitWindow)
+            window.trimWindowToVideo();
     }
 
     function fitWindowToVideo() {
@@ -381,25 +473,18 @@ FloatingWindow {
         aspectModeIndex = (aspectModeIndex + 1) % aspectModes.length;
         const mode = aspectModes[aspectModeIndex];
         player.setMpvProperty("video-aspect-override", mode.value);
-        aspectRefresh.restart();
         showOsd(I18n.tr("Aspect") + " " + mode.label);
-    }
-
-    Timer {
-        id: aspectRefresh
-        interval: 150
-        onTriggered: window.refreshVideoParams()
     }
 
     Timer {
         id: fitCheck
         interval: 300
         onTriggered: {
-            if (window.videoAspect <= 0)
+            if (window.videoAspect <= 0 || stage.height <= 0)
                 return;
-            const winAspect = window.width / window.height;
-            if (Math.abs(winAspect - window.videoAspect) > 0.02)
-                window.zoomFactor = Math.max(window.videoAspect / winAspect, winAspect / window.videoAspect);
+            const stageAspect = stage.width / stage.height;
+            if (Math.abs(stageAspect - window.videoAspect) > 0.02)
+                window.zoomFactor = Math.max(window.videoAspect / stageAspect, stageAspect / window.videoAspect);
         }
     }
 
@@ -507,6 +592,8 @@ FloatingWindow {
     }
 
     // ---- overlays ------------------------------------------------------------------
+    // Header and footer float over the video on semi-transparent cards in every
+    // mode, revealed on mouse movement and autohidden after a timeout.
 
     Item {
         id: controlsLayer
@@ -515,16 +602,18 @@ FloatingWindow {
 
         function reveal() {
             controlsLayer.opacity = 1;
-            hideTimer.restart();
+            if (!player.paused && !player.idleActive)
+                hideTimer.restart();
         }
 
         Timer {
             id: hideTimer
             interval: 3000
-            running: SettingsData.controlsAutoHide && !player.paused
+            running: SettingsData.controlsAutoHide && !player.paused && !player.idleActive
             onTriggered: {
-                if (!window.playlistOpen)
+                if (!window.playlistOpen && !window.infoOpen && !winHover.overBar() && winHover.movedDistance < 15)
                     controlsLayer.opacity = 0;
+                winHover.resetAnchor();
             }
         }
 
@@ -534,7 +623,6 @@ FloatingWindow {
             }
         }
 
-        // top bar: the shared dux window header (title + window controls)
         Rectangle {
             id: topBar
             anchors.top: parent.top
@@ -547,7 +635,9 @@ FloatingWindow {
             border.width: 1
             border.color: Theme.outlineMedium
 
-            DWindowHeader {
+            // the shared dux window header (title + window controls), forked
+            // locally for the filled close button
+            WindowHeader {
                 id: header
                 anchors.fill: parent
                 controls: headerControls
@@ -585,29 +675,6 @@ FloatingWindow {
             onAspectCycleRequested: window.cycleAspect()
             onZoomInRequested: window.zoomBy(1.25)
             onZoomOutRequested: window.zoomBy(0.8)
-        }
-
-        // OSD text
-        StyledText {
-            id: osd
-            anchors.top: parent.top
-            anchors.topMargin: 60
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: window.osdText
-            color: "white"
-            font.pixelSize: 26
-            opacity: osdTimer.running ? 1 : 0
-            style: Text.Outline
-            styleColor: Qt.rgba(0, 0, 0, 0.8)
-
-            Behavior on opacity {
-                NumberAnimation { duration: 250 }
-            }
-        }
-
-        Timer {
-            id: osdTimer
-            interval: 1200
         }
     }
 

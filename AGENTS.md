@@ -21,7 +21,10 @@ serves the IPC socket, owns the MPRIS name `org.mpris.MediaPlayer2.dplayer`.
 - cmd/dplayer/ - CLI commands, daemon entrypoint, qs child wiring
   (dux-go/shellapp)
 - internal/ipc/ - unix socket server, event topics, and the method
-  registry behind `describe` (`dplayer ipc describe`)
+  registry behind `describe` (`dplayer ipc describe`). The `files.*`
+  methods are served by dux-go's files.Service (list/watch/thumbnails/
+  mutations) plus local extras (resolveLocation/preview/imageSize) in
+  files.go; they back the DCommon FileBrowser picker in the UI
 - internal/mpris/ - MPRIS D-Bus interface
 - internal/app/ - daemon backend: boots the IPC server, MPRIS, state, tray
 - internal/state/ - last reported player snapshot
@@ -58,9 +61,17 @@ request/reply methods plus `subscribe` for event topics (`player.cmd`,
 - Common/ - Theme, SettingsData, I18n, Paths, JsonStore (trimmed copy of the
   dux-files theme layer; auto-loads `~/.cache/dms/dms-colors.json` when DMS
   is present)
-- Services/ - DuxPlayerService (the core bridge), DaemonTopic, Log,
-  PortalService
+- Services/ - DuxPlayerService (the core bridge), FilesService (the
+  Host.files backend for DCommon's FileBrowser, bridging files.* IPC),
+  DaemonTopic, Log, PortalService
 - Modules/ - PlayerWindow, ControlsBar, InfoPanel, PlaylistPanel
+
+Quickshell FloatingWindows cannot be resized from QML once visible:
+`width`/`height` setters are deprecated aliases of `implicitWidth`/`Height`,
+and implicit size changes are ignored after the window shows (upstream design
+in ProxyFloatingWindow::trySetWidth). To resize programmatically (e.g. fitting
+the window to the video aspect), call `player.resizeWindow(w, h)` — MpvItem
+reaches the backing QWindow directly, which the compositor honors.
 
 `shell.qml` injects the app singletons into DCommon at startup
 (`DC.Style.theme`, `DC.Style.settings`, `DC.I18n.backend`, `DC.Paths.backend`,

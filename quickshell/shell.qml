@@ -29,6 +29,8 @@ ShellRoot {
         DC.I18n.backend = I18n;
         DC.Paths.backend = Paths;
         DC.Log.backend = Log;
+        DC.Host.files = FilesService;
+        DC.Host.cache = CacheData;
         DC.Host.ownWindowDecorations = Qt.binding(() => SettingsData.windowTitleBars);
         if (Quickshell.env("DPLAYER_START_HIDDEN") !== "1")
             playerWindow.visible = true;
