@@ -185,7 +185,12 @@ private:
     QMutex m_glMutex;
     QHash<QString, quint64> m_observeIds;
     std::atomic<bool> m_ctxReady{false};
-    QString m_pendingOpen;
+    struct PendingOpen {
+        QString url;
+        bool append;
+    };
+    QList<PendingOpen> m_pendingOpens;
+    bool m_openQueueActive = false;
 
     double m_position = 0;
     double m_duration = 0;

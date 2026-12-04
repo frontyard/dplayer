@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- IPC now covers window hide/toggle, percent seeking, frame stepping,
+  playlist entry selection/removal/reorder/clear, audio/subtitle track
+  selection and cycling, subtitle visibility, and screenshots
+- IPC state reporting now includes selected track ids, subtitle visibility,
+  video/cache/seeking state, and window visibility/fullscreen/panel/zoom/aspect
+  state; full playlist and track lists are cached and exposed through
+  `player.playlist`/`player.trackList` without rebroadcasting them every second
+- `--help` and `dplayer ipc --help` now document the complete IPC surface,
+  including parameters, event topics, file-browser methods, async command
+  semantics, and user-facing environment overrides
 - Live desktop theme detection: dark/light switches apply while the
   player is running (themeMode "auto"). The mode comes from the DMS
   palette's own flag when DMS is present — its light toggle never reaches
@@ -22,6 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `player.previous` IPC returned success without doing anything: the daemon
+  emitted `previous` while the UI expected mpv-style `prev`
+- Opening several files in one cold-start command could drop every entry but
+  the first: the initial replace was parked until the mpv render context came
+  up while later appends went through immediately and were then wiped. Pending
+  opens now keep their order and replace/append mode
+- MPRIS state stopped updating whenever the tray icon registered: the state
+  store kept only one change callback and tray registration replaced the
+  MPRIS one. State change notifications now fan out to all subscribers
 - Dark/light system changes never applied on GNOME desktops (e.g. Fedora
   Workstation) when themeMode was "auto": GNOME reports its light style as
   portal color-scheme 0 ("no preference") — its toggle never emits 2 — so

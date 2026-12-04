@@ -96,9 +96,9 @@ docker run --rm \
   '
 ```
 
-Fedora `.rpm` — do not build this directly on Debian, since the spec uses
-Fedora `BuildRequires` package names and the bundled runtime links private
-Qt APIs:
+Fedora `.rpm` — must be built on Fedora (or a Fedora container): the spec
+uses Fedora `BuildRequires` package names and the bundled runtime links
+private Qt APIs:
 
 ```sh
 docker run --rm \
@@ -206,18 +206,31 @@ Socket: `$XDG_RUNTIME_DIR/dplayer-<pid>.sock` — JSON lines
 `{"id","method","params"}` → `{"id","result"|"error"}`; events arrive as
 `{"event": topic, "data": ...}` after `{"method":"subscribe"}`.
 
-| method | params | topic/data |
+Player control methods are asynchronous: the daemon publishes them on
+`player.cmd` and the UI executes them against mpv, so a successful reply means
+accepted/queued rather than executed.
+
+| method | params | effect |
 |---|---|---|
-| `player.open` | `urls`, `append` | → `player.cmd` `{action:"open",...}` |
-| `player.play/pause/toggle/stop/next/previous/quit` | — | → `player.cmd` |
-| `player.seek` / `player.seekTo` / `player.setPosition` | `offset` / `position` | → `player.cmd` |
-| `player.volume` `player.mute` `player.speed` `player.loop` `player.shuffle` | `value` / `mode` | → `player.cmd` |
-| `player.command` | `args:[...]` raw mpv cmd | → `player.cmd` |
-| `player.report` | full snapshot | → `player` topic broadcast |
-| `player.status` | — | returns snapshot |
-| `ui.show` | — | → `ui` topic |
+| `player.open` | `urls`/`path`, `append` | open media, replacing or appending to the playlist |
+| `player.play/pause/toggle/stop/next/previous/quit` | — | transport and playlist navigation |
+| `player.seek` / `player.seekTo` / `player.setPosition` | `offset` / `position` seconds | relative/absolute seek |
+| `player.seekPercent` | `percent` | percent seek |
+| `player.volume` `player.mute` `player.speed` `player.loop` `player.shuffle` | `value` / `mode` | audio, rate, loop and shuffle control |
+| `player.frameStep/frameBackStep` | — | frame stepping |
+| `player.playlistPlayIndex` `player.playlistRemove` `player.playlistMove` | `index` / `from`,`to` | playlist entry control |
+| `player.playlistClear` | — | clear playlist |
+| `player.cycleAudio` `player.cycleSubtitle` `player.cycleSubVisibility` | — | cycle tracks/subtitle visibility |
+| `player.setAudioId` `player.setSubtitleId` | `id` | select tracks |
+| `player.screenshot` | — | mpv screenshot |
+| `player.command` | `args:[...]` raw mpv cmd | escape hatch for other mpv commands |
+| `player.report` | snapshot | UI state report (broadcast on `player`) |
+| `player.status` | — | last reported playback, track-id and window state |
+| `player.playlist` / `player.trackList` | — | cached playlist / track list (also broadcast on same-named topics when they change) |
+| `ui.show` `ui.hide` `ui.toggle` | — | window visibility |
 | `system.colorScheme.get` | — | portal color-scheme |
-| `app.quit`, `version`, `describe`, `ping` | — | — |
+| `app.quit`, `version`, `describe`, `ping` | — | lifecycle/meta |
+| `files.*` | file-browser params | list/watch/stat/thumbnails plus mkdir/rename/trash for the picker |
 
 MPRIS: `org.mpris.MediaPlayer2.dplayer` (PlaybackStatus, LoopStatus, Rate,
 Shuffle, Volume, Position, Metadata, Seeked, OpenUri, Raise/Quit).

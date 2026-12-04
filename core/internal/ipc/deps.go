@@ -18,7 +18,12 @@ const TopicCmd = "player.cmd"
 // (the CLI `status` stream, a DMS plugin, ...).
 const TopicPlayer = "player"
 
-// TopicUI carries window actions ({action: "show"|"open", locations: [...]}).
+// TopicPlaylist and TopicTrackList broadcast the large media lists only when
+// the UI reports a change. The same names are query methods for the cached copy.
+const TopicPlaylist = "player.playlist"
+const TopicTrackList = "player.trackList"
+
+// TopicUI carries window actions ({action: "show"|"hide"|"toggle"}).
 const TopicUI = "ui"
 
 // TopicTray reports tray-icon availability ({active: bool}) so the UI knows

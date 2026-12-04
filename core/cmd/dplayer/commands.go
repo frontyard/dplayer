@@ -16,15 +16,89 @@ import (
 	"github.com/duxlabs-dev/dux-go/ipc"
 )
 
+const ipcHelp = `
+IPC:
+  Use dplayer ipc <method> key=value. Values that parse as JSON become JSON
+  values; everything else is sent as a string. Player control is asynchronous:
+  a successful reply means accepted/queued, not that mpv already executed it.
+  dplayer ipc describe returns the machine-readable method list.
+
+Playback and opening:
+  player.open               urls='["file:///a.mp4"]' or path=..., append=true|false
+  player.play, player.pause, player.toggle, player.stop
+  player.next, player.previous, player.quit
+  player.seek               offset=SECONDS (relative)
+  player.seekTo             position=SECONDS (absolute)
+  player.setPosition        position=SECONDS (absolute alias)
+  player.seekPercent        percent=0..100
+  player.frameStep, player.frameBackStep
+  player.volume             value=0..100
+  player.mute               value=true|false
+  player.speed              value=RATE
+  player.loop               mode=no|file|playlist
+  player.shuffle            value=true|false
+  player.command            args='["mpv-command","arg"]' (raw mpv escape hatch)
+
+Playlist, tracks, and subtitles:
+  player.playlistPlayIndex  index=N
+  player.playlistRemove     index=N
+  player.playlistMove       from=N to=M
+  player.playlistClear
+  player.cycleAudio, player.cycleSubtitle, player.cycleSubVisibility
+  player.setAudioId         id=N
+  player.setSubtitleId      id=N
+  player.screenshot
+
+Window, state, and meta:
+  ui.show, ui.hide, ui.toggle
+  app.quit
+  player.status             compact playback/window snapshot
+  player.playlist           cached playlist entries
+  player.trackList          cached audio/subtitle/video tracks
+  player.report             UI-internal state upload
+  system.colorScheme.get
+  version, describe, ping, subscribe, unsubscribe
+
+Events:
+  subscribe                 topics='["player","player.playlist","player.trackList"]'
+  Topics: player, player.playlist, player.trackList, system, tray,
+  files:<watchId>. player.cmd and ui are internal bridge topics.
+
+File-browser service used by the picker:
+  files.list, files.watch, files.unwatch       directory listing and watches
+  files.stat, files.count, files.thumbnail     metadata and thumbnails
+  files.icon, files.userDirs                   icons and standard directories
+  files.size, files.sizeCancel                 recursive size calculation
+  files.mkdir, files.rename, files.trash       mutations
+  files.resolveLocation, files.preview         picker navigation/text preview
+  files.imageSize                              image dimensions
+
+Environment overrides:
+  DPLAYER_SOCKET=PATH            daemon socket override for dplayer ipc
+  DPLAYER_SHELL_DIR=DIR          UI config directory (same as --config)
+  DPLAYER_QML_DIR=DIR            preferred DuxPlayer QML plugin directory
+  DPLAYER_QS_CHILD=1             use upstream qs instead of the bundled runtime
+  DPLAYER_ENABLE_HOTRELOAD=1     hot-reload QML while developing
+  DPLAYER_START_HIDDEN=1         start hidden (normally set by run --hidden)
+  DPLAYER_HWDEC=MODE             mpv hardware decoding override (default auto)
+  DPLAYER_AO=AO                  mpv audio output override (default pulse)
+  DPLAYER_LOG_LEVEL=LEVEL        debug, info, warn, error, or fatal
+  DPLAYER_LOG_FILE=PATH          append logs to a file as well as stderr
+  DPLAYER_LOG_NO_COLOR=1         disable colored logs`
+
 var rootCmd = &cobra.Command{
 	Use:   "dplayer [files...]",
 	Short: "Dux Player — mpv-based audio/video player",
 	Long: `dplayer plays audio and video through mpv, with a quickshell UI.
 
-  dplayer file.mp4            open files in the running instance (starts it)
-  dplayer                     show the window
-  dplayer run                 launch backend + UI in the foreground
-  dplayer ipc <method> [k=v]  send a raw IPC request`,
+Examples:
+  dplayer file.mp4                     open files in the running instance (starts it)
+  dplayer                              show the window
+  dplayer open --append a.mp3 b.mp3    append files to the playlist
+  dplayer run                          launch backend + UI in the foreground
+  dplayer status --watch               stream playback state
+  dplayer ipc player.seekPercent percent=50
+` + ipcHelp,
 	Args:                  cobra.ArbitraryArgs,
 	DisableFlagsInUseLine: true,
 	RunE: func(_ *cobra.Command, args []string) error {
@@ -83,8 +157,14 @@ var statusCmd = &cobra.Command{
 }
 
 var ipcCmd = &cobra.Command{
-	Use:                   "ipc <method> [key=value...]",
-	Short:                 "Send an IPC request to the running dplayer daemon",
+	Use:   "ipc <method> [key=value...]",
+	Short: "Send an IPC request to the running dplayer daemon",
+	Long:  "Send an IPC request to the running dplayer daemon." + ipcHelp,
+	Example: `  dplayer ipc player.toggle
+  dplayer ipc player.volume value=75
+  dplayer ipc player.playlistMove from=0 to=2
+  dplayer ipc player.command args='["cycle","sub-visibility"]'
+  dplayer ipc subscribe topics='["player","player.playlist"]'`,
 	Args:                  cobra.MinimumNArgs(1),
 	DisableFlagsInUseLine: true,
 	RunE: func(_ *cobra.Command, args []string) error {

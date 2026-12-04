@@ -46,11 +46,22 @@ FloatingWindow {
     // Window close is app quit: tell the daemon so it can tear down cleanly.
     onClosed: DuxPlayerService.quit()
 
+    Component.onCompleted: {
+        if (DuxPlayerService.connected)
+            reportNow(true);
+    }
+
     // Entering fullscreen briefly reveals the floating strips before autohide.
     onFullscreenChanged: {
         if (window.fullscreen)
             controlsLayer.reveal();
+        reportNow();
     }
+    onVisibleChanged: reportNow()
+    onPlaylistOpenChanged: reportNow()
+    onInfoOpenChanged: reportNow()
+    onZoomFactorChanged: reportNow()
+    onAspectModeIndexChanged: reportNow()
 
     FloatingWindowControls {
         id: windowControls
@@ -139,6 +150,15 @@ FloatingWindow {
         case "setPosition":
             player.seekAbsolute(data.position || 0);
             break;
+        case "seekPercent":
+            player.seekPercent(Math.max(0, Math.min(100, data.percent ?? 0)));
+            break;
+        case "frameStep":
+            player.frameStep();
+            break;
+        case "frameBackStep":
+            player.frameBackStep();
+            break;
         case "volume":
             player.setVolume(Math.max(0, Math.min(100, data.value ?? player.volume)));
             break;
@@ -153,6 +173,41 @@ FloatingWindow {
             break;
         case "shuffle":
             player.setShuffle(data.value === true);
+            break;
+        case "playlistPlayIndex":
+            if (data.index !== undefined)
+                player.playlistPlayIndex(data.index);
+            break;
+        case "playlistRemove":
+            if (data.index !== undefined)
+                player.playlistRemove(data.index);
+            break;
+        case "playlistClear":
+            player.playlistClear();
+            break;
+        case "playlistMove":
+            if (data.from !== undefined && data.to !== undefined)
+                player.playlistMove(data.from, data.to);
+            break;
+        case "cycleAudio":
+            player.cycleAudio();
+            break;
+        case "cycleSubtitle":
+            player.cycleSubtitle();
+            break;
+        case "cycleSubVisibility":
+            player.cycleSubVisibility();
+            break;
+        case "setAudioId":
+            if (data.id !== undefined)
+                player.setAudioId(data.id);
+            break;
+        case "setSubtitleId":
+            if (data.id !== undefined)
+                player.setSubtitleId(data.id);
+            break;
+        case "screenshot":
+            player.screenshot();
             break;
         case "command":
             if (Array.isArray(data.args))
@@ -182,12 +237,16 @@ FloatingWindow {
         function onPlayerCommand(data) {
             window.handleCommand(data);
         }
+        function onConnectedChanged() {
+            if (DuxPlayerService.connected)
+                window.reportNow(true);
+        }
     }
 
     // ---- state reporting -------------------------------------------------------
 
-    function reportNow() {
-        DuxPlayerService.report({
+    function reportNow(includeDetails) {
+        const snap = {
             "position": player.position,
             "duration": player.duration,
             "paused": player.paused,
@@ -201,13 +260,31 @@ FloatingWindow {
             "metadata": player.metadata,
             "playlistPos": player.playlistPos,
             "playlistCount": player.playlistCount,
+            "videoParams": player.videoParams,
             "loopFile": player.loopFile,
             "loopPlaylist": player.loopPlaylist,
             "shuffle": player.shuffle,
             "hasVideo": player.hasVideo,
+            "seeking": player.seeking,
+            "pausedForCache": player.pausedForCache,
+            "cacheBufferingState": player.cacheBufferingState,
+            "audioId": player.audioId,
+            "subtitleId": player.subtitleId,
+            "subVisibility": player.subVisibility,
             "hwdecCurrent": player.hwdecCurrent,
-            "hwdecConfigured": player.hwdecConfigured
-        });
+            "hwdecConfigured": player.hwdecConfigured,
+            "windowVisible": window.visible,
+            "fullscreen": window.fullscreen,
+            "playlistPanelOpen": window.playlistOpen,
+            "infoPanelOpen": window.infoOpen,
+            "zoomFactor": window.zoomFactor,
+            "aspectMode": aspectModes[aspectModeIndex].value
+        };
+        if (includeDetails === true) {
+            snap.playlist = player.playlist;
+            snap.trackList = player.trackList;
+        }
+        DuxPlayerService.report(snap);
     }
 
     Timer {
@@ -232,8 +309,17 @@ FloatingWindow {
         function onSpeedChanged() { window.reportNow(); }
         function onVolumeChanged() { window.reportNow(); }
         function onMutedChanged() { window.reportNow(); }
-        function onPlaylistPosChanged() { window.reportNow(); }
-        function onPlaylistCountChanged() { window.reportNow(); }
+        function onPlaylistPosChanged() { window.reportNow(true); }
+        function onPlaylistCountChanged() { window.reportNow(true); }
+        function onPlaylistChanged() { window.reportNow(true); }
+        function onTrackListChanged() { window.reportNow(true); }
+        function onVideoParamsChanged() { window.reportNow(); }
+        function onSeekingChanged() { window.reportNow(); }
+        function onPausedForCacheChanged() { window.reportNow(); }
+        function onCacheBufferingStateChanged() { window.reportNow(); }
+        function onAudioIdChanged() { window.reportNow(); }
+        function onSubtitleIdChanged() { window.reportNow(); }
+        function onSubVisibilityChanged() { window.reportNow(); }
         function onLoopFileChanged() { window.reportNow(); }
         function onLoopPlaylistChanged() { window.reportNow(); }
         function onShuffleChanged() { window.reportNow(); }

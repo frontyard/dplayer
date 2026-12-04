@@ -173,7 +173,7 @@ public:
             mpv_render_context_set_update_callback(item->m_gl, MpvItem::renderUpdateCallback,
                                                    item);
             // mpv's libmpv VO requires this context before it initializes
-            // video; open() calls issued earlier were parked on m_pendingOpen.
+            // video; open calls issued earlier are parked in m_pendingOpens.
             if (!item->m_ctxReady.exchange(true))
                 emit item->renderContextReady();
         }
@@ -283,10 +283,14 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     connect(this, &MpvItem::renderUpdateRequested, this, [this] { update(); });
     connect(this, &MpvItem::eventUpdateRequested, this, &MpvItem::dispatchMpvEvents);
     connect(this, &MpvItem::renderContextReady, this, [this] {
-        if (!m_pendingOpen.isEmpty()) {
-            const QString url = m_pendingOpen;
-            m_pendingOpen.clear();
-            open(url);
+        const QList<PendingOpen> pending = m_pendingOpens;
+        m_pendingOpens.clear();
+        m_openQueueActive = false;
+        for (const PendingOpen &pendingOpen : pending) {
+            if (pendingOpen.append)
+                openAppend(pendingOpen.url);
+            else
+                open(pendingOpen.url);
         }
     });
 
@@ -534,13 +538,22 @@ QVariant MpvItem::getMpvProperty(const QString &name) const {
 }
 
 void MpvItem::open(const QString &url) {
-    if (!m_ctxReady.load()) {
-        m_pendingOpen = url;
+    if (!m_ctxReady.load() || m_openQueueActive) {
+        m_openQueueActive = true;
+        m_pendingOpens.append({url, false});
         return;
     }
     command({QStringLiteral("loadfile"), url});
 }
-void MpvItem::openAppend(const QString &url) { command({QStringLiteral("loadfile"), url, QStringLiteral("append-play")}); }
+
+void MpvItem::openAppend(const QString &url) {
+    if (!m_ctxReady.load() || m_openQueueActive) {
+        m_openQueueActive = true;
+        m_pendingOpens.append({url, true});
+        return;
+    }
+    command({QStringLiteral("loadfile"), url, QStringLiteral("append-play")});
+}
 void MpvItem::togglePause() { command({QStringLiteral("cycle"), QStringLiteral("pause")}); }
 void MpvItem::stop() { command({QStringLiteral("stop")}); }
 void MpvItem::seekRelative(double seconds) { command({QStringLiteral("seek"), seconds, QStringLiteral("relative")}); }

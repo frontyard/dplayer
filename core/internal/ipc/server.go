@@ -61,17 +61,27 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 		handleReport(w, req, deps)
 	case "player.status":
 		handleStatus(w, req, deps)
+	case TopicPlaylist:
+		w.Respond(req.ID, map[string]any{"playlist": deps.Store.Details().Playlist})
+	case TopicTrackList:
+		w.Respond(req.ID, map[string]any{"trackList": deps.Store.Details().TrackList})
 	case "player.open":
 		handleOpen(w, req, deps)
 	case "player.play", "player.pause", "player.toggle", "player.stop",
-		"player.next", "player.previous", "player.quit":
+		"player.next", "player.previous", "player.quit",
+		"player.frameStep", "player.frameBackStep", "player.playlistClear",
+		"player.cycleAudio", "player.cycleSubtitle", "player.cycleSubVisibility",
+		"player.screenshot":
 		simpleCmd(w, req, deps)
-	case "player.seek", "player.seekTo", "player.setPosition",
+	case "player.seek", "player.seekTo", "player.setPosition", "player.seekPercent",
 		"player.volume", "player.mute", "player.speed",
-		"player.loop", "player.shuffle", "player.command":
+		"player.loop", "player.shuffle", "player.command",
+		"player.playlistPlayIndex", "player.playlistRemove", "player.playlistMove",
+		"player.setAudioId", "player.setSubtitleId":
 		paramCmd(w, req, deps)
-	case "ui.show":
-		deps.Publish(TopicUI, map[string]any{"action": "show"})
+	case "ui.show", "ui.hide", "ui.toggle":
+		action := req.Method[len("ui."):]
+		deps.Publish(TopicUI, map[string]any{"action": action})
 		w.Respond(req.ID, map[string]any{"ok": true})
 	case "system.colorScheme.get":
 		w.Respond(req.ID, readAppearance())
@@ -88,35 +98,73 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 
 var methods = []string{
 	"version", "describe", "subscribe", "unsubscribe", "ping",
-	"player.report", "player.status", "player.open",
+	"player.report", "player.status", "player.playlist", "player.trackList", "player.open",
 	"player.play", "player.pause", "player.toggle", "player.stop",
 	"player.next", "player.previous", "player.quit",
-	"player.seek", "player.seekTo", "player.setPosition",
+	"player.seek", "player.seekTo", "player.setPosition", "player.seekPercent",
 	"player.volume", "player.mute", "player.speed",
 	"player.loop", "player.shuffle", "player.command",
-	"ui.show", "app.quit", "system.colorScheme.get",
+	"player.frameStep", "player.frameBackStep",
+	"player.playlistPlayIndex", "player.playlistRemove", "player.playlistClear", "player.playlistMove",
+	"player.cycleAudio", "player.cycleSubtitle", "player.cycleSubVisibility",
+	"player.setAudioId", "player.setSubtitleId", "player.screenshot",
+	"ui.show", "ui.hide", "ui.toggle", "app.quit", "system.colorScheme.get",
 	"files.list", "files.watch", "files.unwatch", "files.stat",
 	"files.count", "files.thumbnail", "files.icon", "files.userDirs",
 	"files.size", "files.sizeCancel", "files.mkdir", "files.rename",
 	"files.trash", "files.resolveLocation", "files.preview", "files.imageSize",
 }
 
+func Methods() []string {
+	return append([]string(nil), methods...)
+}
+
+type decodedReport struct {
+	snapshot     state.Snapshot
+	playlist     []map[string]any
+	trackList    []map[string]any
+	hasPlaylist  bool
+	hasTrackList bool
+}
+
+func decodeReport(params map[string]any) (decodedReport, error) {
+	raw, err := json.Marshal(params)
+	if err != nil {
+		return decodedReport{}, err
+	}
+	var report decodedReport
+	if err := json.Unmarshal(raw, &report.snapshot); err != nil {
+		return decodedReport{}, err
+	}
+	var details state.Details
+	if err := json.Unmarshal(raw, &details); err != nil {
+		return decodedReport{}, err
+	}
+	_, report.hasPlaylist = params["playlist"]
+	_, report.hasTrackList = params["trackList"]
+	report.playlist = details.Playlist
+	report.trackList = details.TrackList
+	return report, nil
+}
+
 // handleReport ingests the state snapshot the UI pushes.
 func handleReport(w *ConnWriter, req Request, deps *Deps) {
-	raw, err := json.Marshal(req.Params)
+	report, err := decodeReport(req.Params)
 	if err != nil {
-		w.RespondError(req.ID, "bad params")
-		return
-	}
-	var snap state.Snapshot
-	if err := json.Unmarshal(raw, &snap); err != nil {
 		w.RespondError(req.ID, "bad snapshot: "+err.Error())
 		return
 	}
-	deps.Store.Update(snap)
+	deps.Store.UpdateDetails(report.playlist, report.trackList, report.hasPlaylist, report.hasTrackList)
+	deps.Store.Update(report.snapshot)
 	w.Respond(req.ID, map[string]any{"ok": true})
 	// Fan the state out to `player` subscribers (CLI watchers, plugins).
-	deps.Bus.Publish(TopicPlayer, snap)
+	deps.Bus.Publish(TopicPlayer, report.snapshot)
+	if report.hasPlaylist {
+		deps.Bus.Publish(TopicPlaylist, map[string]any{"playlist": report.playlist})
+	}
+	if report.hasTrackList {
+		deps.Bus.Publish(TopicTrackList, map[string]any{"trackList": report.trackList})
+	}
 }
 
 func handleStatus(w *ConnWriter, req Request, deps *Deps) {
@@ -145,17 +193,23 @@ func handleOpen(w *ConnWriter, req Request, deps *Deps) {
 	w.Respond(req.ID, map[string]any{"ok": true, "count": len(urls)})
 }
 
+func playerAction(method string) string {
+	action := strings.TrimPrefix(method, "player.")
+	if action == "previous" {
+		return "prev"
+	}
+	return action
+}
+
 // simpleCmd forwards a no-argument player command to the UI.
 func simpleCmd(w *ConnWriter, req Request, deps *Deps) {
-	action := req.Method[len("player."):]
-	deps.Publish(TopicCmd, map[string]any{"action": action})
+	deps.Publish(TopicCmd, map[string]any{"action": playerAction(req.Method)})
 	w.Respond(req.ID, map[string]any{"ok": true})
 }
 
 // paramCmd forwards a command with its params verbatim.
 func paramCmd(w *ConnWriter, req Request, deps *Deps) {
-	action := req.Method[len("player."):]
-	data := map[string]any{"action": action}
+	data := map[string]any{"action": playerAction(req.Method)}
 	for k, v := range req.Params {
 		data[k] = v
 	}
