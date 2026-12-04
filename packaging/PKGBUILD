@@ -36,6 +36,4 @@ package() {
   # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dplayer
   mkdir -p "$pkgdir"/usr/lib/dplayer
   cp -a "$srcdir/qtbase-root/usr/lib/dplayer/." "$pkgdir"/usr/lib/dplayer/
-  rm -f "$pkgdir"/usr/share/applications/mimeinfo.cache \
-        "$pkgdir"/usr/share/icons/hicolor/icon-theme.cache
 }

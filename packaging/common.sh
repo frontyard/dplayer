@@ -2,31 +2,36 @@
 #   . "$(dirname "$0")/common.sh"; resolve_version
 #
 # Sets PKGVER (deb/arch version), RPMVER/RPMREL (rpm Version/Release) and
-# DESC (raw git describe) from the closest git tag, falling back to a
-# 0.0.0 snapshot version on untagged trees.
+# DESC (raw git describe) from the closest git tag. Source tarballs carry the
+# resolved DESC in .pkgversion so builds outside a git checkout — or nested
+# inside another repo — produce the same version.
 resolve_version() {
-    DESC=$(git describe --tags --always --dirty 2>/dev/null || true)
+    if [ -f .pkgversion ]; then
+        DESC=$(cat .pkgversion)
+    else
+        DESC=$(git describe --tags --always --dirty 2>/dev/null || true)
+        if [ -n "$DESC" ] && ! git describe --tags >/dev/null 2>&1; then
+            # no tags reachable: --always yields a bare sha — anchor it at 0.0.0
+            DESC="0.0.0-g$DESC"
+        fi
+    fi
     DESC=${DESC#v}
     case "$DESC" in
-    ""|dev)
+    "")
         DESC=0.0.0
         PKGVER=0.0.0
-        RPMVER=0.0.0
-        RPMREL=1
         ;;
     *-*)
         # Post-tag snapshot: "1.2-3-gabc" -> "1.2.3.gabc" (sorts after the
         # tag). Dot-separated works for deb, rpm and pacman alike.
         PKGVER=$(printf '%s' "$DESC" | tr '-' '.')
-        RPMVER=$PKGVER
-        RPMREL=0.1
         ;;
     *)
         PKGVER=$DESC
-        RPMVER=$DESC
-        RPMREL=1
         ;;
     esac
+    RPMVER=$PKGVER
+    RPMREL=1
     export PKGVER RPMVER RPMREL DESC
 }
 
@@ -34,6 +39,8 @@ resolve_version() {
 # Packs the whole checkout (incl. the dux-qml-common submodule working tree)
 # as a pristine source tarball that unpacks into <dirname>/.
 make_src_tarball() {
+    vdir=$(mktemp -d)
+    printf '%s\n' "$DESC" > "$vdir/.pkgversion"
     # The transform anchors on "./" because it also rewrites symlink targets —
     # "^." alone would mangle "../dux-qml-common/DCommon" into a dangling link.
     tar --exclude-vcs \
@@ -43,5 +50,7 @@ make_src_tarball() {
         --exclude='./core/internal/shellembed/dist' \
         --exclude='./qml-plugin/build' \
         --transform "s,^\./,$2/," \
-        -czf "$1" -C . .
+        -czf "$1" -C . . -C "$vdir" ./.pkgversion || rc=$?
+    rm -rf "$vdir"
+    return "${rc:-0}"
 }

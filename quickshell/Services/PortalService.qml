@@ -15,7 +15,8 @@ Singleton {
     property string accentColor: "#FF7800"
     readonly property bool accentAvailable: accentColor !== ""
 
-    readonly property bool systemPrefersLight: available && systemColorScheme === 2
+    // Only 1 is explicit dark: GNOME reports light mode as 0, never 2
+    readonly property bool systemPrefersLight: available && systemColorScheme !== 1
 
     function _apply(data) {
         if (!data)

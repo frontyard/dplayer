@@ -20,6 +20,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Dark/light system changes never applied on GNOME desktops (e.g. Fedora
+  Workstation) when themeMode was "auto": GNOME reports its light style as
+  portal color-scheme 0 ("no preference") — its toggle never emits 2 — so
+  the app stayed dark in both states while the accent color still updated.
+  Only an explicit prefer-dark (1) now counts as dark
+- Packages could ship `/usr/share/applications/intent.cache`: desktop-file-utils
+  0.29's `update-desktop-database` (run by `make install`) writes it next to
+  `mimeinfo.cache`, and the generated file conflicts with the system's own
+  copy at install time. `make install` no longer runs the desktop/icon cache
+  refreshers — distro package triggers regenerate the caches on real installs,
+  so nothing is generated into DESTDIR staging trees anymore
+- Package versions were inconsistent across formats: builds outside a git
+  checkout fell back to `0.0.0`, tagless trees produced a bare sha, and rpm
+  snapshots got `Release 0.1` while deb/arch used `1`. Source tarballs now
+  embed the resolved git-describe in `.pkgversion` (read back by
+  `resolve_version` and the Makefile `VERSION` fallback), untagged trees
+  resolve to `0.0.0.g<sha>`, and rpm `Release` is always `1` — same commit,
+  same version on every format
 - Package and local builds silently compiled against go1.27.0: with no
   `toolchain` directive, `GOTOOLCHAIN=auto` resolves the `go 1.27` floor
   exactly, so shipped binaries missed the stdlib security fixes in

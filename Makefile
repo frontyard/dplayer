@@ -4,7 +4,7 @@ BINDIR := $(PREFIX)/bin
 LIBDIR ?= $(PREFIX)/lib/dplayer
 DATADIR := $(PREFIX)/share
 
-VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+VERSION ?= $(shell cat .pkgversion 2>/dev/null || git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.Version=$(VERSION)
 
 .PHONY: all build plugin release shell-embed install uninstall clean \
@@ -43,8 +43,6 @@ install: release plugin
 	install -Dm644 assets/dplayer-servicemenu.desktop '$(DESTDIR)$(DATADIR)/kio/servicemenus/dplayer.desktop'
 	install -d '$(DESTDIR)$(DATADIR)/dbus-1/services'
 	sed 's|@BINDIR@|$(BINDIR)|' assets/org.mpris.MediaPlayer2.dplayer.service > '$(DESTDIR)$(DATADIR)/dbus-1/services/org.mpris.MediaPlayer2.dplayer.service'
-	-update-desktop-database '$(DESTDIR)$(DATADIR)/applications' 2>/dev/null
-	-update-icon-caches '$(DESTDIR)$(DATADIR)/icons/hicolor' 2>/dev/null
 
 uninstall:
 	rm -f '$(DESTDIR)$(BINDIR)/dplayer'
