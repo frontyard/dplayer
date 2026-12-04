@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Live desktop theme detection: dark/light switches apply while the
+  player is running (themeMode "auto"). The mode comes from the DMS
+  palette's own flag when DMS is present — its light toggle never reaches
+  the xdg portal — and from the portal color-scheme otherwise; on desktops
+  exposing an accent color (GNOME 47+, KDE Plasma 6) the palette re-hues
+  toward it Material-You style when no DMS palette is present — tones stay
+  put, chroma scales per role, a grey accent naturally yields a monochrome
+  theme
+
+### Fixed
+
+- Package and local builds silently compiled against go1.27.0: with no
+  `toolchain` directive, `GOTOOLCHAIN=auto` resolves the `go 1.27` floor
+  exactly, so shipped binaries missed the stdlib security fixes in
+  1.27.1–1.27.4. `toolchain go1.27.4` is now pinned in go.mod
+- Floating controls could stay visible indefinitely: unfiltered mouse
+  motion bypassed the movement deadzone, and the one-shot autohide timer
+  stopped when hiding was inhibited once. Autohide now uses a repeating
+  inactivity watchdog, with clicks tracked through a passive input monitor
+  and slow pointer drift ignored
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -22,15 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   visible; resting the cursor on either bar pins them indefinitely.
   Sensor jitter is filtered through a movement deadzone plus a
   net-displacement check when the autohide timer fires
-- Live desktop theme detection: dark/light switches apply while the
-  player is running (themeMode "auto"). The mode comes from the DMS
-  palette's own flag when DMS is present — its light toggle never reaches
-  the xdg portal — and from the portal color-scheme otherwise; on desktops
-  exposing an accent color (GNOME 47+, KDE Plasma 6) the palette re-hues
-  toward it Material-You style when no DMS palette is present — tones stay
-  put, chroma scales per role, a grey accent naturally yields a monochrome
-  theme
-
 ### Changed
 
 - Header and controls bar are floating semi-transparent overlay cards in

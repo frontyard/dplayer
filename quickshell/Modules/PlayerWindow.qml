@@ -221,13 +221,14 @@ FloatingWindow {
         target: player
         function onPausedChanged() {
             window.reportNow();
-            // the autohide timer only runs while playing; reveal on pause so
-            // the controls never stay hidden in a state they can't re-hide.
-            if (player.paused)
-                controlsLayer.reveal();
+            controlsLayer.reveal();
         }
         function onPathChanged() { window.reportNow(); }
-        function onIdleActiveChanged() { window.reportNow(); }
+        function onIdleActiveChanged() {
+            window.reportNow();
+            if (!player.idleActive)
+                controlsLayer.reveal();
+        }
         function onSpeedChanged() { window.reportNow(); }
         function onVolumeChanged() { window.reportNow(); }
         function onMutedChanged() { window.reportNow(); }
@@ -320,15 +321,11 @@ FloatingWindow {
             }
         }
 
-        // hover surface: reveals controls, plays/pauses on double click
+        // click surface: reveals controls, toggles fullscreen on double click
         MouseArea {
             anchors.fill: parent
-            hoverEnabled: true
             acceptedButtons: Qt.LeftButton
 
-            onPositionChanged: controlsLayer.reveal()
-            onEntered: controlsLayer.reveal()
-            onExited: { /* the autohide timer decides */ }
             onClicked: controlsLayer.reveal()
             onDoubleClicked: window.toggleFullscreen()
         }
@@ -362,44 +359,6 @@ FloatingWindow {
     Shortcut {
         sequence: "Escape"
         onActivated: window.escapePressed()
-    }
-
-    // Any mouse movement anywhere in the window keeps the chrome alive.
-    // Sensors emit constant jitter and slow drift when physically still,
-    // which would re-arm the autohide forever — the autohide therefore only
-    // looks at net displacement between timer runs, and the visual reveal
-    // uses the same displacement so noise can't undo a hide either.
-    HoverHandler {
-        id: winHover
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-        property point anchor: Qt.point(-1000, -1000)
-        readonly property real movedDistance: {
-            const dx = point.position.x - anchor.x;
-            const dy = point.position.y - anchor.y;
-            return Math.sqrt(dx * dx + dy * dy);
-        }
-        onPointChanged: {
-            if (movedDistance > 25) {
-                controlsLayer.reveal();
-                anchor = point.position;
-            }
-        }
-        function resetAnchor() {
-            anchor = point.position;
-        }
-
-        // controlsLayer's children coordinates match ours (both fill the
-        // window), so the bar hit-tests are plain rect checks. HoverHandler
-        // instances on the bars themselves can't be trusted: their hovered
-        // state depends on leave-event delivery and gets stuck true.
-        function overBar() {
-            const p = point.position;
-            if (p.x < 12 || p.x > controlsLayer.width - 12)
-                return false;
-            if (p.y >= 12 && p.y <= 12 + topBar.height)
-                return true;
-            return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
-        }
     }
 
     function toggleFullscreen() {
@@ -600,20 +559,23 @@ FloatingWindow {
         anchors.fill: parent
         opacity: 1
 
+        property double lastActivity: Date.now()
+
         function reveal() {
-            controlsLayer.opacity = 1;
-            if (!player.paused && !player.idleActive)
-                hideTimer.restart();
+            lastActivity = Date.now();
+            opacity = 1;
         }
 
         Timer {
             id: hideTimer
-            interval: 3000
-            running: SettingsData.controlsAutoHide && !player.paused && !player.idleActive
+            interval: 500
+            repeat: true
+            running: window.visible && SettingsData.controlsAutoHide && !player.paused && !player.idleActive && controlsLayer.opacity > 0
             onTriggered: {
-                if (!window.playlistOpen && !window.infoOpen && !winHover.overBar() && winHover.movedDistance < 15)
+                if (window.playlistOpen || window.infoOpen || winHover.overBar() || winPress.active)
+                    return;
+                if (Date.now() - controlsLayer.lastActivity >= 3000)
                     controlsLayer.opacity = 0;
-                winHover.resetAnchor();
             }
         }
 
@@ -701,5 +663,58 @@ FloatingWindow {
         open: window.infoOpen
         player: player
         onCloseRequested: window.infoOpen = false
+    }
+
+    // Passive input monitor: fast motion and presses count as activity,
+    // slow sensor drift does not.
+    Item {
+        anchors.fill: parent
+        z: 1000
+
+        HoverHandler {
+            id: winHover
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            property point anchor: Qt.point(-1000, -1000)
+
+            function distanceFromAnchor() {
+                const dx = point.position.x - anchor.x;
+                const dy = point.position.y - anchor.y;
+                return Math.sqrt(dx * dx + dy * dy);
+            }
+
+            onHoveredChanged: {
+                if (hovered)
+                    controlsLayer.reveal();
+            }
+            onPointChanged: {
+                const velocity = point.velocity;
+                const speed = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y);
+                if (speed > 40 && distanceFromAnchor() > 8) {
+                    controlsLayer.reveal();
+                    anchor = point.position;
+                }
+            }
+
+            // controlsLayer's children coordinates match ours (both fill the
+            // window), so the bar hit-tests are plain rect checks.
+            function overBar() {
+                if (!hovered)
+                    return false;
+                const p = point.position;
+                if (p.x < 12 || p.x > controlsLayer.width - 12)
+                    return false;
+                if (p.y >= 12 && p.y <= 12 + topBar.height)
+                    return true;
+                return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
+            }
+        }
+
+        PointHandler {
+            id: winPress
+            onActiveChanged: {
+                if (active)
+                    controlsLayer.reveal();
+            }
+        }
     }
 }

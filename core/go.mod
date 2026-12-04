@@ -2,6 +2,8 @@ module github.com/frontyard/dplayer/core
 
 go 1.27
 
+toolchain go1.27.4
+
 require (
 	github.com/duxlabs-dev/dux-go v1.6.3-0.20261125135346-0f7c1e6cb026
 	github.com/godbus/dbus/v5 v5.2.2

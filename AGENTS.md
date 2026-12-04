@@ -123,6 +123,9 @@ anything new.
   use it.
 - Never commit or push code unless explicitly asked to do so.
 - Never make a PR unless explicitly asked to do so.
+- Always update CHANGELOG.md (Keep a Changelog, [Unreleased] section)
+  alongside user-facing changes: features, behavior changes, and bug fixes.
+  Internal-only plumbing can be skipped.
 
 ## Common Commands
 

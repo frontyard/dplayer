@@ -58,6 +58,97 @@ make package-rpm     # .rpm  (needs rpm-build, on Fedora)
 make package-arch    # .pkg.tar.zst (needs makepkg, on Arch)
 ```
 
+#### Containerized package builds
+
+These Docker commands need no development packages on the host. They mount
+the checkout, install dependencies inside a container matching the target
+distro, and fix ownership of generated files. Network access is required
+for distro packages, the Go toolchain and the `dux-qt-base` source.
+
+Debian `.deb`:
+
+```sh
+docker run --rm \
+  -v "$PWD:/src" \
+  -w /src \
+  -e HOST_UID="$(id -u)" \
+  -e HOST_GID="$(id -g)" \
+  debian:trixie \
+  sh -c '
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    printf "Types: deb\nURIs: http://deb.debian.org/debian\nSuites: trixie-backports\nComponents: main\n" \
+      > /etc/apt/sources.list.d/trixie-backports.sources
+    apt-get update
+    apt-get install -y --no-install-recommends \
+      git ca-certificates golang-go make g++ pkg-config dpkg-dev \
+      qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpv-dev \
+      cmake ninja-build libcli11-dev spirv-tools libdrm-dev \
+      libxkbcommon-dev libwayland-dev wayland-protocols/trixie-backports \
+      qt6-base-private-dev qt6-declarative-private-dev \
+      qt6-wayland-dev qt6-wayland-private-dev qt6-shadertools-dev \
+      libgbm-dev libegl-dev libvulkan-dev libunwind-dev
+    git config --system --add safe.directory /src
+    GOTOOLCHAIN=auto make package-deb
+    chown -R "$HOST_UID:$HOST_GID" \
+      /src/build /src/core/bin /src/core/internal/shellembed/dist \
+      /src/qml-plugin/build
+  '
+```
+
+Fedora `.rpm` — do not build this directly on Debian, since the spec uses
+Fedora `BuildRequires` package names and the bundled runtime links private
+Qt APIs:
+
+```sh
+docker run --rm \
+  -v "$PWD:/src" \
+  -w /src \
+  -e HOST_UID="$(id -u)" \
+  -e HOST_GID="$(id -g)" \
+  fedora:latest \
+  sh -c '
+    set -e
+    dnf install -y golang make gcc-c++ pkgconf-pkg-config \
+      qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel rpm-build \
+      ca-certificates cmake ninja-build cli11-devel spirv-tools \
+      libdrm-devel libxkbcommon-devel wayland-devel \
+      wayland-protocols-devel qt6-qtbase-private-devel \
+      qt6-qtdeclarative-private-devel qt6-qtwayland-devel \
+      qt6-qtshadertools-devel mesa-libgbm-devel mesa-libEGL-devel \
+      vulkan-headers libunwind-devel git tar gzip findutils
+    git config --system --add safe.directory /src
+    GOTOOLCHAIN=auto make package-rpm
+    chown -R "$HOST_UID:$HOST_GID" /src/build
+  '
+```
+
+Replace `fedora:latest` with a versioned image such as `fedora:42` when
+targeting a specific Fedora release.
+
+Arch `.pkg.tar.zst`:
+
+```sh
+docker run --rm \
+  -v "$PWD:/src" \
+  -w /src \
+  -e HOST_UID="$(id -u)" \
+  -e HOST_GID="$(id -g)" \
+  archlinux:latest \
+  sh -c '
+    set -e
+    pacman -Syu --noconfirm --needed \
+      git sudo go base-devel qt6-base qt6-declarative mpv ca-certificates \
+      cmake ninja cli11 spirv-tools qt6-wayland qt6-shadertools \
+      libdrm libxkbcommon wayland-protocols mesa vulkan-headers libunwind
+    useradd -m builder
+    echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+    git config --system --add safe.directory /src
+    GOTOOLCHAIN=auto make package-arch
+    chown -R "$HOST_UID:$HOST_GID" /src/build
+  '
+```
+
 Artifacts land in `build/`. Each builds `dplayer`, the QML plugin and a
 bundled copy of `libdux-qt-base.so.0` (the Quickshell runtime compiled as a
 shared library, from `packaging/build-qtbase.sh`, pinned via
