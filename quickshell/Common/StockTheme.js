@@ -1,4 +1,5 @@
 .pragma library
+.import "../DCommon/Common/Hct.js" as Hct
 
 // Semantic colors are shared across every preset; presets only carry the
 // Material tonal palette, mirroring Dux Shell's stock themes.
@@ -354,4 +355,32 @@ function presetNames() {
 function presetLabel(name) {
     const preset = DARK[name];
     return preset ? preset.name : name;
+}
+
+// Re-hues a preset toward the desktop accent color, Material-You style:
+// every role keeps the preset's tone but borrows the accent's hue at a
+// role-scaled chroma — primary family full, secondary a third, neutrals a
+// whisper so surfaces track the accent. HCT gamut mapping in fromHct does
+// the clamping. A grey accent naturally lands on a monochrome theme.
+var ACCENT_PRIMARY_CHROMA_MAX = 48;
+
+function deriveFromAccent(base, accentHex) {
+    const src = Hct.toHct(Qt.color(accentHex));
+    const primaryChroma = Math.min(src.chroma, ACCENT_PRIMARY_CHROMA_MAX);
+    const groups = {};
+    groups[primaryChroma] = ["primary", "primaryText", "primaryContainer", "surfaceTint"];
+    groups[primaryChroma * 0.35] = ["secondary"];
+    groups[Math.min(src.chroma * 0.1, 10)] = ["surface", "surfaceText", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest"];
+    groups[Math.min(src.chroma * 0.3, 24)] = ["surfaceVariant", "surfaceVariantText", "outline"];
+
+    const derived = Object.assign({}, base);
+    for (const chroma in groups) {
+        for (const role of groups[chroma]) {
+            if (!base[role])
+                continue;
+            const tone = Hct.toHct(Qt.color(base[role])).tone;
+            derived[role] = String(Hct.fromHct(src.hue, Number(chroma), tone));
+        }
+    }
+    return derived;
 }

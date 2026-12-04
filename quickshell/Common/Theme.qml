@@ -21,7 +21,9 @@ Singleton {
     readonly property string defaultDisplayFontFamily: Fonts.display
     readonly property var log: Log.scoped("Theme")
 
-    // "auto" follows the desktop portal color-scheme; no preference counts as light
+    // "auto" follows the desktop mode: DMS's own flag when its palette is
+    // loaded — the shell's light toggle never reaches the portal — else the
+    // portal color-scheme; no preference counts as light
     readonly property bool isLightMode: {
         switch (SettingsData.themeMode) {
         case "light":
@@ -29,6 +31,8 @@ Singleton {
         case "dark":
             return false;
         default:
+            if (colorsLoaded)
+                return matugenColors.mode === "light";
             return PortalService.systemPrefersLight;
         }
     }
@@ -176,7 +180,11 @@ Singleton {
         case "custom":
             return buildCustomTheme(preset, isLight);
         default:
-            return colorsLoaded ? buildDmsTheme(preset) : preset;
+            if (colorsLoaded)
+                return buildDmsTheme(preset);
+            if (PortalService.accentAvailable)
+                return StockTheme.deriveFromAccent(preset, PortalService.accentColor);
+            return preset;
         }
     }
 

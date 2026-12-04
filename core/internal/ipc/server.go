@@ -10,7 +10,6 @@ import (
 	dankipc "github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
 	"github.com/frontyard/dplayer/core/internal/state"
-	"github.com/godbus/dbus/v5"
 )
 
 type Server = dankipc.Server
@@ -75,7 +74,7 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 		deps.Publish(TopicUI, map[string]any{"action": "show"})
 		w.Respond(req.ID, map[string]any{"ok": true})
 	case "system.colorScheme.get":
-		w.Respond(req.ID, readColorScheme())
+		w.Respond(req.ID, readAppearance())
 	case "app.quit":
 		deps.Publish(TopicCmd, map[string]any{"action": "quit"})
 		w.Respond(req.ID, map[string]any{"ok": true})
@@ -100,37 +99,6 @@ var methods = []string{
 	"files.count", "files.thumbnail", "files.icon", "files.userDirs",
 	"files.size", "files.sizeCancel", "files.mkdir", "files.rename",
 	"files.trash", "files.resolveLocation", "files.preview", "files.imageSize",
-}
-
-// readColorScheme queries the xdg-desktop-portal Settings interface for the
-// org.freedesktop.appearance color-scheme (0 none, 1 dark, 2 light).
-func readColorScheme() map[string]any {
-	out := map[string]any{"available": false, "colorScheme": 0}
-	conn, err := dbus.ConnectSessionBus()
-	if err != nil {
-		return out
-	}
-	defer conn.Close()
-
-	var result dbus.Variant
-	obj := conn.Object("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop")
-	call := obj.Call("org.freedesktop.portal.Settings.Read", 0,
-		"org.freedesktop.appearance", "color-scheme")
-	if call.Err != nil {
-		return out
-	}
-	if err := call.Store(&result); err != nil {
-		return out
-	}
-	var inner dbus.Variant
-	if err := result.Store(&inner); err != nil {
-		return out
-	}
-	if v, ok := inner.Value().(uint32); ok {
-		out["available"] = true
-		out["colorScheme"] = v
-	}
-	return out
 }
 
 // handleReport ingests the state snapshot the UI pushes.

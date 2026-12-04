@@ -45,6 +45,8 @@ func Boot(ctx context.Context, version string) (*Backend, error) {
 	deps.Bus = srv.Bus()
 	go func() { _ = srv.Serve(ctx) }()
 
+	dankipc.WatchAppearance(deps)
+
 	var svc *mpris.Service
 	if m, err := mpris.New(deps); err != nil {
 		log.Warnf("mpris unavailable: %v", err)

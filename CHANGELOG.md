@@ -22,6 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   visible; resting the cursor on either bar pins them indefinitely.
   Sensor jitter is filtered through a movement deadzone plus a
   net-displacement check when the autohide timer fires
+- Live desktop theme detection: dark/light switches apply while the
+  player is running (themeMode "auto"). The mode comes from the DMS
+  palette's own flag when DMS is present — its light toggle never reaches
+  the xdg portal — and from the portal color-scheme otherwise; on desktops
+  exposing an accent color (GNOME 47+, KDE Plasma 6) the palette re-hues
+  toward it Material-You style when no DMS palette is present — tones stay
+  put, chroma scales per role, a grey accent naturally yields a monochrome
+  theme
 
 ### Changed
 

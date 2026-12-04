@@ -11,6 +11,9 @@ Singleton {
     // org.freedesktop.appearance color-scheme: 0 = no preference, 1 = prefer dark, 2 = prefer light
     property int systemColorScheme: 0
     property bool available: false
+    // desktop accent as hex (GNOME 47+/KDE Plasma 6); empty when the desktop exposes none
+    property string accentColor: "#FF7800"
+    readonly property bool accentAvailable: accentColor !== ""
 
     readonly property bool systemPrefersLight: available && systemColorScheme === 2
 
@@ -19,6 +22,7 @@ Singleton {
             return;
         available = data.available === true;
         systemColorScheme = data.colorScheme || 0;
+        accentColor = data.accentColor || "";
     }
 
     function refresh() {
@@ -30,6 +34,7 @@ Singleton {
     }
 
     Component.onCompleted: {
+        DuxPlayerService.subscribeTopic("system", data => root._apply(data));
         if (DuxPlayerService.connected)
             refresh();
     }

@@ -25,6 +25,10 @@ const TopicUI = "ui"
 // whether close-to-tray is possible.
 const TopicTray = "tray"
 
+// TopicSystem broadcasts desktop appearance changes
+// ({available, colorScheme, accentColor}) from the xdg portal watch.
+const TopicSystem = "system"
+
 const APIVersion = 1
 
 type Deps struct {
