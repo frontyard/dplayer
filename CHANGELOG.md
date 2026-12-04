@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
 ### Added
 
 - Live desktop theme detection: dark/light switches apply while the
@@ -139,6 +141,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   builds on tag pushes and manual runs; manual release workflow
   (bump → CHANGELOG → tag → build → GitHub release)
 
-[Unreleased]: https://github.com/frontyard/dplayer/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/frontyard/dplayer/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/frontyard/dplayer/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/frontyard/dplayer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/frontyard/dplayer/releases/tag/v0.1.0
