@@ -20,7 +20,17 @@ make install DESTDIR="$PWD/$ROOT" PREFIX=/usr VERSION="$PKGVER"
 
 # dpkg-shlibdeps wants a debian/control in cwd for package context
 ROOTDIR=$PWD/$ROOT
-install -Dm644 LICENSE "$ROOTDIR/usr/share/doc/dplayer/copyright"
+mkdir -p "$ROOTDIR/usr/share/doc/dplayer"
+{
+    printf '%s\n' 'Dux Player is licensed under the MIT License. Third-party components are inventoried in THIRD_PARTY_LICENSES.md; license texts are in licenses/.'
+    printf '\n'
+    cat LICENSE
+} > "$ROOTDIR/usr/share/doc/dplayer/copyright"
+chmod 644 "$ROOTDIR/usr/share/doc/dplayer/copyright"
+install -Dm644 LICENSE "$ROOTDIR/usr/share/doc/dplayer/LICENSE"
+install -Dm644 THIRD_PARTY_LICENSES.md "$ROOTDIR/usr/share/doc/dplayer/THIRD_PARTY_LICENSES.md"
+install -dm755 "$ROOTDIR/usr/share/doc/dplayer/licenses"
+install -m644 licenses/*.txt "$ROOTDIR/usr/share/doc/dplayer/licenses/"
 CTRL=$PWD/build/deb-work
 mkdir -p "$CTRL/debian"
 printf 'Source: %s\nPackage: %s\nArchitecture: any\n' "$PKG" "$PKG" > "$CTRL/debian/control"

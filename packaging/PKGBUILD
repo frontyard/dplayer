@@ -7,7 +7,7 @@ pkgrel=1
 pkgdesc="mpv-based media player with a Quickshell UI"
 arch=('x86_64')
 url="https://github.com/frontyard/dplayer"
-license=('MIT' 'LGPL-3.0-only' 'Apache-2.0' 'OFL-1.1' 'BSD-2-Clause' 'BSD-3-Clause')
+license=('MIT' 'LGPL-3.0-only' 'LGPL-2.1-only' 'Apache-2.0' 'OFL-1.1' 'BSD-2-Clause' 'BSD-3-Clause' 'HPND-sell-variant')
 # qt6-wayland/svg + libxkbcommon/libunwind/mesa are the bundled Quickshell
 # runtime's needs (qt6-svg is a dlopen'd plugin: icons/images won't render
 # without it; libunwind backs the vendored cpptrace crash handler; mesa/
@@ -33,6 +33,9 @@ package() {
   cd "dplayer-$pkgver"
   make install DESTDIR="$pkgdir" PREFIX=/usr
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/dplayer/LICENSE"
+  install -Dm644 THIRD_PARTY_LICENSES.md "$pkgdir/usr/share/licenses/dplayer/THIRD_PARTY_LICENSES.md"
+  install -dm755 "$pkgdir/usr/share/licenses/dplayer/licenses"
+  install -m644 licenses/*.txt "$pkgdir/usr/share/licenses/dplayer/licenses/"
   # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dplayer
   mkdir -p "$pkgdir"/usr/lib/dplayer
   cp -a "$srcdir/qtbase-root/usr/lib/dplayer/." "$pkgdir"/usr/lib/dplayer/

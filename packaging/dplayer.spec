@@ -5,7 +5,7 @@ Version:        %{dplayer_version}
 Release:        %{dplayer_release}%{?dist}
 Summary:        mpv-based media player with a Quickshell UI
 
-License:        MIT AND LGPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND BSD-2-Clause AND BSD-3-Clause
+License:        MIT AND LGPL-3.0-only AND LGPL-2.1-only AND Apache-2.0 AND OFL-1.1 AND BSD-2-Clause AND BSD-3-Clause AND HPND-sell-variant
 URL:            https://github.com/frontyard/dplayer
 Source0:        dplayer-%{dplayer_version}.tar.gz
 
@@ -41,13 +41,21 @@ packaging/build-qtbase.sh %{_builddir}/qtbase-root
 
 %install
 make install DESTDIR=%{buildroot} PREFIX=%{_prefix} LIBDIR=%{_libdir}/dplayer VERSION=%{dplayer_version}
+install -Dm644 LICENSE %{buildroot}%{_licensedir}/dplayer/LICENSE
+install -Dm644 THIRD_PARTY_LICENSES.md %{buildroot}%{_licensedir}/dplayer/THIRD_PARTY_LICENSES.md
+install -dm755 %{buildroot}%{_licensedir}/dplayer/licenses
+install -m644 licenses/*.txt %{buildroot}%{_licensedir}/dplayer/licenses/
 # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dplayer on
 # every distro, NOT %{_libdir}
 mkdir -p %{buildroot}%{_prefix}/lib/dplayer
 cp -a %{_builddir}/qtbase-root/usr/lib/dplayer/. %{buildroot}%{_prefix}/lib/dplayer/
 
 %files
-%license LICENSE
+%dir %{_licensedir}/dplayer
+%license %{_licensedir}/dplayer/LICENSE
+%license %{_licensedir}/dplayer/THIRD_PARTY_LICENSES.md
+%dir %{_licensedir}/dplayer/licenses
+%license %{_licensedir}/dplayer/licenses/*.txt
 %{_bindir}/dplayer
 %{_libdir}/dplayer/
 %{_prefix}/lib/dplayer/

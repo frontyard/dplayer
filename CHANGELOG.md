@@ -19,8 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--help` and `dplayer ipc --help` now document the complete IPC surface,
   including parameters, event topics, file-browser methods, async command
   semantics, and user-facing environment overrides
-- MIT project license; distro package metadata now identifies the licenses
-  of the project and bundled components
+- MIT project license plus a third-party license inventory and packaged
+  license texts; distro package metadata now identifies the licenses of the
+  project and bundled components
 
 ### Fixed
 
