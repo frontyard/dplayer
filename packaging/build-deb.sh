@@ -20,6 +20,7 @@ make install DESTDIR="$PWD/$ROOT" PREFIX=/usr VERSION="$PKGVER"
 
 # dpkg-shlibdeps wants a debian/control in cwd for package context
 ROOTDIR=$PWD/$ROOT
+install -Dm644 LICENSE "$ROOTDIR/usr/share/doc/dplayer/copyright"
 CTRL=$PWD/build/deb-work
 mkdir -p "$CTRL/debian"
 printf 'Source: %s\nPackage: %s\nArchitecture: any\n' "$PKG" "$PKG" > "$CTRL/debian/control"

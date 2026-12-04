@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-04
-
 ### Added
 
 - IPC now covers window hide/toggle, percent seeking, frame stepping,
@@ -21,14 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--help` and `dplayer ipc --help` now document the complete IPC surface,
   including parameters, event topics, file-browser methods, async command
   semantics, and user-facing environment overrides
-- Live desktop theme detection: dark/light switches apply while the
-  player is running (themeMode "auto"). The mode comes from the DMS
-  palette's own flag when DMS is present — its light toggle never reaches
-  the xdg portal — and from the portal color-scheme otherwise; on desktops
-  exposing an accent color (GNOME 47+, KDE Plasma 6) the palette re-hues
-  toward it Material-You style when no DMS palette is present — tones stay
-  put, chroma scales per role, a grey accent naturally yields a monochrome
-  theme
+- MIT project license; distro package metadata now identifies the licenses
+  of the project and bundled components
 
 ### Fixed
 
@@ -41,6 +33,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MPRIS state stopped updating whenever the tray icon registered: the state
   store kept only one change callback and tray registration replaced the
   MPRIS one. State change notifications now fan out to all subscribers
+
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- Live desktop theme detection: dark/light switches apply while the
+  player is running (themeMode "auto"). The mode comes from the DMS
+  palette's own flag when DMS is present — its light toggle never reaches
+  the xdg portal — and from the portal color-scheme otherwise; on desktops
+  exposing an accent color (GNOME 47+, KDE Plasma 6) the palette re-hues
+  toward it Material-You style when no DMS palette is present — tones stay
+  put, chroma scales per role, a grey accent naturally yields a monochrome
+  theme
+
+### Fixed
+
 - Dark/light system changes never applied on GNOME desktops (e.g. Fedora
   Workstation) when themeMode was "auto": GNOME reports its light style as
   portal color-scheme 0 ("no preference") — its toggle never emits 2 — so

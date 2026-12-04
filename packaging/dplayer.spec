@@ -5,8 +5,7 @@ Version:        %{dplayer_version}
 Release:        %{dplayer_release}%{?dist}
 Summary:        mpv-based media player with a Quickshell UI
 
-# FIXME: project has no LICENSE file yet — update when one is added.
-License:        LicenseRef-Proprietary
+License:        MIT AND LGPL-3.0-only AND Apache-2.0 AND OFL-1.1 AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://github.com/frontyard/dplayer
 Source0:        dplayer-%{dplayer_version}.tar.gz
 
@@ -48,6 +47,7 @@ mkdir -p %{buildroot}%{_prefix}/lib/dplayer
 cp -a %{_builddir}/qtbase-root/usr/lib/dplayer/. %{buildroot}%{_prefix}/lib/dplayer/
 
 %files
+%license LICENSE
 %{_bindir}/dplayer
 %{_libdir}/dplayer/
 %{_prefix}/lib/dplayer/

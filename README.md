@@ -250,3 +250,15 @@ quickshell/     QML UI (shell.qml, Common/ theme, Modules/, Services/, DCommonâ†
 assets/         .desktop, icon, AppStream metainfo, D-Bus activation service,
                 niri rule, KDE servicemenu
 ```
+
+## License
+
+Dux Player is licensed under the MIT License; see [LICENSE](LICENSE).
+
+Bundled and embedded components keep their own licenses. Notably,
+`dux-qml-common` is MIT-licensed, packaged builds bundle the LGPLv3-licensed
+`dux-qt-base` runtime, and the embedded QML assets include Apache-2.0,
+OFL-1.1 and BSD-3-Clause material. System-provided Qt and libmpv remain
+covered by their respective licenses; libmpv is GPLv2+ in default GPL builds
+and LGPLv2.1+ in LGPL builds. The Go binary statically includes modules under
+MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause licenses.
