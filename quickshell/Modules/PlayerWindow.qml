@@ -534,7 +534,9 @@ FloatingWindow {
     }
 
     function escapePressed() {
-        if (window.fullscreen)
+        if (aboutDialog.opened)
+            aboutDialog.opened = false;
+        else if (window.fullscreen)
             window.fullscreen = false;
         else if (infoOpen)
             infoOpen = false;
@@ -658,7 +660,7 @@ FloatingWindow {
             repeat: true
             running: window.visible && SettingsData.controlsAutoHide && !player.paused && !player.idleActive && controlsLayer.opacity > 0
             onTriggered: {
-                if (window.playlistOpen || window.infoOpen || winHover.overBar() || winPress.active)
+                if (window.playlistOpen || window.infoOpen || aboutDialog.opened || winHover.overBar() || winPress.active)
                     return;
                 if (Date.now() - controlsLayer.lastActivity >= 3000)
                     controlsLayer.opacity = 0;
@@ -671,33 +673,32 @@ FloatingWindow {
             }
         }
 
-        Rectangle {
-            id: topBar
+        // the shared dux window header (title + window controls), forked
+        // locally for the filled close button
+        WindowHeader {
+            id: header
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.margins: 12
-            height: header.implicitHeight
-            radius: Theme.cornerRadiusL
-            color: Theme.overlaySurface
-            border.width: 1
-            border.color: Theme.outlineMedium
+            controls: headerControls
+            title: player.mediaTitle
+            titleAlignment: Text.AlignLeft
+            actionBackgroundColor: Theme.overlaySurface
+            // close hides to tray when one is hosting us; otherwise quit
+            onCloseRequested: {
+                if (SettingsData.closeToTray && DuxPlayerService.trayActive)
+                    window.visible = false;
+                else
+                    DuxPlayerService.quit();
+            }
 
-            // the shared dux window header (title + window controls), forked
-            // locally for the filled close button
-            WindowHeader {
-                id: header
-                anchors.fill: parent
-                controls: headerControls
-                title: player.mediaTitle
-                titleAlignment: Text.AlignLeft
-                // close hides to tray when one is hosting us; otherwise quit
-                onCloseRequested: {
-                    if (SettingsData.closeToTray && DuxPlayerService.trayActive)
-                        window.visible = false;
-                    else
-                        DuxPlayerService.quit();
-                }
+            DActionButton {
+                iconName: "info"
+                iconColor: Theme.surfaceVariantText
+                backgroundColor: Theme.overlaySurface
+                tooltipText: I18n.tr("About Dux Player", "about button tooltip")
+                onClicked: aboutDialog.opened = true
             }
         }
 
@@ -708,17 +709,9 @@ FloatingWindow {
             anchors.bottom: parent.bottom
             anchors.margins: 12
             player: player
-            onPlaylistToggleRequested: {
-                window.playlistOpen = !window.playlistOpen;
-                if (window.playlistOpen)
-                    window.infoOpen = false;
-            }
+            onPlaylistToggleRequested: window.playlistOpen = !window.playlistOpen
             onOpenFileRequested: openDialog.open()
-            onInfoToggleRequested: {
-                window.infoOpen = !window.infoOpen;
-                if (window.infoOpen)
-                    window.playlistOpen = false;
-            }
+            onInfoToggleRequested: window.infoOpen = !window.infoOpen
             onFitToVideoRequested: window.fitWindowToVideo()
             onAspectCycleRequested: window.cycleAspect()
             onZoomInRequested: window.zoomBy(1.25)
@@ -728,9 +721,9 @@ FloatingWindow {
 
     PlaylistPanel {
         anchors.top: parent.top
-        anchors.topMargin: topBar.height + 24
-        anchors.right: parent.right
-        anchors.rightMargin: 12
+        anchors.topMargin: header.height + 24
+        anchors.left: parent.left
+        anchors.leftMargin: 12
         anchors.bottom: parent.bottom
         anchors.bottomMargin: controlsBar.height + 24
         open: window.playlistOpen
@@ -741,7 +734,7 @@ FloatingWindow {
     InfoPanel {
         id: infoPanel
         anchors.top: parent.top
-        anchors.topMargin: topBar.height + 24
+        anchors.topMargin: header.height + 24
         anchors.right: parent.right
         anchors.rightMargin: 12
         anchors.bottom: parent.bottom
@@ -749,6 +742,12 @@ FloatingWindow {
         open: window.infoOpen
         player: player
         onCloseRequested: window.infoOpen = false
+    }
+
+    AboutDialog {
+        id: aboutDialog
+        anchors.fill: parent
+        z: 1001
     }
 
     // Passive input monitor: fast motion and presses count as activity,
@@ -789,7 +788,7 @@ FloatingWindow {
                 const p = point.position;
                 if (p.x < 12 || p.x > controlsLayer.width - 12)
                     return false;
-                if (p.y >= 12 && p.y <= 12 + topBar.height)
+                if (p.y >= 12 && p.y <= 12 + header.height)
                     return true;
                 return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
             }

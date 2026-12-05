@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- About dialog in the window header with version, project link, and license
+  summary
+- Third-party license inventory and canonical packaged license texts; package
+  metadata now also covers libdwarf and Wayland protocol licenses
+
+### Changed
+
+- Window header controls now float directly over the video with centered subtle
+  circular backgrounds, an opaque close button, and a slightly larger close
+  target instead of sitting on a separate filled bar
+- Playlist panel now docks to the left edge and can remain open together with
+  the info panel
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
@@ -21,9 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--help` and `dplayer ipc --help` now document the complete IPC surface,
   including parameters, event topics, file-browser methods, async command
   semantics, and user-facing environment overrides
-- MIT project license plus a third-party license inventory and packaged
-  license texts; distro package metadata now identifies the licenses of the
-  project and bundled components
+- MIT project license; distro package metadata now identifies the licenses
+  of the project and bundled components
 
 ### Fixed
 

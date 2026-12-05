@@ -18,6 +18,7 @@ Item {
     property string iconName: "" // !TODO: plugin compat, the header no longer draws an icon
     property bool closeEnabled: true
     property string closeTooltipText: ""
+    property color actionBackgroundColor: "transparent"
     default property alias actions: extraActions.data
 
     readonly property bool compositorDecorated: controls !== null && !Host.ownWindowDecorations
@@ -36,6 +37,7 @@ Item {
     LayoutMirroring.childrenInherit: true
 
     component WindowButton: DActionButton {
+        anchors.verticalCenter: parent.verticalCenter
         buttonSize: Style.buttonHeightXS
         iconSize: Style.iconSizeSmall
         iconColor: Style.onSurfaceVariant
@@ -107,6 +109,7 @@ Item {
         WindowButton {
             objectName: "maximizeWindow"
             visible: !root.compositorDecorated && (root.controls?.canMaximize ?? false)
+            backgroundColor: root.actionBackgroundColor
             iconName: root.controls?.targetWindow?.maximized ? "fullscreen_exit" : "fullscreen"
             Accessible.name: root.controls?.targetWindow?.maximized ? I18n.tr("Restore") : I18n.tr("Maximize")
             onClicked: root.controls.tryToggleMaximize()
@@ -116,8 +119,9 @@ Item {
             objectName: "closeWindow"
             visible: !root.compositorDecorated
             enabled: root.closeEnabled
+            buttonSize: Style.buttonHeightXS + Style.spacingXS
             iconName: "close"
-            backgroundColor: Style.secondaryContainer
+            backgroundColor: Style.withAlpha(Style.secondaryContainer, 1)
             iconColor: Style.onSecondaryContainer
             tooltipText: root.closeTooltipText || null
             Accessible.name: root.closeTooltipText || I18n.tr("Close")
