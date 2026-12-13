@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- About dialog in the window header with version, project link, and license
-  summary
+- About dialog in the window header with the project icon, version, project
+  link, and license summary
 - Third-party license inventory and canonical packaged license texts; package
   metadata now also covers libdwarf and Wayland protocol licenses
 
@@ -21,6 +21,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   target instead of sitting on a separate filled bar
 - Playlist panel now docks to the left edge and can remain open together with
   the info panel
+- Left/right cursor keys still seek during video playback but now move to the
+  previous/next playlist entry while showing still images
+- Window controls start hidden and are revealed by mouse activity instead of
+  appearing automatically when the player or media opens
+- Application desktop identity is now consistently `co.frontyard.dplayer`
+  across the Wayland app id, desktop/AppStream metadata, icon name, MPRIS
+  desktop entry, KDE service menu, and niri rule
+- Tray icon now uses the monochrome symbolic artwork instead of the full-color
+  app icon; `systray.svg` is installed with the application and exported
+  through StatusNotifier `IconThemePath` so tray hosts can resolve it. The icon
+  follows dark/light mode with high-contrast variants: dark desktops use light
+  symbolic artwork, while light desktops use a dark generated pixmap, including
+  DMS mode changes that do not reach the xdg portal
+
+### Fixed
+
+- Keyboard shortcuts now continue working after focus moves into the floating
+  controls or side panels
 
 ## [0.4.0] - 2026-12-04
 

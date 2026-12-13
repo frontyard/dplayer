@@ -10,6 +10,6 @@
 // niri live-reloads config.kdl; no restart needed.
 
 window-rule {
-    match app-id="co.frontyard.player"
+    match app-id="co.frontyard.dplayer"
     open-floating true
 }

@@ -19,10 +19,11 @@ DDialog {
         width: parent.width
         spacing: Theme.spacingM
 
-        DIcon {
-            name: "movie"
+        DSVGIcon {
+            source: Qt.resolvedUrl("../assets/icon.svg")
             size: 48
-            color: Theme.primary
+            width: size
+            height: size
             anchors.verticalCenter: parent.verticalCenter
         }
 

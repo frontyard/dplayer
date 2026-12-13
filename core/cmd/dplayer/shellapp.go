@@ -12,7 +12,7 @@ import (
 
 var shellApp = shellapp.New(shellapp.Config{
 	ID:         "dplayer",
-	QSAppID:    "co.frontyard.player",
+	QSAppID:    "co.frontyard.dplayer",
 	Version:    Version,
 	Embedded:   embeddedShell{},
 	Boot:       bootBackend,

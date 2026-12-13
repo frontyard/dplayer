@@ -19,7 +19,7 @@ FloatingWindow {
     readonly property var toplevel: {
         const list = ToplevelManager.toplevels?.values ?? [];
         for (const t of list) {
-            if (t.appId === "co.frontyard.player")
+            if (t.appId === "co.frontyard.dplayer")
                 return t;
         }
         return null;
@@ -47,6 +47,8 @@ FloatingWindow {
     onClosed: DuxPlayerService.quit()
 
     Component.onCompleted: {
+        if (!SettingsData.controlsAutoHide)
+            controlsLayer.reveal();
         if (DuxPlayerService.connected)
             reportNow(true);
     }
@@ -232,6 +234,16 @@ FloatingWindow {
             player.openAppend(urls[i]);
     }
 
+    function isImagePlayback() {
+        const tracks = player.trackList || [];
+        for (const track of tracks) {
+            if (track.type !== "video" || track.selected !== true)
+                continue;
+            return track.image === true;
+        }
+        return false;
+    }
+
     Connections {
         target: DuxPlayerService
         function onPlayerCommand(data) {
@@ -298,13 +310,10 @@ FloatingWindow {
         target: player
         function onPausedChanged() {
             window.reportNow();
-            controlsLayer.reveal();
         }
         function onPathChanged() { window.reportNow(); }
         function onIdleActiveChanged() {
             window.reportNow();
-            if (!player.idleActive)
-                controlsLayer.reveal();
         }
         function onSpeedChanged() { window.reportNow(); }
         function onVolumeChanged() { window.reportNow(); }
@@ -554,10 +563,18 @@ FloatingWindow {
             showOsd(player.paused ? I18n.tr("Pause") : I18n.tr("Play"));
             break;
         case Qt.Key_Left:
+            if (isImagePlayback()) {
+                player.playlistPrev();
+                break;
+            }
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? -1 : -5);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Right:
+            if (isImagePlayback()) {
+                player.playlistNext();
+                break;
+            }
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? 1 : 5);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
@@ -645,9 +662,12 @@ FloatingWindow {
     Item {
         id: controlsLayer
         anchors.fill: parent
-        opacity: 1
+        opacity: 0
+        visible: opacity > 0
 
-        property double lastActivity: Date.now()
+        Keys.onPressed: event => window.handleKey(event)
+
+        property double lastActivity: 0
 
         function reveal() {
             lastActivity = Date.now();
@@ -720,6 +740,7 @@ FloatingWindow {
     }
 
     PlaylistPanel {
+        Keys.onPressed: event => window.handleKey(event)
         anchors.top: parent.top
         anchors.topMargin: header.height + 24
         anchors.left: parent.left
@@ -733,6 +754,7 @@ FloatingWindow {
 
     InfoPanel {
         id: infoPanel
+        Keys.onPressed: event => window.handleKey(event)
         anchors.top: parent.top
         anchors.topMargin: header.height + 24
         anchors.right: parent.right
@@ -767,10 +789,6 @@ FloatingWindow {
                 return Math.sqrt(dx * dx + dy * dy);
             }
 
-            onHoveredChanged: {
-                if (hovered)
-                    controlsLayer.reveal();
-            }
             onPointChanged: {
                 const velocity = point.velocity;
                 const speed = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y);
@@ -797,8 +815,11 @@ FloatingWindow {
         PointHandler {
             id: winPress
             onActiveChanged: {
-                if (active)
+                if (active) {
                     controlsLayer.reveal();
+                    return;
+                }
+                stage.forceActiveFocus();
             }
         }
     }

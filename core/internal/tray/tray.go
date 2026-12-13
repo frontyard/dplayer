@@ -11,10 +11,13 @@ package tray
 import (
 	"fmt"
 	"os"
+	"path/filepath"
+	"sync"
 
 	"github.com/duxlabs-dev/dux-go/log"
 	"github.com/frontyard/dplayer/core/internal/ipc"
 	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/fsnotify/fsnotify"
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/introspect"
 	"github.com/godbus/dbus/v5/prop"
@@ -44,11 +47,17 @@ const (
 )
 
 type Service struct {
-	conn    *dbus.Conn
-	deps    *ipc.Deps
-	store   *state.Store
-	busName string
-	active  bool
+	conn       *dbus.Conn
+	deps       *ipc.Deps
+	store      *state.Store
+	props      *prop.Properties
+	dmsWatcher *fsnotify.Watcher
+	busName    string
+	active     bool
+	iconMu     sync.Mutex
+	appearance ipc.Appearance
+	dmsMode    string
+	lightIcon  bool
 }
 
 // New exports the SNI and its menu, then registers with the watcher when
@@ -59,10 +68,11 @@ func New(deps *ipc.Deps) (*Service, error) {
 		return nil, fmt.Errorf("session bus: %w", err)
 	}
 	s := &Service{
-		conn:    conn,
-		deps:    deps,
-		store:   deps.Store,
-		busName: fmt.Sprintf("org.kde.StatusNotifierItem-%d-1", os.Getpid()),
+		conn:      conn,
+		deps:      deps,
+		store:     deps.Store,
+		busName:   fmt.Sprintf("org.kde.StatusNotifierItem-%d-1", os.Getpid()),
+		lightIcon: true,
 	}
 	reply, err := conn.RequestName(s.busName, dbus.NameFlagDoNotQueue)
 	if err != nil || reply != dbus.RequestNameReplyPrimaryOwner {
@@ -74,6 +84,7 @@ func New(deps *ipc.Deps) (*Service, error) {
 		conn.Close()
 		return nil, err
 	}
+	s.startDMSModeWatch()
 	s.watchWatcher()
 	s.register()
 	deps.Store.OnChange(s.onStateChange)
@@ -82,12 +93,19 @@ func New(deps *ipc.Deps) (*Service, error) {
 }
 
 func (s *Service) Close() {
-	if s.conn == nil {
+	if s.dmsWatcher != nil {
+		_ = s.dmsWatcher.Close()
+		s.dmsWatcher = nil
+	}
+	s.iconMu.Lock()
+	conn := s.conn
+	s.conn = nil
+	s.iconMu.Unlock()
+	if conn == nil {
 		return
 	}
-	s.conn.ReleaseName(s.busName)
-	s.conn.Close()
-	s.conn = nil
+	conn.ReleaseName(s.busName)
+	conn.Close()
 }
 
 // ---- watcher lifecycle ------------------------------------------------------
@@ -131,20 +149,54 @@ func (s *Service) watchWatcher() {
 	}()
 }
 
+func trayIconThemePath() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	return findIconThemePath(exe)
+}
+
+func findIconThemePath(exe string) string {
+	exeDir := filepath.Dir(exe)
+	candidates := []string{
+		filepath.Join(exeDir, "..", "..", "assets"),
+		filepath.Join(exeDir, "..", "share", "dplayer", "icons"),
+	}
+	for _, dir := range candidates {
+		if !isRegularFile(filepath.Join(dir, "systray.svg")) {
+			continue
+		}
+		abs, err := filepath.Abs(dir)
+		if err != nil {
+			return ""
+		}
+		return abs
+	}
+	return ""
+}
+
+func isRegularFile(path string) bool {
+	st, err := os.Stat(path)
+	return err == nil && !st.IsDir()
+}
+
 // ---- org.kde.StatusNotifierItem ----------------------------------------------
 
 func (s *Service) export() error {
-	prop.New(s.conn, sniPath, map[string]map[string]*prop.Prop{
+	pixmaps, iconName := iconForAppearance(ipc.Appearance{})
+	properties, err := prop.Export(s.conn, sniPath, map[string]map[string]*prop.Prop{
 		sniIf: {
-			"Category":   {Value: "ApplicationStatus", Writable: false, Emit: prop.EmitFalse},
-			"Id":         {Value: "dplayer", Writable: false, Emit: prop.EmitFalse},
-			"Title":      {Value: "Dux Player", Writable: false, Emit: prop.EmitFalse},
-			"Status":     {Value: "Active", Writable: false, Emit: prop.EmitFalse},
-			"IconName":   {Value: "co.frontyard.player", Writable: false, Emit: prop.EmitFalse},
-			"IconPixmap": {Value: trayPixmaps(), Writable: false, Emit: prop.EmitFalse},
-			"Menu":       {Value: menuPath, Writable: false, Emit: prop.EmitFalse},
-			"ItemIsMenu": {Value: false, Writable: false, Emit: prop.EmitFalse},
-			"WindowId":   {Value: uint32(0), Writable: false, Emit: prop.EmitFalse},
+			"Category":      {Value: "ApplicationStatus", Writable: false, Emit: prop.EmitFalse},
+			"Id":            {Value: "dplayer", Writable: false, Emit: prop.EmitFalse},
+			"Title":         {Value: "Dux Player", Writable: false, Emit: prop.EmitFalse},
+			"Status":        {Value: "Active", Writable: false, Emit: prop.EmitFalse},
+			"IconThemePath": {Value: trayIconThemePath(), Writable: false, Emit: prop.EmitFalse},
+			"IconName":      {Value: iconName, Writable: false, Emit: prop.EmitFalse},
+			"IconPixmap":    {Value: pixmaps, Writable: false, Emit: prop.EmitFalse},
+			"Menu":          {Value: menuPath, Writable: false, Emit: prop.EmitFalse},
+			"ItemIsMenu":    {Value: false, Writable: false, Emit: prop.EmitFalse},
+			"WindowId":      {Value: uint32(0), Writable: false, Emit: prop.EmitFalse},
 		},
 		menuIf: {
 			"Version":       {Value: uint32(menuVersion), Writable: false, Emit: prop.EmitFalse},
@@ -153,6 +205,10 @@ func (s *Service) export() error {
 			"IconThemePath": {Value: []string{}, Writable: false, Emit: prop.EmitFalse},
 		},
 	})
+	if err != nil {
+		return err
+	}
+	s.props = properties
 	if err := s.conn.Export(s, sniPath, sniIf); err != nil {
 		return err
 	}
@@ -164,6 +220,54 @@ func (s *Service) export() error {
 	s.conn.Export(introspect.Introspectable(menuIntrospectXML), menuPath,
 		"org.freedesktop.DBus.Introspectable")
 	return nil
+}
+
+func (s *Service) SetAppearance(appearance ipc.Appearance) {
+	s.iconMu.Lock()
+	s.appearance = appearance
+	s.iconMu.Unlock()
+	s.updateIcon()
+}
+
+func (s *Service) setDMSMode(mode string) {
+	s.iconMu.Lock()
+	if s.dmsMode == mode {
+		s.iconMu.Unlock()
+		return
+	}
+	s.dmsMode = mode
+	s.iconMu.Unlock()
+	s.updateIcon()
+}
+
+func effectiveTrayAppearance(portal ipc.Appearance, mode string) ipc.Appearance {
+	switch mode {
+	case "light":
+		portal.Available = true
+		portal.ColorScheme = ipc.ColorSchemeLight
+	case "dark":
+		portal.Available = true
+		portal.ColorScheme = ipc.ColorSchemeDark
+	}
+	return portal
+}
+
+func (s *Service) updateIcon() {
+	s.iconMu.Lock()
+	defer s.iconMu.Unlock()
+	appearance := effectiveTrayAppearance(s.appearance, s.dmsMode)
+	useLight := useLightIcon(appearance)
+	if s.lightIcon == useLight {
+		return
+	}
+	s.lightIcon = useLight
+	if s.props == nil || s.conn == nil {
+		return
+	}
+	pixmaps, iconName := iconForAppearance(appearance)
+	s.props.SetMust(sniIf, "IconPixmap", pixmaps)
+	s.props.SetMust(sniIf, "IconName", iconName)
+	_ = s.conn.Emit(sniPath, sniIf+".NewIcon")
 }
 
 // Activate is a left click on the icon: toggle the window.
@@ -334,10 +438,12 @@ const introspectXML = `<node>
     <method name="SecondaryActivate"><arg name="x" type="i" direction="in"/><arg name="y" type="i" direction="in"/></method>
     <method name="ContextMenu"><arg name="x" type="i" direction="in"/><arg name="y" type="i" direction="in"/></method>
     <method name="Scroll"><arg name="delta" type="i" direction="in"/><arg name="orientation" type="s" direction="in"/></method>
+    <signal name="NewIcon"/>
     <property name="Category" type="s" access="read"/>
     <property name="Id" type="s" access="read"/>
     <property name="Title" type="s" access="read"/>
     <property name="Status" type="s" access="read"/>
+    <property name="IconThemePath" type="s" access="read"/>
     <property name="IconName" type="s" access="read"/>
     <property name="IconPixmap" type="a(iiay)" access="read"/>
     <property name="Menu" type="o" access="read"/>

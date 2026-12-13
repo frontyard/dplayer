@@ -91,7 +91,7 @@ func (s *Service) export() error {
 			"Fullscreen":          {Value: false, Writable: false, Emit: prop.EmitFalse},
 			"HasTrackList":        {Value: false, Writable: false, Emit: prop.EmitFalse},
 			"Identity":            {Value: "Dux Player", Writable: false, Emit: prop.EmitFalse},
-			"DesktopEntry":        {Value: "co.frontyard.player", Writable: false, Emit: prop.EmitFalse},
+			"DesktopEntry":        {Value: "co.frontyard.dplayer", Writable: false, Emit: prop.EmitFalse},
 			"SupportedUriSchemes": {Value: uriSchemes, Writable: false, Emit: prop.EmitFalse},
 			"SupportedMimeTypes":  {Value: mimeTypes, Writable: false, Emit: prop.EmitFalse},
 		},

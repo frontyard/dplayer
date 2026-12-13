@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+  xmlns:c2pa="http://c2pa.org/manifest">
+  <title>co.frontyard.dplayer</title>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6750a4"/>
+      <stop offset="0.55" stop-color="#4f378b"/>
+      <stop offset="1" stop-color="#26114f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="64" cy="64" r="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d0bcff" stop-opacity="0.38"/>
+      <stop offset="0.6" stop-color="#d0bcff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#d0bcff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="64" y1="8" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="play" x1="50" y1="44" x2="88" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d0bcff"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="34" y1="94" x2="94" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d0bcff"/>
+      <stop offset="1" stop-color="#eaddff"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <clipPath id="tile">
+      <path d="M34 8 L94 8 C108.359 8 120 19.641 120 34 L120 94 C120 108.359 108.359 120 94 120 L34 120 C19.641 120 8 108.359 8 94 L8 34 C8 19.641 19.641 8 34 8 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#bg)"/>
+    <rect x="8" y="8" width="112" height="112" fill="url(#glow)"/>
+    <!-- subtle sound-wave rings for depth -->
+    <circle cx="64" cy="64" r="52" fill="none" stroke="#d0bcff" stroke-width="1.5" opacity="0.12"/>
+    <circle cx="64" cy="64" r="64" fill="none" stroke="#d0bcff" stroke-width="1.5" opacity="0.08"/>
+    <!-- top gloss -->
+    <rect x="8" y="8" width="112" height="56" fill="url(#gloss)"/>
+  </g>
+
+  <!-- progress ring: faint track + bright played arc + knob -->
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#d0bcff" stroke-width="4" opacity="0.25"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="url(#arc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="145 214" transform="rotate(-90 64 64)"/>
+  <circle cx="33.2" cy="78.4" r="5" fill="#eaddff"/>
+  <circle cx="33.2" cy="78.4" r="2" fill="#4f378b"/>
+
+  <!-- play glyph with soft shadow and rounded corners -->
+  <polygon points="53,47 82,64 53,81" fill="#14062e" opacity="0.55" filter="url(#soft)" transform="translate(0 2.5)"/>
+  <polygon points="53,47 82,64 53,81" fill="url(#play)" stroke="url(#play)" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- tile rim highlight -->
+  <path d="M34 8.75 L94 8.75 C107.9 8.75 119.25 20.1 119.25 34 L119.25 94 C119.25 107.9 107.9 119.25 94 119.25 L34 119.25 C20.1 119.25 8.75 107.9 8.75 94 L8.75 34 C8.75 20.1 20.1 8.75 34 8.75 Z" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>
+ 

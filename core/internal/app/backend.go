@@ -45,8 +45,6 @@ func Boot(ctx context.Context, version string) (*Backend, error) {
 	deps.Bus = srv.Bus()
 	go func() { _ = srv.Serve(ctx) }()
 
-	dankipc.WatchAppearance(deps)
-
 	var svc *mpris.Service
 	if m, err := mpris.New(deps); err != nil {
 		log.Warnf("mpris unavailable: %v", err)
@@ -60,6 +58,12 @@ func Boot(ctx context.Context, version string) (*Backend, error) {
 	} else {
 		tr = t
 	}
+
+	var appearanceCallbacks []func(dankipc.Appearance)
+	if tr != nil {
+		appearanceCallbacks = append(appearanceCallbacks, tr.SetAppearance)
+	}
+	dankipc.WatchAppearance(deps, appearanceCallbacks...)
 
 	return &Backend{srv: srv, mpris: svc, tray: tr, deps: deps, cancel: cancel}, nil
 }

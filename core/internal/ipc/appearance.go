@@ -22,6 +22,18 @@ var (
 	portalErr  error
 )
 
+const (
+	ColorSchemeNone  uint32 = 0
+	ColorSchemeDark  uint32 = 1
+	ColorSchemeLight uint32 = 2
+)
+
+type Appearance struct {
+	Available   bool   `json:"available"`
+	ColorScheme uint32 `json:"colorScheme"`
+	AccentColor string `json:"accentColor"`
+}
+
 func portalBus() (*dbus.Conn, error) {
 	portalOnce.Do(func() {
 		portalConn, portalErr = dbus.ConnectSessionBus()
@@ -31,8 +43,8 @@ func portalBus() (*dbus.Conn, error) {
 
 // readAppearance queries color-scheme (0 none, 1 dark, 2 light) and
 // accent-color (hex or empty when the desktop exposes no preference).
-func readAppearance() map[string]any {
-	out := map[string]any{"available": false, "colorScheme": 0, "accentColor": ""}
+func readAppearance() Appearance {
+	out := Appearance{}
 	conn, err := portalBus()
 	if err != nil {
 		return out
@@ -44,14 +56,14 @@ func readAppearance() map[string]any {
 	var scheme uint32
 	if err := obj.CallWithContext(ctx, "org.freedesktop.portal.Settings.ReadOne", 0,
 		"org.freedesktop.appearance", "color-scheme").Store(&scheme); err == nil {
-		out["available"] = true
-		out["colorScheme"] = scheme
+		out.Available = true
+		out.ColorScheme = scheme
 	}
 	var v dbus.Variant
 	if err := obj.CallWithContext(ctx, "org.freedesktop.portal.Settings.ReadOne", 0,
 		"org.freedesktop.appearance", "accent-color").Store(&v); err == nil {
 		if hex := accentHex(v.Value()); hex != "" {
-			out["accentColor"] = hex
+			out.AccentColor = hex
 		}
 	}
 	return out
@@ -82,7 +94,7 @@ func accentHex(value any) string {
 
 // WatchAppearance re-reads the portal appearance when the desktop toggles
 // dark mode or the accent and publishes the result on TopicSystem.
-func WatchAppearance(deps *Deps) {
+func WatchAppearance(deps *Deps, callbacks ...func(Appearance)) {
 	conn, err := portalBus()
 	if err != nil {
 		return
@@ -97,22 +109,46 @@ func WatchAppearance(deps *Deps) {
 	}
 	ch := make(chan *dbus.Signal, 8)
 	conn.Signal(ch)
+	notify := func(appearance Appearance, publish bool) {
+		if publish {
+			deps.Publish(TopicSystem, appearance)
+		}
+		for _, callback := range callbacks {
+			if callback != nil {
+				callback(appearance)
+			}
+		}
+	}
 	go func() {
+		notify(readAppearance(), false)
+		fire := make(chan struct{}, 1)
 		var debounce *time.Timer
-		for s := range ch {
-			// SettingChanged(namespace string, key string, value variant)
-			if len(s.Body) != 3 || s.Body[0] != "org.freedesktop.appearance" {
-				continue
+		for {
+			select {
+			case s, ok := <-ch:
+				if !ok {
+					return
+				}
+				// SettingChanged(namespace string, key string, value variant)
+				if len(s.Body) != 3 || s.Body[0] != "org.freedesktop.appearance" {
+					continue
+				}
+				if k := s.Body[1]; k != "color-scheme" && k != "accent-color" {
+					continue
+				}
+				if debounce != nil {
+					debounce.Stop()
+				}
+				debounce = time.AfterFunc(300*time.Millisecond, func() {
+					select {
+					case fire <- struct{}{}:
+					default:
+					}
+				})
+			case <-fire:
+				debounce = nil
+				notify(readAppearance(), true)
 			}
-			if k := s.Body[1]; k != "color-scheme" && k != "accent-color" {
-				continue
-			}
-			if debounce != nil {
-				debounce.Stop()
-			}
-			debounce = time.AfterFunc(300*time.Millisecond, func() {
-				deps.Publish(TopicSystem, readAppearance())
-			})
 		}
 	}()
 }

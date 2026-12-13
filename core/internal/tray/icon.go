@@ -1,15 +1,16 @@
 package tray
 
-// Rasterizes the app icon (assets/co.frontyard.player.svg — rounded-rect
-// gradient, stroke ring, play triangle) into raw pixel data at startup, so
-// the tray can ship IconPixmap / icon-data even when the icon theme has no
-// installed co.frontyard.player to resolve. Rendered at 4x and box-
-// downsampled for antialiasing; pure Go, no assets needed.
+// Renders assets/systray.svg into SNI pixmaps. The light-colored variant is
+// the SVG color; the dark variant is used when the desktop is light.
 
 import (
 	"image"
+	"image/color"
 	"math"
 	"sync"
+
+	"github.com/frontyard/dplayer/core/internal/ipc"
+	"golang.org/x/image/vector"
 )
 
 // sniPixmap marshals to the SNI a(iiay) signature: one entry per size,
@@ -22,22 +23,56 @@ type sniPixmap struct {
 }
 
 var (
-	iconOnce    sync.Once
-	iconPixmaps []sniPixmap
+	iconOnce       sync.Once
+	lightPixmapSet []sniPixmap
+	darkPixmapSet  []sniPixmap
+	lightIconColor = color.NRGBA{R: 0xee, G: 0xee, B: 0xee, A: 0xff}
+	darkIconColor  = color.NRGBA{R: 0x33, G: 0x33, B: 0x33, A: 0xff}
 )
 
-func buildIcons() {
-	for _, sz := range []int{22, 24, 32, 48, 64} {
-		img := renderIcon(sz)
-		iconPixmaps = append(iconPixmaps, sniPixmap{
+func buildIcons(fg color.NRGBA) []sniPixmap {
+	pixmaps := make([]sniPixmap, 0, 6)
+	for _, sz := range []int{16, 22, 24, 32, 48, 64} {
+		img := renderIcon(sz, fg)
+		pixmaps = append(pixmaps, sniPixmap{
 			W: int32(sz), H: int32(sz), Data: argbBytes(img),
 		})
 	}
+	return pixmaps
 }
 
-func trayPixmaps() []sniPixmap {
-	iconOnce.Do(buildIcons)
-	return iconPixmaps
+func pixmapSets() (light, dark []sniPixmap) {
+	iconOnce.Do(func() {
+		lightPixmapSet = buildIcons(lightIconColor)
+		darkPixmapSet = buildIcons(darkIconColor)
+	})
+	return lightPixmapSet, darkPixmapSet
+}
+
+func iconForAppearance(appearance ipc.Appearance) ([]sniPixmap, string) {
+	light, dark := pixmapSets()
+	if useLightIcon(appearance) {
+		return clonePixmaps(light), "systray"
+	}
+	return clonePixmaps(dark), ""
+}
+
+func clonePixmaps(in []sniPixmap) []sniPixmap {
+	out := make([]sniPixmap, len(in))
+	for i, pm := range in {
+		out[i] = pm
+		out[i].Data = append([]byte(nil), pm.Data...)
+	}
+	return out
+}
+
+// GNOME reports its light style as no-preference, so only explicit dark keeps
+// the light artwork. Without portal data keep the dark-panel fallback.
+func useLightIcon(appearance ipc.Appearance) bool {
+	if !appearance.Available {
+		return true
+	}
+	return appearance.ColorScheme == ipc.ColorSchemeDark
 }
 
 // argbBytes converts straight-alpha NRGBA to premultiplied ARGB (A,R,G,B
@@ -58,140 +93,112 @@ func argbBytes(img *image.NRGBA) []byte {
 	return out
 }
 
-// --- rasterizer: mirrors co.frontyard.player.svg (viewBox 128x128) -----------
+func renderIcon(size int, fg color.NRGBA) *image.NRGBA {
+	img := image.NewNRGBA(image.Rect(0, 0, size, size))
+	scale := float32(size) / 16
 
-const ss = 4 // supersample factor
-
-var (
-	gradBg0 = hexCol(0x4F, 0x37, 0x8B)
-	gradBg1 = hexCol(0x38, 0x1E, 0x72)
-	gradFg0 = hexCol(0xEA, 0xDD, 0xFF)
-	gradFg1 = hexCol(0xD0, 0xBC, 0xFF)
-	ringCol = hexCol(0xD0, 0xBC, 0xFF)
-)
-
-type rgb [3]float64 // linear 0..1 (kept in sRGB space; good enough for icons)
-
-func hexCol(r, g, b uint8) rgb { return rgb{float64(r) / 255, float64(g) / 255, float64(b) / 255} }
-
-func lerp(a, b, t float64) float64 { return a + (b-a)*t }
-
-func grad(c0, c1 rgb, t float64) rgb {
-	if t < 0 {
-		t = 0
-	} else if t > 1 {
-		t = 1
-	}
-	return rgb{lerp(c0[0], c1[0], t), lerp(c0[1], c1[1], t), lerp(c0[2], c1[2], t)}
+	drawIconPath(img, fg, func(z *vector.Rasterizer) {
+		addProgressRing(z, float64(scale))
+	})
+	drawIconPath(img, fg, func(z *vector.Rasterizer) {
+		addCircle(z, 2.34*scale, 10.64*scale, 1.4*scale)
+	})
+	drawPlay(img, scale, fg)
+	return img
 }
 
-func inRoundRect(px, py, x, y, w, h, r float64) bool {
-	if px < x || px > x+w || py < y || py > y+h {
-		return false
-	}
-	cx := px
-	if cx < x+r {
-		cx = x + r
-	} else if cx > x+w-r {
-		cx = x + w - r
-	}
-	cy := py
-	if cy < y+r {
-		cy = y + r
-	} else if cy > y+h-r {
-		cy = y + h - r
-	}
-	dx, dy := px-cx, py-cy
-	return dx*dx+dy*dy <= r*r
+func drawIconPath(img *image.NRGBA, fg color.NRGBA, add func(*vector.Rasterizer)) {
+	z := vector.NewRasterizer(img.Bounds().Dx(), img.Bounds().Dy())
+	add(z)
+	z.Draw(img, img.Bounds(), image.NewUniform(fg), image.Point{})
 }
 
-func inTri(px, py, x1, y1, x2, y2, x3, y3 float64) bool {
-	d := (px-x3)*(y2-y3) - (x2-x3)*(py-y3)
-	if d == 0 {
-		return false
-	}
-	a := ((px-x3)*(y3-y1) + (x1-x3)*(py-y3)) / d
-	b := ((px-x1)*(y1-y2) + (x2-x1)*(py-y1)) / d
-	c := 1 - a - b
-	return a >= 0 && b >= 0 && c >= 0
+func addProgressRing(z *vector.Rasterizer, scale float64) {
+	outerStart := math.Atan2(1-8, 8-8)
+	outerEnd := math.Atan2(10.958-8, 1.656-8)
+	innerEnd := math.Atan2(10.324-8, 3.016-8)
+	innerStart := math.Atan2(2.5-8, 8-8)
+
+	z.MoveTo(float32(8*scale), float32(1*scale))
+	arcTo(z, 8, 8, 7, outerStart, positiveDelta(outerStart, outerEnd), scale)
+	z.LineTo(float32(3.016*scale), float32(10.324*scale))
+	arcTo(z, 8, 8, 5.5, innerEnd, negativeDelta(innerEnd, innerStart), scale)
+	z.ClosePath()
 }
 
-// renderIcon draws bg-rect → ring → triangle into an NRGBA at `size` px.
-func renderIcon(size int) *image.NRGBA {
-	w := size * ss
-	scale := float64(w) / 128.0
-	hi := image.NewNRGBA(image.Rect(0, 0, w, w))
-	for y := 0; y < w; y++ {
-		for x := 0; x < w; x++ {
-			px := (float64(x) + 0.5) / scale
-			py := (float64(y) + 0.5) / scale
-
-			var r, g, b, a float64
-			// rect(8,8,112,112,rx=26), objectBoundingBox diagonal gradient
-			if inRoundRect(px, py, 8, 8, 112, 112, 26) {
-				t := ((px-8)/112 + (py-8)/112) / 2
-				c := grad(gradBg0, gradBg1, t)
-				r, g, b, a = c[0], c[1], c[2], 1
-			}
-			// circle(64,64,r=34,w=5) → ring 31.5..36.5 at 55% alpha
-			if d := dist(px, py, 64, 64); d >= 31.5 && d <= 36.5 {
-				r, g, b, a = over(r, g, b, a, ringCol[0], ringCol[1], ringCol[2], 0.55)
-			}
-			// triangle M56 46 L88 64 L56 82 Z, diagonal gradient over bbox
-			if inTri(px, py, 56, 46, 88, 64, 56, 82) {
-				t := ((px-56)/32 + (py-46)/36) / 2
-				c := grad(gradFg0, gradFg1, t)
-				r, g, b, a = over(r, g, b, a, c[0], c[1], c[2], 1)
-			}
-			i := hi.PixOffset(x, y)
-			hi.Pix[i+0] = uint8(r*255 + 0.5)
-			hi.Pix[i+1] = uint8(g*255 + 0.5)
-			hi.Pix[i+2] = uint8(b*255 + 0.5)
-			hi.Pix[i+3] = uint8(a*255 + 0.5)
-		}
+func positiveDelta(start, end float64) float64 {
+	delta := math.Mod(end-start, 2*math.Pi)
+	if delta < 0 {
+		delta += 2 * math.Pi
 	}
-	return downsample(hi, size)
+	return delta
 }
 
-func dist(px, py, cx, cy float64) float64 {
-	dx, dy := px-cx, py-cy
-	return math.Sqrt(dx*dx + dy*dy)
+func negativeDelta(start, end float64) float64 {
+	delta := math.Mod(end-start, 2*math.Pi)
+	if delta > 0 {
+		delta -= 2 * math.Pi
+	}
+	return delta
 }
 
-// over composites a source color at alpha sa over dest (straight alpha).
-func over(dr, dg, db, da, sr, sg, sb, sa float64) (float64, float64, float64, float64) {
-	oa := sa + da*(1-sa)
-	if oa == 0 {
-		return 0, 0, 0, 0
+func arcTo(z *vector.Rasterizer, cx, cy, r, start, delta, scale float64) {
+	steps := int(math.Ceil(math.Abs(delta) / (math.Pi / 180)))
+	for i := 1; i <= steps; i++ {
+		angle := start + delta*float64(i)/float64(steps)
+		z.LineTo(
+			float32((cx+r*math.Cos(angle))*scale),
+			float32((cy+r*math.Sin(angle))*scale),
+		)
 	}
-	return (sr*sa + dr*da*(1-sa)) / oa,
-		(sg*sa + dg*da*(1-sa)) / oa,
-		(sb*sa + db*da*(1-sa)) / oa,
-		oa
 }
 
-// downsample box-averages ss×ss blocks from the hi-res image.
-func downsample(hi *image.NRGBA, size int) *image.NRGBA {
-	out := image.NewNRGBA(image.Rect(0, 0, size, size))
-	inv := 1.0 / float64(ss*ss)
-	for y := 0; y < size; y++ {
-		for x := 0; x < size; x++ {
-			var r, g, b, a uint32
-			for sy := 0; sy < ss; sy++ {
-				for sx := 0; sx < ss; sx++ {
-					i := hi.PixOffset(x*ss+sx, y*ss+sy)
-					r += uint32(hi.Pix[i])
-					g += uint32(hi.Pix[i+1])
-					b += uint32(hi.Pix[i+2])
-					a += uint32(hi.Pix[i+3])
-				}
-			}
-			i := out.PixOffset(x, y)
-			out.Pix[i+0] = uint8(float64(r) * inv)
-			out.Pix[i+1] = uint8(float64(g) * inv)
-			out.Pix[i+2] = uint8(float64(b) * inv)
-			out.Pix[i+3] = uint8(float64(a) * inv)
-		}
+func addCircle(z *vector.Rasterizer, cx, cy, r float32) {
+	const kappa = 0.5522847498309136
+	z.MoveTo(cx+r, cy)
+	z.CubeTo(cx+r, cy+kappa*r, cx+kappa*r, cy+r, cx, cy+r)
+	z.CubeTo(cx-kappa*r, cy+r, cx-r, cy+kappa*r, cx-r, cy)
+	z.CubeTo(cx-r, cy-kappa*r, cx-kappa*r, cy-r, cx, cy-r)
+	z.CubeTo(cx+kappa*r, cy-r, cx+r, cy-kappa*r, cx+r, cy)
+	z.ClosePath()
+}
+
+type iconPoint struct {
+	x, y float32
+}
+
+func drawPlay(img *image.NRGBA, scale float32, fg color.NRGBA) {
+	points := [3]iconPoint{{6.4, 5.6}, {10.4, 8}, {6.4, 10.4}}
+
+	drawIconPath(img, fg, func(z *vector.Rasterizer) {
+		z.MoveTo(points[0].x*scale, points[0].y*scale)
+		z.LineTo(points[1].x*scale, points[1].y*scale)
+		z.LineTo(points[2].x*scale, points[2].y*scale)
+		z.ClosePath()
+	})
+	for i, p0 := range points {
+		p1 := points[(i+1)%len(points)]
+		drawIconPath(img, fg, func(z *vector.Rasterizer) {
+			addStrokeSegment(z,
+				p0.x*scale, p0.y*scale,
+				p1.x*scale, p1.y*scale,
+				scale,
+			)
+		})
+		drawIconPath(img, fg, func(z *vector.Rasterizer) {
+			addCircle(z, p0.x*scale, p0.y*scale, 0.5*scale)
+		})
 	}
-	return out
+}
+
+func addStrokeSegment(z *vector.Rasterizer, x1, y1, x2, y2, width float32) {
+	dx, dy := x2-x1, y2-y1
+	length := float32(math.Hypot(float64(dx), float64(dy)))
+	nx := -dy / length * width / 2
+	ny := dx / length * width / 2
+	z.MoveTo(x1+nx, y1+ny)
+	z.LineTo(x2+nx, y2+ny)
+	z.LineTo(x2-nx, y2-ny)
+	z.LineTo(x1-nx, y1-ny)
+	z.ClosePath()
 }

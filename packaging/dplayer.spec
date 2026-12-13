@@ -59,9 +59,10 @@ cp -a %{_builddir}/qtbase-root/usr/lib/dplayer/. %{buildroot}%{_prefix}/lib/dpla
 %{_bindir}/dplayer
 %{_libdir}/dplayer/
 %{_prefix}/lib/dplayer/
-%{_datadir}/applications/co.frontyard.player.desktop
-%{_datadir}/icons/hicolor/scalable/apps/co.frontyard.player.svg
-%{_datadir}/metainfo/co.frontyard.player.metainfo.xml
+%{_datadir}/applications/co.frontyard.dplayer.desktop
+%{_datadir}/icons/hicolor/scalable/apps/co.frontyard.dplayer.svg
+%{_datadir}/dplayer/icons/systray.svg
+%{_datadir}/metainfo/co.frontyard.dplayer.metainfo.xml
 %{_datadir}/dplayer/niri.kdl
 %{_datadir}/kio/servicemenus/dplayer.desktop
 %{_datadir}/dbus-1/services/org.mpris.MediaPlayer2.dplayer.service

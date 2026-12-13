@@ -1,9 +1,34 @@
 # Dux Player
 
+<p align="center">
+  <img src="assets/icon.svg" width="128" alt="Dux Player icon">
+</p>
+
 A lightweight audio/video player built on **libmpv** with a **Quickshell/QML**
 interface. It follows the Dux Modular Shell design language — including live
 DMS/matugen theming — and exposes a standard **MPRIS** interface, so it works
 with DankMaterialShell as well as any Linux desktop.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-20-59.png" alt="Dux Player playback controls with a green DMS theme"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-21-42.png" alt="Dux Player playback controls with a blue DMS theme"></td>
+  </tr>
+  <tr>
+    <td align="center">Playback controls with live DMS/matugen theming</td>
+    <td align="center">Automatic color-scheme adaptation</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-22-45.png" alt="Dux Player media information panel"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-23-15.png" alt="Dux Player playlist panel"></td>
+  </tr>
+  <tr>
+    <td align="center">Media information and hardware-decoding details</td>
+    <td align="center">Playlist management</td>
+  </tr>
+</table>
 
 ## Architecture
 
@@ -195,7 +220,7 @@ files/URLs onto the window replaces the playlist with the dropped items.
 
 On niri the window opens tiled by default — tiled windows are compositor-sized
 so client resizes are ignored and "fit to video" falls back to crop-fill.
-`assets/niri.kdl` ships a ready rule (`open-floating` for `co.frontyard.player`);
+`assets/niri.kdl` ships a ready rule (`open-floating` for `co.frontyard.dplayer`);
 `make install` drops it at `$(PREFIX)/share/dplayer/niri.kdl`. Include it from
 `config.kdl`, copy it into `windows.kdl`, or add the same rule through
 DMS Settings → Window Rules — niri live-reloads config, no restart needed.
@@ -247,8 +272,8 @@ the player out of the box — no extra plugin needed.
 core/           Go daemon (cmd/dplayer, internal/{app,ipc,mpris,state,shellembed,tray})
 qml-plugin/     C++ MpvItem plugin → build/qml/DuxPlayer/libdplayer.so
 quickshell/     QML UI (shell.qml, Common/ theme, Modules/, Services/, DCommon→)
-assets/         .desktop, icon, AppStream metainfo, D-Bus activation service,
-                niri rule, KDE servicemenu
+assets/         .desktop, icons, AppStream metainfo, D-Bus activation service,
+                niri rule, KDE servicemenu, screenshots
 ```
 
 ## License
