@@ -133,6 +133,10 @@ From the repo root:
 
 - `make` - dev build: `core/bin/dvideo` (needs `-c`) + the qml plugin
 - `make release` - embed the QML tree and build (`-tags withshell`)
+- `make shell-runtime` - stage the fork runtime into `core/lib/dvideo` so
+  dev runs use it instead of upstream qs. Required: fork-only APIs like
+  spring animations are dead otherwise. Re-run after system Qt upgrades
+  (the lib links private Qt APIs)
 - `make install` / `make package-deb|rpm|arch` - install / build packages
 - `DVIDEO_ENABLE_HOTRELOAD=1 ./core/bin/dvideo run -c quickshell` - run
   against the repo QML with hot reload

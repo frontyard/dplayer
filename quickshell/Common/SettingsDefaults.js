@@ -13,6 +13,18 @@ var DEFAULTS = {
     focusRingWidth: [1.5, 1.5, 1.5, 1.5]
 };
 
+// Density-independent defaults. Must match the JsonAdapter initial values in SettingsData.
+var STATIC = {
+    themeMode: "auto",
+    windowTitleBars: true,
+    controlsAutoHide: true,
+    volumeStep: 5,
+    seekStep: 5,
+    rememberVolume: true,
+    autoFitWindow: true,
+    closeToTray: true
+};
+
 var MOTION_STEP_MS = [250, 375, 500, 750, 1000];
 
 function motionStep(durationMs) {
@@ -22,10 +34,12 @@ function motionStep(durationMs) {
 }
 
 function has(key) {
-    return key in DEFAULTS;
+    return key in DEFAULTS || key in STATIC;
 }
 
 function value(key, density) {
+    if (key in STATIC)
+        return STATIC[key];
     var index = LEVELS.indexOf(density);
     return DEFAULTS[key]?.[index >= 0 ? index : LEVELS.indexOf("comfortable")];
 }

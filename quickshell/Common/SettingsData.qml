@@ -53,8 +53,11 @@ Singleton {
     property alias rememberVolume: adapter.rememberVolume
     property alias autoFitWindow: adapter.autoFitWindow
     property alias closeToTray: adapter.closeToTray
+    // Playback state, not a user-facing setting: restored once at startup when rememberVolume is on.
+    property alias lastVolume: adapter.lastVolume
 
-    function hasDefault(key) {
+    // DCommon rows read these through DC.Style.settings to offer a reset chip.
+    function hasSetting(key) {
         return Defaults.has(key);
     }
 
@@ -62,12 +65,17 @@ Singleton {
         return Defaults.value(key, density);
     }
 
-    function isDefault(key) {
-        return root[key] === defaultFor(key);
+    function isDefault(keys) {
+        for (const key of keys) {
+            if (root[key] !== defaultFor(key))
+                return false;
+        }
+        return true;
     }
 
-    function resetToDefault(key) {
-        root[key] = defaultFor(key);
+    function resetToDefault(keys) {
+        for (const key of keys)
+            root[key] = defaultFor(key);
     }
 
     function setDensity(next) {
@@ -181,6 +189,7 @@ Singleton {
             property bool rememberVolume: true
             property bool autoFitWindow: true
             property bool closeToTray: true
+            property real lastVolume: -1
         }
     }
 }

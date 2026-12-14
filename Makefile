@@ -7,7 +7,7 @@ DATADIR := $(PREFIX)/share
 VERSION ?= $(shell cat .pkgversion 2>/dev/null || git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.Version=$(VERSION)
 
-.PHONY: all build plugin release shell-embed install uninstall clean \
+.PHONY: all build plugin release shell-embed shell-runtime install uninstall clean \
 	package-deb package-rpm package-arch
 
 all: build plugin
@@ -30,6 +30,18 @@ shell-embed:
 
 release: shell-embed
 	cd core && go build -buildvcs=false -tags withshell -ldflags '$(LDFLAGS)' -o bin/dvideo ./cmd/dvideo
+
+# Dev runs use the fork runtime when libdux-qt-base.so.0 sits next to the
+# binary (qtbase locator probes <exe>/../lib/dvideo); without it they fall
+# back to upstream qs, where fork-only APIs like spring animations are dead.
+# Re-run after system Qt upgrades — the lib links private Qt APIs.
+shell-runtime:
+	@if [ ! -f build/qtbase/usr/lib/dvideo/libdux-qt-base.so.0 ]; then \
+		echo "shell-runtime: building dux-qt-base (slow; needs qt6 dev headers)"; \
+		sh packaging/build-qtbase.sh build/qtbase; \
+	fi
+	mkdir -p core/lib/dvideo
+	cp build/qtbase/usr/lib/dvideo/libdux-qt-base.so.0 core/lib/dvideo/libdux-qt-base.so.0
 
 install: release plugin
 	install -Dm755 core/bin/dvideo '$(DESTDIR)$(BINDIR)/dvideo'

@@ -1,5 +1,6 @@
 build/
 core/bin/
+core/lib/
 core/internal/shellembed/dist/
 qml-plugin/build/
 third_party/

@@ -7,8 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Settings dialog in the window header (gear button or Ctrl+,) with behavior,
+  playback, and appearance sections: close to tray, resize window to video,
+  auto-hide controls, remember volume, volume and seek steps, theme mode, and
+  window title bars
+- The last volume is now tracked continuously and restored on startup when
+  "remember volume" is enabled
+
 ### Changed
 
+- Closing the window now follows one rule for the header button, compositor
+  close requests (super+q et al.), and Escape alike: hide to the tray when
+  close-to-tray is on and a tray hosts the icon, otherwise quit the player
+  and the backend. Previously a compositor close always quit while the header
+  button could hide, and Escape could strand the player hidden with no tray
+  to reach it from
+- Playback now pauses whenever the window hides and does not resume on its
+  own when the window is shown again
+- Left/right arrow seeking now uses the configured seek step instead of a
+  hardcoded 5 seconds
 - **Breaking:** Renamed the application from Dux Player to Dux Video and the
   command from `dplayer` to `dvideo`. The application ID is now
   `dev.duxlabs.video`; the MPRIS name, package name, QML module, socket,

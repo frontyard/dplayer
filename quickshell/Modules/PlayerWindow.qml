@@ -43,12 +43,32 @@ FloatingWindow {
     color: "black"
     surfaceFormat.opaque: false
 
-    // Window close is app quit: tell the daemon so it can tear down cleanly.
-    onClosed: DuxVideoService.quit()
+    // One close path for the header button and compositor-driven closes
+    // (super+q et al.): quickshell turns a compositor close into a hide, so
+    // close-to-tray is already done when this fires; otherwise quit.
+    function performClose() {
+        if (SettingsData.closeToTray && DuxVideoService.trayActive)
+            window.visible = false;
+        else
+            DuxVideoService.quit();
+    }
+
+    onClosed: performClose()
+
+    property bool volumeRestored: false
+
+    function restoreVolume() {
+        if (volumeRestored || !player.ready)
+            return;
+        volumeRestored = true;
+        if (SettingsData.rememberVolume && SettingsData.lastVolume >= 0)
+            player.setVolume(SettingsData.lastVolume);
+    }
 
     Component.onCompleted: {
         if (!SettingsData.controlsAutoHide)
             controlsLayer.reveal();
+        restoreVolume();
         if (DuxVideoService.connected)
             reportNow(true);
     }
@@ -59,7 +79,13 @@ FloatingWindow {
             controlsLayer.reveal();
         reportNow();
     }
-    onVisibleChanged: reportNow()
+    // Hidden playback is never wanted: every hide path (close-to-tray,
+    // Escape, ui.hide) lands here. Showing again does not auto-resume.
+    onVisibleChanged: {
+        if (!window.visible)
+            player.setPaused(true);
+        reportNow();
+    }
     onPlaylistOpenChanged: reportNow()
     onInfoOpenChanged: reportNow()
     onZoomFactorChanged: reportNow()
@@ -308,6 +334,7 @@ FloatingWindow {
 
     Connections {
         target: player
+        function onReadyChanged() { window.restoreVolume(); }
         function onPausedChanged() {
             window.reportNow();
         }
@@ -316,7 +343,10 @@ FloatingWindow {
             window.reportNow();
         }
         function onSpeedChanged() { window.reportNow(); }
-        function onVolumeChanged() { window.reportNow(); }
+        function onVolumeChanged() {
+            SettingsData.lastVolume = player.volume;
+            window.reportNow();
+        }
         function onMutedChanged() { window.reportNow(); }
         function onPlaylistPosChanged() { window.reportNow(true); }
         function onPlaylistCountChanged() { window.reportNow(true); }
@@ -543,7 +573,9 @@ FloatingWindow {
     }
 
     function escapePressed() {
-        if (aboutDialog.opened)
+        if (settingsDialog.opened)
+            settingsDialog.opened = false;
+        else if (aboutDialog.opened)
             aboutDialog.opened = false;
         else if (window.fullscreen)
             window.fullscreen = false;
@@ -551,7 +583,7 @@ FloatingWindow {
             infoOpen = false;
         else if (playlistOpen)
             playlistOpen = false;
-        else
+        else if (SettingsData.closeToTray && DuxVideoService.trayActive)
             window.visible = false;
     }
 
@@ -567,7 +599,7 @@ FloatingWindow {
                 player.playlistPrev();
                 break;
             }
-            player.seekRelative(event.modifiers & Qt.ShiftModifier ? -1 : -5);
+            player.seekRelative(event.modifiers & Qt.ShiftModifier ? -1 : -SettingsData.seekStep);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Right:
@@ -575,7 +607,7 @@ FloatingWindow {
                 player.playlistNext();
                 break;
             }
-            player.seekRelative(event.modifiers & Qt.ShiftModifier ? 1 : 5);
+            player.seekRelative(event.modifiers & Qt.ShiftModifier ? 1 : SettingsData.seekStep);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Down:
@@ -621,6 +653,10 @@ FloatingWindow {
             player.frameStep();
             break;
         case Qt.Key_Comma:
+            if (event.modifiers & Qt.ControlModifier) {
+                settingsDialog.opened = true;
+                break;
+            }
             player.frameBackStep();
             break;
         case Qt.Key_BracketLeft:
@@ -680,7 +716,7 @@ FloatingWindow {
             repeat: true
             running: window.visible && SettingsData.controlsAutoHide && !player.paused && !player.idleActive && controlsLayer.opacity > 0
             onTriggered: {
-                if (window.playlistOpen || window.infoOpen || aboutDialog.opened || winHover.overBar() || winPress.active)
+                if (window.playlistOpen || window.infoOpen || aboutDialog.opened || settingsDialog.opened || winHover.overBar() || winPress.active)
                     return;
                 if (Date.now() - controlsLayer.lastActivity >= 3000)
                     controlsLayer.opacity = 0;
@@ -705,12 +741,14 @@ FloatingWindow {
             title: player.mediaTitle
             titleAlignment: Text.AlignLeft
             actionBackgroundColor: Theme.overlaySurface
-            // close hides to tray when one is hosting us; otherwise quit
-            onCloseRequested: {
-                if (SettingsData.closeToTray && DuxVideoService.trayActive)
-                    window.visible = false;
-                else
-                    DuxVideoService.quit();
+            onCloseRequested: window.performClose()
+
+            DActionButton {
+                iconName: "settings"
+                iconColor: Theme.surfaceVariantText
+                backgroundColor: Theme.overlaySurface
+                tooltipText: I18n.tr("Settings", "settings button tooltip")
+                onClicked: settingsDialog.opened = true
             }
 
             DActionButton {
@@ -770,6 +808,12 @@ FloatingWindow {
         id: aboutDialog
         anchors.fill: parent
         z: 1001
+    }
+
+    SettingsDialog {
+        id: settingsDialog
+        anchors.fill: parent
+        z: 1002
     }
 
     // Passive input monitor: fast motion and presses count as activity,
