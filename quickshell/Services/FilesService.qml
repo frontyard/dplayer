@@ -12,7 +12,7 @@ Singleton {
     id: root
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property bool connected: DuxPlayerService.connected
+    readonly property bool connected: DuxVideoService.connected
     readonly property var capabilities: ({
             "mkdir": true,
             "rename": true,
@@ -27,21 +27,21 @@ Singleton {
     signal sizeEvent(var data)
 
     Component.onCompleted: {
-        if (DuxPlayerService.connected)
+        if (DuxVideoService.connected)
             refreshUserDirs();
     }
 
     Connections {
-        target: DuxPlayerService
+        target: DuxVideoService
 
         function onConnectedChanged() {
-            if (DuxPlayerService.connected)
+            if (DuxVideoService.connected)
                 root.refreshUserDirs();
         }
     }
 
     function refreshUserDirs() {
-        DuxPlayerService.call("files.userDirs", null, result => {
+        DuxVideoService.call("files.userDirs", null, result => {
             if (!result.error)
                 root.userDirs = result.dirs || [];
         });
@@ -76,54 +76,54 @@ Singleton {
     function watch(path, options, callback) {
         const params = translateOptions(options);
         params.path = path;
-        DuxPlayerService.call("files.watch", params, result => {
+        DuxVideoService.call("files.watch", params, result => {
             if (!result.error && result.topic)
-                DuxPlayerService.subscribeTopic(result.topic, root._forwardWatch);
+                DuxVideoService.subscribeTopic(result.topic, root._forwardWatch);
             callback?.(result);
         });
     }
 
     function unwatch(watchId) {
-        DuxPlayerService.call("files.unwatch", {
+        DuxVideoService.call("files.unwatch", {
             "watchId": watchId
         }, null);
-        DuxPlayerService.unsubscribeTopic("files:" + watchId, root._forwardWatch);
+        DuxVideoService.unsubscribeTopic("files:" + watchId, root._forwardWatch);
     }
 
     function page(watchId, options, callback) {
         const params = translateOptions(options);
         params.watchId = watchId;
-        DuxPlayerService.call("files.list", params, callback);
+        DuxVideoService.call("files.list", params, callback);
     }
 
     function list(path, options, callback) {
         const params = translateOptions(options);
         params.path = path;
-        DuxPlayerService.call("files.list", params, callback);
+        DuxVideoService.call("files.list", params, callback);
     }
 
     function stat(path, callback) {
-        DuxPlayerService.call("files.stat", {
+        DuxVideoService.call("files.stat", {
             "path": path
         }, callback);
     }
 
     function count(paths, includeHidden, callback) {
-        DuxPlayerService.call("files.count", {
+        DuxVideoService.call("files.count", {
             "paths": paths,
             "includeHidden": includeHidden
         }, callback);
     }
 
     function resolveLocation(text, path, callback) {
-        DuxPlayerService.call("files.resolveLocation", {
+        DuxVideoService.call("files.resolveLocation", {
             "text": text,
             "path": path
         }, callback);
     }
 
     function thumbnails(paths, size, watchId, callback) {
-        DuxPlayerService.call("files.thumbnail", {
+        DuxVideoService.call("files.thumbnail", {
             "paths": paths,
             "size": size,
             "watchId": watchId
@@ -131,14 +131,14 @@ Singleton {
     }
 
     function preview(path, bytes, callback) {
-        DuxPlayerService.call("files.preview", {
+        DuxVideoService.call("files.preview", {
             "path": path,
             "bytes": bytes
         }, callback);
     }
 
     function imageSize(path, callback) {
-        DuxPlayerService.call("files.imageSize", {
+        DuxVideoService.call("files.imageSize", {
             "path": path
         }, callback);
     }
@@ -146,34 +146,34 @@ Singleton {
     function scanSize(paths, callback) {
         if (!_sizesSubscribed) {
             _sizesSubscribed = true;
-            DuxPlayerService.subscribeTopic("sizes", data => root.sizeEvent(data));
+            DuxVideoService.subscribeTopic("sizes", data => root.sizeEvent(data));
         }
-        DuxPlayerService.call("files.size", {
+        DuxVideoService.call("files.size", {
             "paths": paths
         }, callback);
     }
 
     function cancelScan(scanId) {
-        DuxPlayerService.call("files.sizeCancel", {
+        DuxVideoService.call("files.sizeCancel", {
             "scanId": scanId
         }, null);
     }
 
     function mkdir(path, callback) {
-        DuxPlayerService.call("files.mkdir", {
+        DuxVideoService.call("files.mkdir", {
             "path": path
         }, callback);
     }
 
     function rename(path, name, callback) {
-        DuxPlayerService.call("files.rename", {
+        DuxVideoService.call("files.rename", {
             "path": path,
             "name": name
         }, callback);
     }
 
     function trash(paths, callback) {
-        DuxPlayerService.call("files.trash", {
+        DuxVideoService.call("files.trash", {
             "paths": paths
         }, callback);
     }

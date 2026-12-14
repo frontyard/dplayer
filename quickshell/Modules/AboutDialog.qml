@@ -6,11 +6,11 @@ import qs.Services
 DDialog {
     id: root
 
-    readonly property string versionText: DuxPlayerService.daemonVersion !== "" ? DuxPlayerService.daemonVersion : I18n.tr("unknown", "about dialog version fallback")
+    readonly property string versionText: DuxVideoService.daemonVersion !== "" ? DuxVideoService.daemonVersion : I18n.tr("unknown", "about dialog version fallback")
 
     embedded: false
     opened: false
-    title: I18n.tr("About Dux Player", "about dialog title")
+    title: I18n.tr("About Dux Video", "about dialog title")
     maximumWidth: 480
     onAccepted: opened = false
     onRejected: opened = false
@@ -34,7 +34,7 @@ DDialog {
 
             StyledText {
                 width: parent.width
-                text: "Dux Player"
+                text: "Dux Video"
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeXLarge
                 font.weight: Theme.fontWeightMedium
@@ -59,7 +59,7 @@ DDialog {
 
     StyledText {
         width: parent.width
-        text: I18n.tr("Copyright © 2026 dplayer contributors", "about dialog copyright notice")
+        text: I18n.tr("Copyright © 2026 dvideo contributors", "about dialog copyright notice")
         color: Theme.surfaceVariantText
         font.pixelSize: Theme.fontSizeSmall
     }
@@ -77,7 +77,7 @@ DDialog {
             text: I18n.tr("Project page", "about dialog project page button")
             variant: "text"
             iconName: "open_in_new"
-            onClicked: Qt.openUrlExternally("https://github.com/frontyard/dplayer")
+            onClicked: Qt.openUrlExternally("https://github.com/frontyard/dvideo")
         },
         DButton {
             text: I18n.tr("Close", "about dialog close button")

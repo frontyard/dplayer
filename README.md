@@ -1,7 +1,7 @@
-# Dux Player
+# Dux Video
 
 <p align="center">
-  <img src="assets/icon.svg" width="128" alt="Dux Player icon">
+  <img src="assets/icon.svg" width="128" alt="Dux Video icon">
 </p>
 
 A lightweight audio/video player built on **libmpv** with a **Quickshell/QML**
@@ -13,16 +13,16 @@ with DankMaterialShell as well as any Linux desktop.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-20-59.png" alt="Dux Player playback controls with a green DMS theme"></td>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-21-42.png" alt="Dux Player playback controls with a blue DMS theme"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-20-59.png" alt="Dux Video playback controls with a green DMS theme"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-21-42.png" alt="Dux Video playback controls with a blue DMS theme"></td>
   </tr>
   <tr>
     <td align="center">Playback controls with live DMS/matugen theming</td>
     <td align="center">Automatic color-scheme adaptation</td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-22-45.png" alt="Dux Player media information panel"></td>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-23-15.png" alt="Dux Player playlist panel"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-22-45.png" alt="Dux Video media information panel"></td>
+    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-23-15.png" alt="Dux Video playlist panel"></td>
   </tr>
   <tr>
     <td align="center">Media information and hardware-decoding details</td>
@@ -34,22 +34,22 @@ with DankMaterialShell as well as any Linux desktop.
 
 ```
         ┌──────────────┐   unix socket   ┌────────────────────────┐
-        │  qs (QML UI) │◄── JSON lines ─►│  dplayer daemon (Go)   │
+        │  qs (QML UI) │◄── JSON lines ─►│  dvideo daemon (Go)    │
         │  MpvItem     │  req/rep + pub/ │  IPC + MPRIS + state   │
         │  (libmpv GL) │  sub topics     │                        │
         └──────────────┘                 └────────────────────────┘
                ▲                                  ▲
-               │ QML2_IMPORT_PATH                 │ org.mpris.MediaPlayer2.dplayer
-     qml-plugin/libdplayer.so         playerctl / DMS media widget / desktop
+               │ QML2_IMPORT_PATH                 │ org.mpris.MediaPlayer2.dvideo
+     qml-plugin/libdvideo.so         playerctl / DMS media widget / desktop
 ```
 
 - **`qml-plugin/`** — C++ Qt plugin exposing `MpvItem`, a
   `QQuickFramebufferObject` driven by the mpv render API. Hardware decoding is
   enabled via `hwdec=auto` (mpv picks a zero-copy interop mode like
   vaapi/dmabuf-wayland, falling back to copy/software where unavailable);
-  override with `DPLAYER_HWDEC` (`auto`, `vaapi`, `no`, ...). Loaded into `qs` through
+  override with `DVIDEO_HWDEC` (`auto`, `vaapi`, `no`, ...). Loaded into `qs` through
   `QML2_IMPORT_PATH`.
-- **`core/`** — Go daemon (`dplayer`). Supervises the `qs` UI process, serves
+- **`core/`** — Go daemon (`dvideo`). Supervises the `qs` UI process, serves
   a JSON-lines IPC socket in `$XDG_RUNTIME_DIR`, owns the MPRIS name, and
   relays commands (`player.cmd` events to the UI) and state
   (`player.report`/`player` topic back). The UI runs on the bundled
@@ -65,7 +65,7 @@ Requirements: Go ≥ 1.27 (older toolchains auto-download it), Qt6 base +
 declarative dev packages, libmpv dev headers, `moc`.
 
 ```sh
-make            # dev build: core/bin/dplayer (needs -c) + qml plugin
+make            # dev build: core/bin/dvideo (needs -c) + qml plugin
 make release    # embeds the QML tree into the binary (-tags withshell)
 sudo make install           # PREFIX=/usr/local by default
 make install PREFIX=$HOME/.local
@@ -174,19 +174,19 @@ docker run --rm \
   '
 ```
 
-Artifacts land in `build/`. Each builds `dplayer`, the QML plugin and a
+Artifacts land in `build/`. Each builds `dvideo`, the QML plugin and a
 bundled copy of `libdux-qt-base.so.0` (the Quickshell runtime compiled as a
 shared library, from `packaging/build-qtbase.sh`, pinned via
 `QTBASE_VERSION`), and installs to `/usr`. Fedora additionally uses
-`%{_libdir}` for the plugin (`/usr/lib64/dplayer/qml`); the runtime always
-lands in `/usr/lib/dplayer/` because the daemon's locator probes
+`%{_libdir}` for the plugin (`/usr/lib64/dvideo/qml`); the runtime always
+lands in `/usr/lib/dvideo/` because the daemon's locator probes
 `<exe>/../lib/<exe>` literally.
 
 Since the runtime is bundled, **installed packages need no quickshell
 binary** — Qt6/mpv are the only distro deps. Building the runtime pulls
 private Qt headers and must match the target's Qt release, which is why
 each package build compiles it inside its own distro container. Dev builds
-straight from the repo still use `qs` from PATH (or `DPLAYER_QS_CHILD=1`
+straight from the repo still use `qs` from PATH (or `DVIDEO_QS_CHILD=1`
 on packaged installs).
 
 CI (`.github/workflows/ci.yml`) runs gofmt/vet/build on every push/PR and
@@ -198,14 +198,14 @@ CHANGELOG fold → tag → dispatch ci.yml on the tag.
 ## Running
 
 ```sh
-dplayer video.mp4            # open in the running instance (cold-starts it)
-dplayer run                  # foreground daemon + UI
-dplayer run -d               # daemonized
-dplayer -c quickshell run    # dev: QML straight from the repo (hot-reloadable)
-dplayer status               # last reported state (incl. hwdecCurrent)
-dplayer status -w            # stream state changes
-dplayer ipc player.seek offset=-30
-dplayer open --append a.mp3 b.mp3
+dvideo video.mp4            # open in the running instance (cold-starts it)
+dvideo run                  # foreground daemon + UI
+dvideo run -d               # daemonized
+dvideo -c quickshell run    # dev: QML straight from the repo (hot-reloadable)
+dvideo status               # last reported state (incl. hwdecCurrent)
+dvideo status -w            # stream state changes
+dvideo ipc player.seek offset=-30
+dvideo open --append a.mp3 b.mp3
 ```
 
 Player keys (mpv-style): `space`/`k` play-pause, `←→` ±5 s (`shift` ±1 s),
@@ -220,14 +220,14 @@ files/URLs onto the window replaces the playlist with the dropped items.
 
 On niri the window opens tiled by default — tiled windows are compositor-sized
 so client resizes are ignored and "fit to video" falls back to crop-fill.
-`assets/niri.kdl` ships a ready rule (`open-floating` for `co.frontyard.dplayer`);
-`make install` drops it at `$(PREFIX)/share/dplayer/niri.kdl`. Include it from
+`assets/niri.kdl` ships a ready rule (`open-floating` for `dev.duxlabs.video`);
+`make install` drops it at `$(PREFIX)/share/dvideo/niri.kdl`. Include it from
 `config.kdl`, copy it into `windows.kdl`, or add the same rule through
 DMS Settings → Window Rules — niri live-reloads config, no restart needed.
 
 ## IPC
 
-Socket: `$XDG_RUNTIME_DIR/dplayer-<pid>.sock` — JSON lines
+Socket: `$XDG_RUNTIME_DIR/dvideo-<pid>.sock` — JSON lines
 `{"id","method","params"}` → `{"id","result"|"error"}`; events arrive as
 `{"event": topic, "data": ...}` after `{"method":"subscribe"}`.
 
@@ -257,7 +257,7 @@ accepted/queued rather than executed.
 | `app.quit`, `version`, `describe`, `ping` | — | lifecycle/meta |
 | `files.*` | file-browser params | list/watch/stat/thumbnails plus mkdir/rename/trash for the picker |
 
-MPRIS: `org.mpris.MediaPlayer2.dplayer` (PlaybackStatus, LoopStatus, Rate,
+MPRIS: `org.mpris.MediaPlayer2.dvideo` (PlaybackStatus, LoopStatus, Rate,
 Shuffle, Volume, Position, Metadata, Seeked, OpenUri, Raise/Quit).
 
 ## DMS integration
@@ -269,8 +269,8 @@ the player out of the box — no extra plugin needed.
 ## Layout
 
 ```
-core/           Go daemon (cmd/dplayer, internal/{app,ipc,mpris,state,shellembed,tray})
-qml-plugin/     C++ MpvItem plugin → build/qml/DuxPlayer/libdplayer.so
+core/           Go daemon (cmd/dvideo, internal/{app,ipc,mpris,state,shellembed,tray})
+qml-plugin/     C++ MpvItem plugin → build/qml/DuxVideo/libdvideo.so
 quickshell/     QML UI (shell.qml, Common/ theme, Modules/, Services/, DCommon→)
 assets/         .desktop, icons, AppStream metainfo, D-Bus activation service,
                 niri rule, KDE servicemenu, screenshots
@@ -278,7 +278,7 @@ assets/         .desktop, icons, AppStream metainfo, D-Bus activation service,
 
 ## License
 
-Dux Player is licensed under the MIT License; see [LICENSE](LICENSE).
+Dux Video is licensed under the MIT License; see [LICENSE](LICENSE).
 Third-party components are inventoried in
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), with canonical license
 texts under [licenses/](licenses/).

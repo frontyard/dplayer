@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Window
 import Quickshell
 import Quickshell.Wayland
-import DuxPlayer
+import DuxVideo
 import qs.Common
 import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
@@ -19,7 +19,7 @@ FloatingWindow {
     readonly property var toplevel: {
         const list = ToplevelManager.toplevels?.values ?? [];
         for (const t of list) {
-            if (t.appId === "co.frontyard.dplayer")
+            if (t.appId === "dev.duxlabs.video")
                 return t;
         }
         return null;
@@ -36,7 +36,7 @@ FloatingWindow {
     property bool playlistOpen: false
     property bool infoOpen: false
 
-    title: player.mediaTitle !== "" ? player.mediaTitle : "Dux Player"
+    title: player.mediaTitle !== "" ? player.mediaTitle : "Dux Video"
     implicitWidth: 960
     implicitHeight: 560
     minimumSize: Qt.size(420, 260)
@@ -44,12 +44,12 @@ FloatingWindow {
     surfaceFormat.opaque: false
 
     // Window close is app quit: tell the daemon so it can tear down cleanly.
-    onClosed: DuxPlayerService.quit()
+    onClosed: DuxVideoService.quit()
 
     Component.onCompleted: {
         if (!SettingsData.controlsAutoHide)
             controlsLayer.reveal();
-        if (DuxPlayerService.connected)
+        if (DuxVideoService.connected)
             reportNow(true);
     }
 
@@ -245,12 +245,12 @@ FloatingWindow {
     }
 
     Connections {
-        target: DuxPlayerService
+        target: DuxVideoService
         function onPlayerCommand(data) {
             window.handleCommand(data);
         }
         function onConnectedChanged() {
-            if (DuxPlayerService.connected)
+            if (DuxVideoService.connected)
                 window.reportNow(true);
         }
     }
@@ -296,7 +296,7 @@ FloatingWindow {
             snap.playlist = player.playlist;
             snap.trackList = player.trackList;
         }
-        DuxPlayerService.report(snap);
+        DuxVideoService.report(snap);
     }
 
     Timer {
@@ -398,7 +398,7 @@ FloatingWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             StyledText {
-                text: I18n.tr("Drop a file or open one with dplayer", "empty state")
+                text: I18n.tr("Drop a file or open one with dvideo", "empty state")
                 color: Theme.surfaceVariantText
                 font.pixelSize: 14
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -707,17 +707,17 @@ FloatingWindow {
             actionBackgroundColor: Theme.overlaySurface
             // close hides to tray when one is hosting us; otherwise quit
             onCloseRequested: {
-                if (SettingsData.closeToTray && DuxPlayerService.trayActive)
+                if (SettingsData.closeToTray && DuxVideoService.trayActive)
                     window.visible = false;
                 else
-                    DuxPlayerService.quit();
+                    DuxVideoService.quit();
             }
 
             DActionButton {
                 iconName: "info"
                 iconColor: Theme.surfaceVariantText
                 backgroundColor: Theme.overlaySurface
-                tooltipText: I18n.tr("About Dux Player", "about button tooltip")
+                tooltipText: I18n.tr("About Dux Video", "about button tooltip")
                 onClicked: aboutDialog.opened = true
             }
         }

@@ -1,4 +1,4 @@
-module github.com/frontyard/dplayer/core
+module github.com/frontyard/dvideo/core
 
 go 1.27
 

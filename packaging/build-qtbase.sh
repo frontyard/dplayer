@@ -2,12 +2,12 @@
 # Build libdux-qt-base.so.0 (Quickshell runtime as a shared library, forked
 # at duxlabs-dev/dux-qt-base) and stage it where the daemon's qtbase
 # locator probes: <exe>/../lib/<exename>/libdux-qt-base.so.0 — i.e.
-# /usr/lib/dplayer/ for packaged installs. The 'lib' dir is literal on
+# /usr/lib/dvideo/ for packaged installs. The 'lib' dir is literal on
 # every distro (the locator does not know lib64).
 #
 #   QTBASE_VERSION=v0.4.75 packaging/build-qtbase.sh <staging-root>
 #
-# Results in <staging>/usr/lib/dplayer/libdux-qt-base.so.0 (real file —
+# Results in <staging>/usr/lib/dvideo/libdux-qt-base.so.0 (real file —
 # dlopen opens it by that exact name, no symlink needed).
 #
 # Needs: git cmake ninja + qt6{base,declarative,wayland,shadertools} dev
@@ -41,7 +41,7 @@ esac
 
 # VENDOR_CPPTRACE: cpptrace is only packaged on some distros; vendoring
 # keeps the build uniform and links it statically into the crash handler.
-# The SERVICE_*/BLUETOOTH/NETWORK/X11/I3 features are off — dplayer's QML
+# The SERVICE_*/BLUETOOTH/NETWORK/X11/I3 features are off — dvideo's QML
 # imports only Quickshell/.Wayland/.Io/.Widgets and the daemon does its own
 # MPRIS/tray — so the library stays free of polkit/pipewire/pam/xcb/DBus
 # runtime deps. Everything the wayland UI needs (incl. screencopy and,
@@ -51,7 +51,7 @@ cmake -S "$src" -B "$WORK/build" -G Ninja \
     -DGIT_REVISION="$QTBASE_VERSION" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
-    -DDISTRIBUTOR="dplayer package" \
+    -DDISTRIBUTOR="dvideo package" \
     -DVENDOR_CPPTRACE=ON \
     -DWAYLAND_RENDER_CONTROL=$RENDER_CONTROL \
     -DX11=OFF -DI3=OFF \
@@ -64,7 +64,7 @@ DESTDIR="$WORK/dest" cmake --install "$WORK/build" >/dev/null
 
 # cmake --install lands versioned .so + symlinks under <prefix>/lib; ship
 # the dereferenced real file under the name the locator dlopens.
-dst="$STAGING/usr/lib/dplayer"
+dst="$STAGING/usr/lib/dvideo"
 mkdir -p "$dst"
 cp -L "$WORK/dest/usr/lib/libdux-qt-base.so.0" "$dst/libdux-qt-base.so.0"
 echo "qtbase: staged $dst/libdux-qt-base.so.0"

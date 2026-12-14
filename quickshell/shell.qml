@@ -2,7 +2,7 @@
 //@ pragma Env QSG_RENDER_LOOP=threaded
 //@ pragma Env QT_QUICK_CONTROLS_STYLE=Material
 //@ pragma UseQApplication
-//@ pragma AppId co.frontyard.dplayer
+//@ pragma AppId dev.duxlabs.video
 //@ pragma RenderControl
 //@ pragma DiskCache
 
@@ -20,7 +20,7 @@ ShellRoot {
     id: root
 
     readonly property var log: Log.scoped("Shell")
-    readonly property bool enableHotReload: Quickshell.env("DPLAYER_ENABLE_HOTRELOAD") === "1" || Quickshell.env("DPLAYER_ENABLE_HOTRELOAD") === "true"
+    readonly property bool enableHotReload: Quickshell.env("DVIDEO_ENABLE_HOTRELOAD") === "1" || Quickshell.env("DVIDEO_ENABLE_HOTRELOAD") === "true"
 
     Component.onCompleted: {
         Quickshell.watchFiles = enableHotReload;
@@ -32,7 +32,7 @@ ShellRoot {
         DC.Host.files = FilesService;
         DC.Host.cache = CacheData;
         DC.Host.ownWindowDecorations = Qt.binding(() => SettingsData.windowTitleBars);
-        if (Quickshell.env("DPLAYER_START_HIDDEN") !== "1")
+        if (Quickshell.env("DVIDEO_START_HIDDEN") !== "1")
             playerWindow.visible = true;
     }
 
@@ -47,7 +47,7 @@ ShellRoot {
     }
 
     Connections {
-        target: DuxPlayerService
+        target: DuxVideoService
         function onWindowActionRequested(action) {
             switch (action) {
             case "show":

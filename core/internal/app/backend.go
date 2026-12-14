@@ -1,4 +1,4 @@
-// Package app boots the dplayer daemon half: the unix-socket IPC server the
+// Package app boots the dvideo daemon half: the unix-socket IPC server the
 // UI and CLI talk to, and the MPRIS session-bus service.
 package app
 
@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/duxlabs-dev/dux-go/log"
-	dankipc "github.com/frontyard/dplayer/core/internal/ipc"
-	"github.com/frontyard/dplayer/core/internal/mpris"
-	"github.com/frontyard/dplayer/core/internal/state"
-	"github.com/frontyard/dplayer/core/internal/tray"
+	dankipc "github.com/frontyard/dvideo/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/mpris"
+	"github.com/frontyard/dvideo/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/tray"
 )
 
 type Backend struct {

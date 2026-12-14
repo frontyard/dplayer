@@ -9,7 +9,7 @@ import (
 	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	dankipc "github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
-	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/state"
 )
 
 type Server = dankipc.Server
@@ -30,7 +30,7 @@ func NewServer(deps *Deps) *Server {
 	}
 
 	cfg := dankipc.Config{
-		AppName:    "dplayer",
+		AppName:    "dvideo",
 		APIVersion: APIVersion,
 		Bus:        deps.Bus,
 		Capabilities: []string{
@@ -172,7 +172,7 @@ func handleStatus(w *ConnWriter, req Request, deps *Deps) {
 	w.Respond(req.ID, snap)
 }
 
-// handleOpen accepts `dplayer open <uri...>` and turns them into UI events.
+// handleOpen accepts `dvideo open <uri...>` and turns them into UI events.
 func handleOpen(w *ConnWriter, req Request, deps *Deps) {
 	urls := params.StringSlice(req.Params, "urls")
 	if single := params.StringOpt(req.Params, "path", ""); single != "" {

@@ -3,7 +3,7 @@ package ipc
 import (
 	"testing"
 
-	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/state"
 )
 
 func TestPlayerActionMapsPreviousToUIVocabulary(t *testing.T) {

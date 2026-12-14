@@ -229,15 +229,15 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     // GPU decode: auto-safe lets mpv pick vaapi/dmabuf-interop etc. on the
     // "auto" lets mpv pick a zero-copy interop hwdec (vaapi/dmabuf-wayland)
     // now that the render context advertises wl_display; falls back to
-    // vaapi-copy/software where interop is unavailable. DPLAYER_HWDEC
+    // vaapi-copy/software where interop is unavailable. DVIDEO_HWDEC
     // overrides (e.g. "no", "vaapi-copy").
-    const QByteArray hwdecEnv = qgetenv("DPLAYER_HWDEC");
+    const QByteArray hwdecEnv = qgetenv("DVIDEO_HWDEC");
     loadOption("hwdec", hwdecEnv.isEmpty() ? "auto" : hwdecEnv.constData());
     // pulse AO: stream volume is exposed via pipewire-pulse, so mixer-side
     // changes propagate to ao-volume and back (native pipewire AO reports a
-    // linear curve that mismatches the mixer's cubic scale). DPLAYER_AO
+    // linear curve that mismatches the mixer's cubic scale). DVIDEO_AO
     // overrides (e.g. "pipewire").
-    const QByteArray aoEnv = qgetenv("DPLAYER_AO");
+    const QByteArray aoEnv = qgetenv("DVIDEO_AO");
     loadOption("ao", aoEnv.isEmpty() ? "pulse" : aoEnv.constData());
     loadOption("config", "no");
     loadOption("input-default-bindings", "no");

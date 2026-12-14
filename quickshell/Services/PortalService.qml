@@ -27,7 +27,7 @@ Singleton {
     }
 
     function refresh() {
-        DuxPlayerService.call("system.colorScheme.get", null, result => {
+        DuxVideoService.call("system.colorScheme.get", null, result => {
             if (result.error)
                 return;
             root._apply(result);
@@ -35,16 +35,16 @@ Singleton {
     }
 
     Component.onCompleted: {
-        DuxPlayerService.subscribeTopic("system", data => root._apply(data));
-        if (DuxPlayerService.connected)
+        DuxVideoService.subscribeTopic("system", data => root._apply(data));
+        if (DuxVideoService.connected)
             refresh();
     }
 
     Connections {
-        target: DuxPlayerService
+        target: DuxVideoService
 
         function onConnectedChanged() {
-            if (DuxPlayerService.connected)
+            if (DuxVideoService.connected)
                 root.refresh();
         }
     }

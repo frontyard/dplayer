@@ -15,8 +15,8 @@ import (
 	"sync"
 
 	"github.com/duxlabs-dev/dux-go/log"
-	"github.com/frontyard/dplayer/core/internal/ipc"
-	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/state"
 	"github.com/fsnotify/fsnotify"
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/introspect"
@@ -161,7 +161,7 @@ func findIconThemePath(exe string) string {
 	exeDir := filepath.Dir(exe)
 	candidates := []string{
 		filepath.Join(exeDir, "..", "..", "assets"),
-		filepath.Join(exeDir, "..", "share", "dplayer", "icons"),
+		filepath.Join(exeDir, "..", "share", "dvideo", "icons"),
 	}
 	for _, dir := range candidates {
 		if !isRegularFile(filepath.Join(dir, "systray.svg")) {
@@ -188,8 +188,8 @@ func (s *Service) export() error {
 	properties, err := prop.Export(s.conn, sniPath, map[string]map[string]*prop.Prop{
 		sniIf: {
 			"Category":      {Value: "ApplicationStatus", Writable: false, Emit: prop.EmitFalse},
-			"Id":            {Value: "dplayer", Writable: false, Emit: prop.EmitFalse},
-			"Title":         {Value: "Dux Player", Writable: false, Emit: prop.EmitFalse},
+			"Id":            {Value: "dvideo", Writable: false, Emit: prop.EmitFalse},
+			"Title":         {Value: "Dux Video", Writable: false, Emit: prop.EmitFalse},
 			"Status":        {Value: "Active", Writable: false, Emit: prop.EmitFalse},
 			"IconThemePath": {Value: trayIconThemePath(), Writable: false, Emit: prop.EmitFalse},
 			"IconName":      {Value: iconName, Writable: false, Emit: prop.EmitFalse},

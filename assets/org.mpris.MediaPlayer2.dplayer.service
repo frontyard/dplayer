@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.mpris.MediaPlayer2.dplayer
-Exec=@BINDIR@/dplayer run -d

@@ -1,4 +1,4 @@
-// Package ipc wires the unix-socket JSON protocol between the dplayer
+// Package ipc wires the unix-socket JSON protocol between the dvideo
 // daemon and its Quickshell UI, CLI invocations, and any other subscriber.
 package ipc
 
@@ -7,7 +7,7 @@ import (
 
 	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	"github.com/duxlabs-dev/dux-go/ipc"
-	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/state"
 )
 
 // TopicCmd carries command events from the daemon to the UI

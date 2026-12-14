@@ -78,11 +78,11 @@ jobs:
 
           # rewrite the link-def block: Unreleased compares new...HEAD, and
           # the new version links to its diff (or the tag when it is the first)
-          links = f'[Unreleased]: https://github.com/frontyard/dplayer/compare/{new}...HEAD\n'
+          links = f'[Unreleased]: https://github.com/frontyard/dvideo/compare/{new}...HEAD\n'
           if prev:
-              links += f'[{ver}]: https://github.com/frontyard/dplayer/compare/{prev}...{new}'
+              links += f'[{ver}]: https://github.com/frontyard/dvideo/compare/{prev}...{new}'
           else:
-              links += f'[{ver}]: https://github.com/frontyard/dplayer/releases/tag/{new}'
+              links += f'[{ver}]: https://github.com/frontyard/dvideo/releases/tag/{new}'
           # keep older version links that already exist
           existing = re.findall(r'^(\[[0-9][^\]]*\]: .*)$', text, re.M)
           if existing:

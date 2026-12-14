@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Dux Player itself is licensed under the [MIT License](LICENSE). This file
+Dux Video itself is licensed under the [MIT License](LICENSE). This file
 inventories the significant third-party components used by the project,
 especially components embedded in or shipped with release artifacts.
 
@@ -61,7 +61,7 @@ geometry and fzf helper are present in the source tree under
 ## Go modules compiled into the daemon
 
 The daemon is a static Go binary. The following modules are compiled into
-`cmd/dplayer` according to `go list -deps ./cmd/dplayer`:
+`cmd/dvideo` according to `go list -deps ./cmd/dvideo`:
 
 | License | Modules |
 |---|---|
@@ -72,7 +72,7 @@ The daemon is a static Go binary. The following modules are compiled into
 
 `github.com/ebitengine/purego` is Apache-2.0 overall, but its `internal/fakecgo`
 runtime support contains Go-runtime-derived BSD-licensed portions carrying The
-Go Authors copyright; those portions are relevant here because dplayer is built
+Go Authors copyright; those portions are relevant here because dvideo is built
 with `CGO_ENABLED=0`.
 
 `go.mod` also resolves `github.com/inconshreveable/mousetrap`
@@ -96,7 +96,7 @@ come from the distribution.
 ## Scope notes
 
 - Build tools such as Go, CMake, Ninja, pkg-config and compilers are not listed
-  because they are not linked into or distributed as part of dplayer.
+  because they are not linked into or distributed as part of dvideo.
 - Low-level transitive operating-system libraries are not listed exhaustively.
   Distribution packages link the system copies and their copyright/licensing
   documentation remains in the distribution's own packages.

@@ -1,11 +1,20 @@
 # Changelog
 
-All notable changes to dplayer are documented here.
+All notable changes to Dux Video are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- **Breaking:** Renamed the application from Dux Player to Dux Video and the
+  command from `dplayer` to `dvideo`. The application ID is now
+  `dev.duxlabs.video`; the MPRIS name, package name, QML module, socket,
+  environment variables, and XDG config/cache/state directories now use the
+  `dvideo` identity. Existing `dplayer` settings and running instances are
+  not migrated or controlled
 
 ## [0.5.0] - 2026-12-13
 
@@ -205,9 +214,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   builds on tag pushes and manual runs; manual release workflow
   (bump → CHANGELOG → tag → build → GitHub release)
 
-[Unreleased]: https://github.com/frontyard/dplayer/compare/v0.5.0...HEAD
-[0.5.0]: https://github.com/frontyard/dplayer/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/frontyard/dplayer/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/frontyard/dplayer/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/frontyard/dplayer/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/frontyard/dplayer/releases/tag/v0.1.0
+[Unreleased]: https://github.com/frontyard/dvideo/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/frontyard/dvideo/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/frontyard/dvideo/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/frontyard/dvideo/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/frontyard/dvideo/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/frontyard/dvideo/releases/tag/v0.1.0

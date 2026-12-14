@@ -2,7 +2,7 @@
 
 ## What is this?
 
-Dux Player is a lightweight audio/video player for Linux built on libmpv
+Dux Video is a lightweight audio/video player for Linux built on libmpv
 with a Quickshell/QML interface. It follows the Dux Modular Shell
 design language (live DMS/matugen theming) and exposes a standard MPRIS
 interface, so it works with DankMaterialShell as well as any Linux desktop.
@@ -15,13 +15,13 @@ in as `quickshell/DCommon`).
 
 ### 1- core
 
-Go backend, daemon, and CLI (`cmd/dplayer`). Supervises the `qs` UI process,
-serves the IPC socket, owns the MPRIS name `org.mpris.MediaPlayer2.dplayer`.
+Go backend, daemon, and CLI (`cmd/dvideo`). Supervises the `qs` UI process,
+serves the IPC socket, owns the MPRIS name `org.mpris.MediaPlayer2.dvideo`.
 
-- cmd/dplayer/ - CLI commands, daemon entrypoint, qs child wiring
+- cmd/dvideo/ - CLI commands, daemon entrypoint, qs child wiring
   (dux-go/shellapp)
 - internal/ipc/ - unix socket server, event topics, and the method
-  registry behind `describe` (`dplayer ipc describe`). The `files.*`
+  registry behind `describe` (`dvideo ipc describe`). The `files.*`
   methods are served by dux-go's files.Service (list/watch/thumbnails/
   mutations) plus local extras (resolveLocation/preview/imageSize) in
   files.go; they back the DCommon FileBrowser picker in the UI
@@ -33,19 +33,19 @@ serves the IPC socket, owns the MPRIS name `org.mpris.MediaPlayer2.dplayer`.
   `make shell-embed` — never edit it, edit `quickshell/` and re-run the target
 - internal/tray/ - system tray icon
 
-By default `dplayer run` dlopens a bundled `libdux-qt-base.so.0` (Quickshell
+By default `dvideo run` dlopens a bundled `libdux-qt-base.so.0` (Quickshell
 runtime fork, shipped by packaged builds next to the binary under
 `<exe>/../lib/<exe>`), and falls back to a system `qs` on PATH when absent;
-`--qs-child`/`DPLAYER_QS_CHILD=1` forces the fallback. The QML must keep
+`--qs-child`/`DVIDEO_QS_CHILD=1` forces the fallback. The QML must keep
 loading on upstream quickshell: fork-only pragmas and window properties are
 warnings or guarded assignments, never bindings.
 
 ### 2- qml-plugin
 
 C++ Qt plugin exposing `MpvItem`, a `QQuickFramebufferObject` driven by the
-mpv render API. Builds to `build/qml/DuxPlayer/libdplayer.so` + `qmldir`,
+mpv render API. Builds to `build/qml/DuxVideo/libdvideo.so` + `qmldir`,
 loaded into the QML engine through `QML2_IMPORT_PATH`. Hardware decoding via
-`hwdec=auto-safe`, override with `DPLAYER_HWDEC`.
+`hwdec=auto-safe`, override with `DVIDEO_HWDEC`.
 
 The Makefile picks up Qt6 headers/libs from pkg-config (qt6-declarative-dev
 or equivalent). Without them it falls back to an extracted dev tree pointed
@@ -61,7 +61,7 @@ request/reply methods plus `subscribe` for event topics (`player.cmd`,
 - Common/ - Theme, SettingsData, I18n, Paths, JsonStore (trimmed copy of the
   dux-files theme layer; auto-loads `~/.cache/dms/dms-colors.json` when DMS
   is present)
-- Services/ - DuxPlayerService (the core bridge), FilesService (the
+- Services/ - DuxVideoService (the core bridge), FilesService (the
   Host.files backend for DCommon's FileBrowser, bridging files.* IPC),
   DaemonTopic, Log, PortalService
 - Modules/ - PlayerWindow, ControlsBar, InfoPanel, PlaylistPanel
@@ -131,12 +131,12 @@ anything new.
 
 From the repo root:
 
-- `make` - dev build: `core/bin/dplayer` (needs `-c`) + the qml plugin
+- `make` - dev build: `core/bin/dvideo` (needs `-c`) + the qml plugin
 - `make release` - embed the QML tree and build (`-tags withshell`)
 - `make install` / `make package-deb|rpm|arch` - install / build packages
-- `DPLAYER_ENABLE_HOTRELOAD=1 ./core/bin/dplayer run -c quickshell` - run
+- `DVIDEO_ENABLE_HOTRELOAD=1 ./core/bin/dvideo run -c quickshell` - run
   against the repo QML with hot reload
-- From `core/`: `go build ./cmd/dplayer`, `go vet ./...`, `gofmt -l .`
+- From `core/`: `go build ./cmd/dvideo`, `go vet ./...`, `gofmt -l .`
 
 ## Commit Messages
 

@@ -1,12 +1,12 @@
 # Maintainer: Dux Labs <noreply@duxlabs.dev>
 # build-arch.sh regenerates pkgver from the git tag/snapshot before invoking
 # makepkg, so the pkgver line below is only a fallback for manual use.
-pkgname=dplayer
+pkgname=dvideo
 pkgver=0.0.0
 pkgrel=1
 pkgdesc="mpv-based media player with a Quickshell UI"
 arch=('x86_64')
-url="https://github.com/frontyard/dplayer"
+url="https://github.com/frontyard/dvideo"
 license=('MIT' 'LGPL-3.0-only' 'LGPL-2.1-only' 'Apache-2.0' 'OFL-1.1' 'BSD-2-Clause' 'BSD-3-Clause' 'HPND-sell-variant')
 # qt6-wayland/svg + libxkbcommon/libunwind/mesa are the bundled Quickshell
 # runtime's needs (qt6-svg is a dlopen'd plugin: icons/images won't render
@@ -17,11 +17,11 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv'
 makedepends=('go>=1.21' 'git' 'make' 'gcc' 'pkgconf' 'cmake' 'ninja'
              'cli11' 'spirv-tools' 'qt6-shadertools' 'libdrm'
              'wayland-protocols' 'libunwind' 'mesa' 'vulkan-headers')
-source=("dplayer-$pkgver.tar.gz")
+source=("dvideo-$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-  cd "dplayer-$pkgver"
+  cd "dvideo-$pkgver"
   export GOTOOLCHAIN=auto
   make release plugin VERSION="$pkgver"
   # bundled Quickshell runtime — clones+builds dux-qt-base
@@ -30,13 +30,13 @@ build() {
 }
 
 package() {
-  cd "dplayer-$pkgver"
+  cd "dvideo-$pkgver"
   make install DESTDIR="$pkgdir" PREFIX=/usr
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/dplayer/LICENSE"
-  install -Dm644 THIRD_PARTY_LICENSES.md "$pkgdir/usr/share/licenses/dplayer/THIRD_PARTY_LICENSES.md"
-  install -dm755 "$pkgdir/usr/share/licenses/dplayer/licenses"
-  install -m644 licenses/*.txt "$pkgdir/usr/share/licenses/dplayer/licenses/"
-  # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dplayer
-  mkdir -p "$pkgdir"/usr/lib/dplayer
-  cp -a "$srcdir/qtbase-root/usr/lib/dplayer/." "$pkgdir"/usr/lib/dplayer/
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/dvideo/LICENSE"
+  install -Dm644 THIRD_PARTY_LICENSES.md "$pkgdir/usr/share/licenses/dvideo/THIRD_PARTY_LICENSES.md"
+  install -dm755 "$pkgdir/usr/share/licenses/dvideo/licenses"
+  install -m644 licenses/*.txt "$pkgdir/usr/share/licenses/dvideo/licenses/"
+  # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dvideo
+  mkdir -p "$pkgdir"/usr/lib/dvideo
+  cp -a "$srcdir/qtbase-root/usr/lib/dvideo/." "$pkgdir"/usr/lib/dvideo/
 }

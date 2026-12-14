@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/frontyard/dplayer/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/ipc"
 	"github.com/godbus/dbus/v5"
 )
 
@@ -23,19 +23,19 @@ func TestFindIconThemePath(t *testing.T) {
 
 	repo := filepath.Join(root, "repo")
 	writeSystray(filepath.Join(repo, "assets"))
-	repoExe := filepath.Join(repo, "core", "bin", "dplayer")
+	repoExe := filepath.Join(repo, "core", "bin", "dvideo")
 	if got, want := findIconThemePath(repoExe), filepath.Join(repo, "assets"); got != want {
 		t.Errorf("repo icon theme path is %q, want %q", got, want)
 	}
 
 	prefix := filepath.Join(root, "prefix")
-	writeSystray(filepath.Join(prefix, "share", "dplayer", "icons"))
-	installedExe := filepath.Join(prefix, "bin", "dplayer")
-	if got, want := findIconThemePath(installedExe), filepath.Join(prefix, "share", "dplayer", "icons"); got != want {
+	writeSystray(filepath.Join(prefix, "share", "dvideo", "icons"))
+	installedExe := filepath.Join(prefix, "bin", "dvideo")
+	if got, want := findIconThemePath(installedExe), filepath.Join(prefix, "share", "dvideo", "icons"); got != want {
 		t.Errorf("installed icon theme path is %q, want %q", got, want)
 	}
 
-	if got := findIconThemePath(filepath.Join(root, "missing", "bin", "dplayer")); got != "" {
+	if got := findIconThemePath(filepath.Join(root, "missing", "bin", "dvideo")); got != "" {
 		t.Errorf("missing icon theme path is %q, want empty", got)
 	}
 }

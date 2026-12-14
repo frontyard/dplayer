@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	playeripc "github.com/frontyard/dplayer/core/internal/ipc"
+	playeripc "github.com/frontyard/dvideo/core/internal/ipc"
 )
 
 func TestRootHelpDocumentsEveryIPCMethod(t *testing.T) {
@@ -34,8 +34,8 @@ func TestRootHelpDocumentsEveryIPCMethod(t *testing.T) {
 		"percent=0..100",
 		"from=N to=M",
 		"args='[\"mpv-command\",\"arg\"]'",
-		"DPLAYER_SOCKET=PATH",
-		"DPLAYER_HWDEC=MODE",
+		"DVIDEO_SOCKET=PATH",
+		"DVIDEO_HWDEC=MODE",
 		"files.resolveLocation",
 	} {
 		if !strings.Contains(help, want) {

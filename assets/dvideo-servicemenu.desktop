@@ -1,4 +1,4 @@
-# KDE service menu — adds "Play with Dux Player"/"Enqueue in Dux Player" to
+# KDE service menu — adds "Play with Dux Video"/"Enqueue in Dux Video" to
 # Dolphin's right-click menu for media files. Installed to
 # /usr/share/kio/servicemenus/ (KDE 6+; KDE 5 reads kservices5/ServiceMenus).
 [Desktop Entry]
@@ -6,17 +6,17 @@ Type=Service
 X-KDE-ServiceTypes=KonqPopupMenu/Plugin
 MimeType=video/*;audio/*;
 Actions=playDux;enqueueDux;
-X-KDE-Submenu=Dux Player
-X-KDE-SubmenuName=Dux Player
+X-KDE-Submenu=Dux Video
+X-KDE-SubmenuName=Dux Video
 X-KDE-Priority=TopLevel
-Icon=co.frontyard.dplayer
+Icon=dev.duxlabs.video
 
 [Desktop Action playDux]
-Name=Play with Dux Player
-Icon=co.frontyard.dplayer
-Exec=dplayer %U
+Name=Play with Dux Video
+Icon=dev.duxlabs.video
+Exec=dvideo %U
 
 [Desktop Action enqueueDux]
-Name=Enqueue in Dux Player
+Name=Enqueue in Dux Video
 Icon=list-add
-Exec=dplayer open --append %U
+Exec=dvideo open --append %U

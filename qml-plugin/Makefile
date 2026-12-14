@@ -1,5 +1,5 @@
-# Builds the DuxPlayer QML extension plugin (MpvItem) as
-#   build/qml/DuxPlayer/libdplayer.so + qmldir
+# Builds the DuxVideo QML extension plugin (MpvItem) as
+#   build/qml/DuxVideo/libdvideo.so + qmldir
 #
 # Qt6 headers/libs come from pkg-config when real qt6 declarative dev
 # packages are installed (qt6-declarative-dev / qt6-qtdeclarative-devel /
@@ -12,7 +12,7 @@ MPV_CFLAGS := $(shell $(PKG_CONFIG) --cflags mpv)
 MPV_LIBS := $(shell $(PKG_CONFIG) --libs mpv)
 
 BUILD := build
-QML_OUT := $(BUILD)/qml/DuxPlayer
+QML_OUT := $(BUILD)/qml/DuxVideo
 LINKDIR := $(BUILD)/qtlinks
 
 HAVE_QTQML_PC := $(shell $(PKG_CONFIG) --exists Qt6Quick Qt6Qml && echo yes)
@@ -48,9 +48,9 @@ CXXFLAGS ?= -O2
 CXXFLAGS += -std=c++17 -fPIC -Wall -Wextra -fno-exceptions
 CXXFLAGS += $(INCLUDES) $(QT_CFLAGS) $(MPV_CFLAGS)
 
-OBJS := $(BUILD)/mpvitem.o $(BUILD)/duxplayerplugin.o $(BUILD)/moc_mpvitem.o
+OBJS := $(BUILD)/mpvitem.o $(BUILD)/duxvideoplugin.o $(BUILD)/moc_mpvitem.o
 
-all: $(QML_OUT)/libdplayer.so $(QML_OUT)/qmldir
+all: $(QML_OUT)/libdvideo.so $(QML_OUT)/qmldir
 
 # Link-name shims for libraries whose .so symlink only exists in the dev
 # package (kept dangling in the extracted tree); point them at the runtime .so.6.
@@ -59,7 +59,10 @@ $(LINKDIR)/lib%.so:
 	@ln -sfn $(QT_SYS_LIB)/lib$*.so.6 $@
 
 $(BUILD):
-	@mkdir -p $(BUILD) $(QML_OUT)
+	@mkdir -p $(BUILD)
+
+$(QML_OUT):
+	@mkdir -p $(QML_OUT)
 
 $(BUILD)/mpvitem.o: mpvitem.cpp mpvitem.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -70,21 +73,21 @@ $(BUILD)/moc_mpvitem.cpp: mpvitem.h | $(BUILD)
 $(BUILD)/moc_mpvitem.o: $(BUILD)/moc_mpvitem.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(BUILD)/duxplayerplugin.moc: duxplayerplugin.cpp | $(BUILD)
+$(BUILD)/duxvideoplugin.moc: duxvideoplugin.cpp | $(BUILD)
 	$(MOC) $(INCLUDES) $< -o $@
 
-$(BUILD)/duxplayerplugin.o: duxplayerplugin.cpp mpvitem.h $(BUILD)/duxplayerplugin.moc | $(BUILD)
+$(BUILD)/duxvideoplugin.o: duxvideoplugin.cpp mpvitem.h $(BUILD)/duxvideoplugin.moc | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(QML_OUT)/libdplayer.so: $(OBJS) $(LINK_DEPS) | $(BUILD)
+$(QML_OUT)/libdvideo.so: $(OBJS) $(LINK_DEPS) | $(QML_OUT)
 	$(CXX) -shared $(OBJS) $(LIBS) -o $@
 
-$(QML_OUT)/qmldir: qmldir | $(BUILD)
+$(QML_OUT)/qmldir: qmldir | $(QML_OUT)
 	cp qmldir $@
 
 install: all
-	install -D -m 755 $(QML_OUT)/libdplayer.so $(DESTDIR)$(PREFIX)/lib/dplayer/qml/DuxPlayer/libdplayer.so
-	install -D -m 644 $(QML_OUT)/qmldir $(DESTDIR)$(PREFIX)/lib/dplayer/qml/DuxPlayer/qmldir
+	install -D -m 755 $(QML_OUT)/libdvideo.so $(DESTDIR)$(PREFIX)/lib/dvideo/qml/DuxVideo/libdvideo.so
+	install -D -m 644 $(QML_OUT)/qmldir $(DESTDIR)$(PREFIX)/lib/dvideo/qml/DuxVideo/qmldir
 
 clean:
 	rm -rf $(BUILD)

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(duxplayer VERSION 0.1.0 LANGUAGES CXX)
+project(duxvideo VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,12 +18,12 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick OpenGL)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(MPV REQUIRED mpv)
 
-set(PLUGIN_URI "DuxPlayer")
-set(PLUGIN_TARGET_NAME "dplayer")
+set(PLUGIN_URI "DuxVideo")
+set(PLUGIN_TARGET_NAME "dvideo")
 
 add_library(${PLUGIN_TARGET_NAME} SHARED
     mpvitem.cpp
-    duxplayerplugin.cpp
+    duxvideoplugin.cpp
 )
 
 target_include_directories(${PLUGIN_TARGET_NAME} PRIVATE ${MPV_INCLUDE_DIRS})
@@ -33,7 +33,7 @@ target_link_libraries(${PLUGIN_TARGET_NAME} PRIVATE
 )
 target_link_directories(${PLUGIN_TARGET_NAME} PRIVATE ${MPV_LIBRARY_DIRS})
 
-# Layout expected by the QML engine: <import root>/DuxPlayer/{qmldir,libdplayer.so}
+# Layout expected by the QML engine: <import root>/DuxVideo/{qmldir,libdvideo.so}
 set(PLUGIN_OUT_DIR "${CMAKE_BINARY_DIR}/qml/${PLUGIN_URI}")
 set_target_properties(${PLUGIN_TARGET_NAME} PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${PLUGIN_OUT_DIR}"

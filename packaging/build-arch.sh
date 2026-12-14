@@ -12,7 +12,7 @@ WORK=$PWD/build/arch
 rm -rf "$WORK"
 mkdir -p "$WORK" "$PWD/build"
 
-make_src_tarball "$WORK/dplayer-$PKGVER.tar.gz" "dplayer-$PKGVER"
+make_src_tarball "$WORK/dvideo-$PKGVER.tar.gz" "dvideo-$PKGVER"
 sed "s/^pkgver=.*/pkgver=$PKGVER/" packaging/PKGBUILD > "$WORK/PKGBUILD"
 
 if [ "$(id -u)" -eq 0 ]; then

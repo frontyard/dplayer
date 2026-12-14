@@ -1,4 +1,4 @@
-module DuxPlayer
-plugin dplayer
-classname DuxPlayerPlugin
+module DuxVideo
+plugin dvideo
+classname DuxVideoPlugin
 typeinfo plugins.qmltypes

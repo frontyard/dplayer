@@ -10,15 +10,15 @@ TOP=$PWD/build/rpm
 rm -rf "$TOP"
 mkdir -p "$TOP/BUILD" "$TOP/RPMS" "$TOP/SOURCES" "$TOP/SPECS" "$TOP/SRPMS" build
 
-TARBALL="dplayer-$RPMVER.tar.gz"
-make_src_tarball "$TOP/SOURCES/$TARBALL" "dplayer-$RPMVER"
+TARBALL="dvideo-$RPMVER.tar.gz"
+make_src_tarball "$TOP/SOURCES/$TARBALL" "dvideo-$RPMVER"
 sed "s/@CHANGELOG_DATE@/$(date '+%a %b %d %Y')/" \
-    packaging/dplayer.spec > "$TOP/SPECS/dplayer.spec"
+    packaging/dvideo.spec > "$TOP/SPECS/dvideo.spec"
 
 rpmbuild -bb \
     --define "_topdir $TOP" \
-    --define "dplayer_version $RPMVER" \
-    --define "dplayer_release $RPMREL" \
-    "$TOP/SPECS/dplayer.spec"
+    --define "dvideo_version $RPMVER" \
+    --define "dvideo_release $RPMREL" \
+    "$TOP/SPECS/dvideo.spec"
 
 find "$TOP/RPMS" -name '*.rpm' -exec cp -v {} build/ \;

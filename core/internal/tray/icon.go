@@ -9,7 +9,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/frontyard/dplayer/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/ipc"
 	"golang.org/x/image/vector"
 )
 

@@ -10,9 +10,9 @@ import qs.Services
 Singleton {
     id: root
 
-    readonly property var log: Log.scoped("DuxPlayerService")
+    readonly property var log: Log.scoped("DuxVideoService")
 
-    readonly property string socketPath: Quickshell.env("DPLAYER_SOCKET")
+    readonly property string socketPath: Quickshell.env("DVIDEO_SOCKET")
 
     property bool connected: false
     property bool subscribed: false
@@ -45,7 +45,7 @@ Singleton {
             root.connected = linkUp;
             subscribeSocket.connected = false;
             if (!linkUp) {
-                root._failPendingRequests("disconnected from dplayer socket");
+                root._failPendingRequests("disconnected from dvideo socket");
                 return;
             }
             subscribeSocket.connected = true;
@@ -180,7 +180,7 @@ Singleton {
         if (!connected) {
             if (callback)
                 callback({
-                    "error": "not connected to dplayer socket"
+                    "error": "not connected to dvideo socket"
                 });
             return;
         }

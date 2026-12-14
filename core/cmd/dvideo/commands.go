@@ -18,10 +18,10 @@ import (
 
 const ipcHelp = `
 IPC:
-  Use dplayer ipc <method> key=value. Values that parse as JSON become JSON
+  Use dvideo ipc <method> key=value. Values that parse as JSON become JSON
   values; everything else is sent as a string. Player control is asynchronous:
   a successful reply means accepted/queued, not that mpv already executed it.
-  dplayer ipc describe returns the machine-readable method list.
+  dvideo ipc describe returns the machine-readable method list.
 
 Playback and opening:
   player.open               urls='["file:///a.mp4"]' or path=..., append=true|false
@@ -74,30 +74,30 @@ File-browser service used by the picker:
   files.imageSize                              image dimensions
 
 Environment overrides:
-  DPLAYER_SOCKET=PATH            daemon socket override for dplayer ipc
-  DPLAYER_SHELL_DIR=DIR          UI config directory (same as --config)
-  DPLAYER_QML_DIR=DIR            preferred DuxPlayer QML plugin directory
-  DPLAYER_QS_CHILD=1             use upstream qs instead of the bundled runtime
-  DPLAYER_ENABLE_HOTRELOAD=1     hot-reload QML while developing
-  DPLAYER_START_HIDDEN=1         start hidden (normally set by run --hidden)
-  DPLAYER_HWDEC=MODE             mpv hardware decoding override (default auto)
-  DPLAYER_AO=AO                  mpv audio output override (default pulse)
-  DPLAYER_LOG_LEVEL=LEVEL        debug, info, warn, error, or fatal
-  DPLAYER_LOG_FILE=PATH          append logs to a file as well as stderr
-  DPLAYER_LOG_NO_COLOR=1         disable colored logs`
+  DVIDEO_SOCKET=PATH            daemon socket override for dvideo ipc
+  DVIDEO_SHELL_DIR=DIR          UI config directory (same as --config)
+  DVIDEO_QML_DIR=DIR            preferred DuxVideo QML plugin directory
+  DVIDEO_QS_CHILD=1             use upstream qs instead of the bundled runtime
+  DVIDEO_ENABLE_HOTRELOAD=1     hot-reload QML while developing
+  DVIDEO_START_HIDDEN=1         start hidden (normally set by run --hidden)
+  DVIDEO_HWDEC=MODE             mpv hardware decoding override (default auto)
+  DVIDEO_AO=AO                  mpv audio output override (default pulse)
+  DVIDEO_LOG_LEVEL=LEVEL        debug, info, warn, error, or fatal
+  DVIDEO_LOG_FILE=PATH          append logs to a file as well as stderr
+  DVIDEO_LOG_NO_COLOR=1         disable colored logs`
 
 var rootCmd = &cobra.Command{
-	Use:   "dplayer [files...]",
-	Short: "Dux Player — mpv-based audio/video player",
-	Long: `dplayer plays audio and video through mpv, with a quickshell UI.
+	Use:   "dvideo [files...]",
+	Short: "Dux Video — mpv-based audio/video player",
+	Long: `dvideo plays audio and video through mpv, with a quickshell UI.
 
 Examples:
-  dplayer file.mp4                     open files in the running instance (starts it)
-  dplayer                              show the window
-  dplayer open --append a.mp3 b.mp3    append files to the playlist
-  dplayer run                          launch backend + UI in the foreground
-  dplayer status --watch               stream playback state
-  dplayer ipc player.seekPercent percent=50
+  dvideo file.mp4                     open files in the running instance (starts it)
+  dvideo                              show the window
+  dvideo open --append a.mp3 b.mp3    append files to the playlist
+  dvideo run                          launch backend + UI in the foreground
+  dvideo status --watch               stream playback state
+  dvideo ipc player.seekPercent percent=50
 ` + ipcHelp,
 	Args:                  cobra.ArbitraryArgs,
 	DisableFlagsInUseLine: true,
@@ -132,9 +132,9 @@ var statusCmd = &cobra.Command{
 	Short: "Print the last reported playback state",
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		watch, _ := cmd.Flags().GetBool("watch")
-		socketPath, err := ipc.FindRunningSocketAny("dplayer")
+		socketPath, err := ipc.FindRunningSocketAny("dvideo")
 		if err != nil {
-			return fmt.Errorf("dplayer daemon not running: %w", err)
+			return fmt.Errorf("dvideo daemon not running: %w", err)
 		}
 		client, err := ipc.Dial(socketPath)
 		if err != nil {
@@ -158,13 +158,13 @@ var statusCmd = &cobra.Command{
 
 var ipcCmd = &cobra.Command{
 	Use:   "ipc <method> [key=value...]",
-	Short: "Send an IPC request to the running dplayer daemon",
-	Long:  "Send an IPC request to the running dplayer daemon." + ipcHelp,
-	Example: `  dplayer ipc player.toggle
-  dplayer ipc player.volume value=75
-  dplayer ipc player.playlistMove from=0 to=2
-  dplayer ipc player.command args='["cycle","sub-visibility"]'
-  dplayer ipc subscribe topics='["player","player.playlist"]'`,
+	Short: "Send an IPC request to the running dvideo daemon",
+	Long:  "Send an IPC request to the running dvideo daemon." + ipcHelp,
+	Example: `  dvideo ipc player.toggle
+  dvideo ipc player.volume value=75
+  dvideo ipc player.playlistMove from=0 to=2
+  dvideo ipc player.command args='["cycle","sub-visibility"]'
+  dvideo ipc subscribe topics='["player","player.playlist"]'`,
 	Args:                  cobra.MinimumNArgs(1),
 	DisableFlagsInUseLine: true,
 	RunE: func(_ *cobra.Command, args []string) error {
@@ -172,11 +172,11 @@ var ipcCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
-		socketPath := os.Getenv("DPLAYER_SOCKET")
+		socketPath := os.Getenv("DVIDEO_SOCKET")
 		if socketPath == "" {
-			socketPath, err = ipc.FindRunningSocketAny("dplayer")
+			socketPath, err = ipc.FindRunningSocketAny("dvideo")
 			if err != nil {
-				return fmt.Errorf("dplayer daemon not running: %w", err)
+				return fmt.Errorf("dvideo daemon not running: %w", err)
 			}
 		}
 		client, err := ipc.Dial(socketPath)
@@ -197,7 +197,7 @@ var ipcCmd = &cobra.Command{
 }
 
 func init() {
-	rootCmd.PersistentFlags().StringVarP(shellApp.CustomConfigVar(), "config", "c", "", "Path to a UI config dir (containing shell.qml) (env: DPLAYER_SHELL_DIR)")
+	rootCmd.PersistentFlags().StringVarP(shellApp.CustomConfigVar(), "config", "c", "", "Path to a UI config dir (containing shell.qml) (env: DVIDEO_SHELL_DIR)")
 	openCmd.Flags().Bool("append", false, "Append to playlist instead of replacing")
 	statusCmd.Flags().BoolP("watch", "w", false, "Stream player state changes")
 	rootCmd.AddCommand(openCmd, statusCmd, ipcCmd)
@@ -205,7 +205,7 @@ func init() {
 }
 
 // callOrLaunch resolves the UI config before CallOrLaunch so a cold start
-// with unresolvable config (dev build without -c/DPLAYER_SHELL_DIR) fails
+// with unresolvable config (dev build without -c/DVIDEO_SHELL_DIR) fails
 // here with the real error — the spawned daemon-child would otherwise exit
 // silently and the caller only sees "timed out waiting".
 func callOrLaunch(method string, params map[string]any) error {

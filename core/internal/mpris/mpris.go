@@ -1,5 +1,5 @@
 // Package mpris exposes the running player on the session bus as
-// org.mpris.MediaPlayer2.dplayer, so DMS, playerctl, and desktop widgets
+// org.mpris.MediaPlayer2.dvideo, so DMS, playerctl, and desktop widgets
 // can see and control playback.
 package mpris
 
@@ -11,19 +11,19 @@ import (
 	"time"
 
 	"github.com/duxlabs-dev/dux-go/log"
-	"github.com/frontyard/dplayer/core/internal/ipc"
-	"github.com/frontyard/dplayer/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/state"
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/introspect"
 	"github.com/godbus/dbus/v5/prop"
 )
 
 const (
-	BusName   = "org.mpris.MediaPlayer2.dplayer"
+	BusName   = "org.mpris.MediaPlayer2.dvideo"
 	Path      = dbus.ObjectPath("/org/mpris/MediaPlayer2")
 	IfRoot    = "org.mpris.MediaPlayer2"
 	IfPlayer  = "org.mpris.MediaPlayer2.Player"
-	trackBase = "/org/mpris/MediaPlayer2/dplayer/track/"
+	trackBase = "/org/mpris/MediaPlayer2/dvideo/track/"
 )
 
 var uriSchemes = []string{"file", "http", "https", "ftp", "smb", "nfs", "webdav", "rtsp", "rtmp", "sftp"}
@@ -90,8 +90,8 @@ func (s *Service) export() error {
 			"CanSetFullscreen":    {Value: false, Writable: false, Emit: prop.EmitFalse},
 			"Fullscreen":          {Value: false, Writable: false, Emit: prop.EmitFalse},
 			"HasTrackList":        {Value: false, Writable: false, Emit: prop.EmitFalse},
-			"Identity":            {Value: "Dux Player", Writable: false, Emit: prop.EmitFalse},
-			"DesktopEntry":        {Value: "co.frontyard.dplayer", Writable: false, Emit: prop.EmitFalse},
+			"Identity":            {Value: "Dux Video", Writable: false, Emit: prop.EmitFalse},
+			"DesktopEntry":        {Value: "dev.duxlabs.video", Writable: false, Emit: prop.EmitFalse},
 			"SupportedUriSchemes": {Value: uriSchemes, Writable: false, Emit: prop.EmitFalse},
 			"SupportedMimeTypes":  {Value: mimeTypes, Writable: false, Emit: prop.EmitFalse},
 		},

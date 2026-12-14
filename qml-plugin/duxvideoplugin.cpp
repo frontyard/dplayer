@@ -2,7 +2,7 @@
 
 #include "mpvitem.h"
 
-class DuxPlayerPlugin : public QQmlExtensionPlugin {
+class DuxVideoPlugin : public QQmlExtensionPlugin {
     Q_OBJECT
     Q_PLUGIN_METADATA(IID QQmlExtensionInterface_iid)
 
@@ -12,4 +12,4 @@ public:
     }
 };
 
-#include "duxplayerplugin.moc"
+#include "duxvideoplugin.moc"

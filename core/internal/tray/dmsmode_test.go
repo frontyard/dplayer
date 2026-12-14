@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/frontyard/dplayer/core/internal/ipc"
+	"github.com/frontyard/dvideo/core/internal/ipc"
 )
 
 func TestDMSMode(t *testing.T) {

@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 
 	"github.com/duxlabs-dev/dux-go/shellapp"
-	"github.com/frontyard/dplayer/core/internal/app"
-	"github.com/frontyard/dplayer/core/internal/shellembed"
+	"github.com/frontyard/dvideo/core/internal/app"
+	"github.com/frontyard/dvideo/core/internal/shellembed"
 )
 
 var shellApp = shellapp.New(shellapp.Config{
-	ID:         "dplayer",
-	QSAppID:    "co.frontyard.dplayer",
+	ID:         "dvideo",
+	QSAppID:    "dev.duxlabs.video",
 	Version:    Version,
 	Embedded:   embeddedShell{},
 	Boot:       bootBackend,
@@ -24,18 +24,18 @@ func bootBackend(ctx context.Context) (shellapp.Backend, error) {
 	return app.Boot(ctx, Version)
 }
 
-// uiEnv points the qs child at the DuxPlayer QML module (libdplayer):
-// DPLAYER_QML_DIR wins, then the installed layout, then the repo build tree.
+// uiEnv points the qs child at the DuxVideo QML module (libdvideo):
+// DVIDEO_QML_DIR wins, then the installed layout, then the repo build tree.
 func uiEnv(string) []string {
 	var dirs []string
-	if d := os.Getenv("DPLAYER_QML_DIR"); d != "" {
+	if d := os.Getenv("DVIDEO_QML_DIR"); d != "" {
 		dirs = append(dirs, d)
 	}
 	if exe, err := os.Executable(); err == nil {
 		dir := filepath.Dir(exe)
 		dirs = append(dirs,
-			filepath.Join(dir, "..", "lib", "dplayer", "qml"),
-			filepath.Join(dir, "..", "lib64", "dplayer", "qml"),
+			filepath.Join(dir, "..", "lib", "dvideo", "qml"),
+			filepath.Join(dir, "..", "lib64", "dvideo", "qml"),
 			filepath.Join(dir, "..", "..", "qml-plugin", "build", "qml"),
 		)
 	}
@@ -45,7 +45,7 @@ func uiEnv(string) []string {
 		if err != nil {
 			continue
 		}
-		if st, err := os.Stat(filepath.Join(abs, "DuxPlayer")); err == nil && st.IsDir() {
+		if st, err := os.Stat(filepath.Join(abs, "DuxVideo")); err == nil && st.IsDir() {
 			have = append(have, abs)
 		}
 	}
@@ -67,7 +67,7 @@ func joinList(ss []string) string {
 }
 
 // devShellDir returns the repo's quickshell/ dir when the binary sits at
-// <repo>/core/bin/dplayer — dev-build convenience so plain `bin/dplayer`
+// <repo>/core/bin/dvideo — dev-build convenience so plain `bin/dvideo`
 // works without -c. Empty unless shell.qml exists there.
 func devShellDir() string {
 	exe, err := os.Executable()

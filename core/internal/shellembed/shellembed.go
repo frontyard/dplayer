@@ -1,7 +1,7 @@
-// Package shellembed carries the quickshell UI inside the dplayer binary and
+// Package shellembed carries the quickshell UI inside the dvideo binary and
 // materializes it at runtime via dux-go/shellapp/shellfs, since quickshell
 // needs a real filesystem path. Customization goes through -c /
-// DPLAYER_SHELL_DIR instead of editing the extraction.
+// DVIDEO_SHELL_DIR instead of editing the extraction.
 package shellembed
 
 import (
