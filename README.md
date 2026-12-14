@@ -4,10 +4,10 @@
   <img src="assets/icon.svg" width="128" alt="Dux Video icon">
 </p>
 
-A lightweight audio/video player built on **libmpv** with a **Quickshell/QML**
+A lightweight, fast video player built on **libmpv** with a **Quickshell/QML**
 interface. It follows the Dux Modular Shell design language — including live
 DMS/matugen theming — and exposes a standard **MPRIS** interface, so it works
-with DankMaterialShell as well as any Linux desktop.
+with Dux Modular Shell as well as any Linux desktop.
 
 ## Screenshots
 
