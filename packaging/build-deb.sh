@@ -14,7 +14,8 @@ OUT=build
 rm -rf "$ROOT"
 mkdir -p "$ROOT" "$OUT"
 
-make install DESTDIR="$PWD/$ROOT" PREFIX=/usr VERSION="$PKGVER"
+make release plugin VERSION="$PKGVER"
+make install DESTDIR="$PWD/$ROOT" PREFIX=/usr
 # bundled Quickshell runtime — libdux-qt-base.so.0 under /usr/lib/dvideo
 "$PWD/packaging/build-qtbase.sh" "$PWD/$ROOT"
 

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `make` now builds the full player with the UI embedded, so
+  `make && sudo make install` is all a source install needs. The old fast
+  build moved to `make dev`
+- `make install` only copies files and asks you to run `make` first when
+  nothing is built. It no longer compiles, so `sudo make install` doesn't
+  leave root-owned build files in the checkout
+
 ### Fixed
 
 - Building from a fresh clone: `make` now fetches the `dux-qml-common`
