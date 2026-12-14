@@ -65,6 +65,22 @@ Requirements: Go ≥ 1.27 (older toolchains auto-download it), Qt6 base +
 declarative dev packages, libmpv dev headers, `moc`.
 
 ```sh
+# Fedora
+sudo dnf install golang make gcc-c++ pkgconf-pkg-config \
+  qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel
+# Debian/Ubuntu
+sudo apt install golang-go make g++ pkg-config \
+  qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpv-dev
+# Arch
+sudo pacman -S --needed go base-devel qt6-base qt6-declarative mpv
+```
+
+The shared QML widgets live in the `dux-qml-common` submodule. Clone with
+`git clone --recursive`; `make` fetches it on first build otherwise.
+
+Then pick one:
+
+```sh
 make            # dev build: core/bin/dvideo (needs -c) + qml plugin
 make release    # embeds the QML tree into the binary (-tags withshell)
 sudo make install           # PREFIX=/usr/local by default

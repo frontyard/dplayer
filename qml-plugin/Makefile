@@ -8,8 +8,14 @@
 # pointed at by QT6DEV, plus link-name shims for the missing dev .so symlinks.
 
 PKG_CONFIG ?= pkg-config
+
+ifneq ($(MAKECMDGOALS),clean)
+ifneq ($(shell $(PKG_CONFIG) --exists mpv && echo yes),yes)
+$(error libmpv dev files not found: install mpv-devel (Fedora), libmpv-dev (Debian/Ubuntu) or mpv (Arch))
+endif
 MPV_CFLAGS := $(shell $(PKG_CONFIG) --cflags mpv)
 MPV_LIBS := $(shell $(PKG_CONFIG) --libs mpv)
+endif
 
 BUILD := build
 QML_OUT := $(BUILD)/qml/DuxVideo

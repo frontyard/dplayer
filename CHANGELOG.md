@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Building from a fresh clone: `make` now fetches the `dux-qml-common`
+  submodule when it is missing instead of failing in `shell-embed` with
+  "cannot stat 'quickshell/./DCommon'", and the plugin build names the libmpv
+  dev package to install instead of failing on a missing `mpv/client.h`
+
 ## [0.6.0] - 2026-12-14
 
 ### Added

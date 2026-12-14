@@ -10,7 +10,12 @@ LDFLAGS := -X main.Version=$(VERSION)
 .PHONY: all build plugin release shell-embed shell-runtime install uninstall clean \
 	package-deb package-rpm package-arch
 
-all: build plugin
+DCOMMON := dux-qml-common/DCommon
+
+all: $(DCOMMON) build plugin
+
+$(DCOMMON):
+	git submodule update --init dux-qml-common
 
 # Fast dev build: no embedded UI, run with `dvideo -c quickshell run`.
 # -buildvcs=false: version comes via -X, and package builds run from
@@ -23,7 +28,7 @@ plugin:
 
 # Copy the QML tree into the embed dir. cp -L dereferences the DCommon
 # symlink into real files because go:embed rejects symlinks.
-shell-embed:
+shell-embed: $(DCOMMON)
 	rm -rf core/internal/shellembed/dist
 	mkdir -p core/internal/shellembed/dist
 	cp -aL quickshell/. core/internal/shellembed/dist/
@@ -70,13 +75,13 @@ uninstall:
 
 # Distro packages (artifacts land in ./build). Each needs its native
 # toolchain: dpkg-deb + dpkg-shlibdeps, rpmbuild, makepkg respectively.
-package-deb:
+package-deb: $(DCOMMON)
 	sh packaging/build-deb.sh
 
-package-rpm:
+package-rpm: $(DCOMMON)
 	sh packaging/build-rpm.sh
 
-package-arch:
+package-arch: $(DCOMMON)
 	sh packaging/build-arch.sh
 
 clean:
