@@ -7,10 +7,17 @@ DATADIR := $(PREFIX)/share
 VERSION ?= $(shell cat .pkgversion 2>/dev/null || git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.Version=$(VERSION)
 
-.PHONY: all build plugin release shell-embed shell-runtime install uninstall clean \
-	package-deb package-rpm package-arch
+.PHONY: all dev build plugin release shell-embed shell-runtime check-build install uninstall \
+	clean package-deb package-rpm package-arch
 
-all: build plugin
+DCOMMON := dux-qml-common/DCommon
+
+all: release plugin
+
+dev: $(DCOMMON) build plugin
+
+$(DCOMMON):
+	git submodule update --init dux-qml-common
 
 # Fast dev build: no embedded UI, run with `dvideo -c quickshell run`.
 # -buildvcs=false: version comes via -X, and package builds run from
@@ -23,7 +30,7 @@ plugin:
 
 # Copy the QML tree into the embed dir. cp -L dereferences the DCommon
 # symlink into real files because go:embed rejects symlinks.
-shell-embed:
+shell-embed: $(DCOMMON)
 	rm -rf core/internal/shellembed/dist
 	mkdir -p core/internal/shellembed/dist
 	cp -aL quickshell/. core/internal/shellembed/dist/
@@ -43,7 +50,11 @@ shell-runtime:
 	mkdir -p core/lib/dvideo
 	cp build/qtbase/usr/lib/dvideo/libdux-qt-base.so.0 core/lib/dvideo/libdux-qt-base.so.0
 
-install: release plugin
+check-build:
+	@test -f core/bin/dvideo -a -f qml-plugin/build/qml/DuxVideo/libdvideo.so || \
+		{ echo "nothing to install; run 'make' first"; exit 1; }
+
+install: check-build
 	install -Dm755 core/bin/dvideo '$(DESTDIR)$(BINDIR)/dvideo'
 	install -d '$(DESTDIR)$(LIBDIR)/qml/DuxVideo'
 	install -m755 qml-plugin/build/qml/DuxVideo/libdvideo.so '$(DESTDIR)$(LIBDIR)/qml/DuxVideo/'
@@ -70,13 +81,13 @@ uninstall:
 
 # Distro packages (artifacts land in ./build). Each needs its native
 # toolchain: dpkg-deb + dpkg-shlibdeps, rpmbuild, makepkg respectively.
-package-deb:
+package-deb: $(DCOMMON)
 	sh packaging/build-deb.sh
 
-package-rpm:
+package-rpm: $(DCOMMON)
 	sh packaging/build-rpm.sh
 
-package-arch:
+package-arch: $(DCOMMON)
 	sh packaging/build-arch.sh
 
 clean:

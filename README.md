@@ -65,13 +65,33 @@ Requirements: Go ≥ 1.27 (older toolchains auto-download it), Qt6 base +
 declarative dev packages, libmpv dev headers, `moc`.
 
 ```sh
-make            # dev build: core/bin/dvideo (needs -c) + qml plugin
-make release    # embeds the QML tree into the binary (-tags withshell)
-sudo make install           # PREFIX=/usr/local by default
-make install PREFIX=$HOME/.local
+# Fedora
+sudo dnf install golang make gcc-c++ pkgconf-pkg-config \
+  qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel
+# Debian/Ubuntu
+sudo apt install golang-go make g++ pkg-config \
+  qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpv-dev
+# Arch
+sudo pacman -S --needed go base-devel qt6-base qt6-declarative mpv
 ```
 
-`make release` first runs `shell-embed`: `cp -aL` copies `quickshell/` into
+The shared QML widgets live in the `dux-qml-common` submodule. Clone with
+`git clone --recursive`; `make` fetches it on first build otherwise.
+
+Then build and install:
+
+```sh
+make
+sudo make install                 # PREFIX=/usr/local by default
+make install PREFIX=$HOME/.local  # or per-user, no sudo
+```
+
+`make` builds the player with the QML tree embedded plus the qml plugin;
+`make install` only copies, so nothing gets compiled as root. `make dev` is
+the fast build without the embedded UI, for running against the repo with
+`-c quickshell`.
+
+`make` first runs `shell-embed`: `cp -aL` copies `quickshell/` into
 `core/internal/shellembed/dist`, dereferencing the `DCommon` symlink since
 `go:embed` rejects symlinks.
 
