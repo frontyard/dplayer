@@ -9,10 +9,17 @@ COMMIT ?= $(shell cat .pkgcommit 2>/dev/null || git rev-parse --short=8 HEAD 2>/
 BUILD_TIME ?= $(shell date -u '+%Y-%m-%d_%H:%M:%S')
 LDFLAGS := -X main.Version=$(VERSION) -X main.BuildTime=$(BUILD_TIME) -X main.Commit=$(COMMIT)
 
-.PHONY: all build plugin release shell-embed shell-runtime i18n-extract install uninstall clean \
-	package-deb package-rpm package-arch test vet fmt
+.PHONY: all dev build plugin release shell-embed shell-runtime check-build i18n-extract \
+	install uninstall clean package-deb package-rpm package-arch test vet fmt
 
-all: build plugin
+DCOMMON := dux-qml-common/DCommon
+
+all: release plugin
+
+dev: $(DCOMMON) build plugin
+
+$(DCOMMON):
+	git submodule update --init dux-qml-common
 
 # Fast dev build: no embedded UI, run with `dvideo -c quickshell run`.
 # -buildvcs=false: version comes via -X, and package builds run from
@@ -26,7 +33,7 @@ plugin:
 # Copy the QML tree into the embed dir. tar -h dereferences the DCommon
 # symlink into real files because go:embed rejects symlinks. The .dankrev
 # content hash lets shellfs skip re-hashing and verifying the extracted tree.
-shell-embed:
+shell-embed: $(DCOMMON)
 	rm -rf core/internal/shellembed/dist
 	mkdir -p core/internal/shellembed/dist
 	tar -C quickshell --exclude=.qmlls.ini -chf - . | tar -C core/internal/shellembed/dist -xf -
@@ -63,7 +70,11 @@ shell-runtime:
 i18n-extract:
 	@python3 quickshell/translations/extract_translations.py
 
-install: release plugin
+check-build:
+	@test -f core/bin/dvideo -a -f qml-plugin/build/qml/DuxVideo/libdvideo.so || \
+		{ echo "nothing to install; run 'make' first"; exit 1; }
+
+install: check-build
 	install -Dm755 core/bin/dvideo '$(DESTDIR)$(BINDIR)/dvideo'
 	install -d '$(DESTDIR)$(LIBDIR)/qml/DuxVideo'
 	install -m755 qml-plugin/build/qml/DuxVideo/libdvideo.so '$(DESTDIR)$(LIBDIR)/qml/DuxVideo/'
@@ -88,13 +99,13 @@ uninstall:
 
 # Distro packages (artifacts land in ./build). Each needs its native
 # toolchain: dpkg-deb + dpkg-shlibdeps, rpmbuild, makepkg respectively.
-package-deb:
+package-deb: $(DCOMMON)
 	sh packaging/build-deb.sh
 
-package-rpm:
+package-rpm: $(DCOMMON)
 	sh packaging/build-rpm.sh
 
-package-arch:
+package-arch: $(DCOMMON)
 	sh packaging/build-arch.sh
 
 clean:

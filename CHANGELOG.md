@@ -115,6 +115,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so is the info button in the window header
 - The window header no longer shows the playing file's name; the OS-level
   window title still does
+- `make` now builds the full player with the UI embedded, so
+  `make && sudo make install` is all a source install needs. The old fast
+  build moved to `make dev`
+- `make install` only copies files and asks you to run `make` first when
+  nothing is built. It no longer compiles, so `sudo make install` doesn't
+  leave root-owned build files in the checkout
 
 ### Fixed
 
@@ -149,6 +155,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   siblings consumed them all. The drop target is now the topmost item
   covering the whole window. This is the receiver-side fix; it cannot repair
   sources whose drag payloads are incompatible or empty
+- Building from a fresh clone: `make` now fetches the `dux-qml-common`
+  submodule when it is missing instead of failing in `shell-embed` with
+  "cannot stat 'quickshell/./DCommon'", and the plugin build names the libmpv
+  dev package to install instead of failing on a missing `mpv/client.h`
 
 ### Removed
 

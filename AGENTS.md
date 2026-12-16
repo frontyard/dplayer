@@ -169,15 +169,16 @@ anything new.
 
 From the repo root:
 
-- `make` - dev build: `core/bin/dvideo` (needs `-c`) + the qml plugin
-- `make release` - embed the QML tree and build (`-tags withshell`)
+- `make` - full build: embedded QML tree (`-tags withshell`) + the qml plugin
+- `make dev` - fast build without the embedded UI (needs `-c`) + the plugin
 - `make shell-runtime` - stage the fork runtime into `core/lib/dvideo` so
   dev runs use it instead of upstream qs. Required: fork-only APIs like
   spring animations are dead otherwise. Re-run after system Qt upgrades
   (the lib links private Qt APIs)
 - `make i18n-extract` - regenerate `quickshell/translations/en.json` and
   `template.json` after changing user-facing strings
-- `make install` / `make package-deb|rpm|arch` - install / build packages
+- `make install` / `make package-deb|rpm|arch` - install (copies only, run
+  `make` first) / build packages
 - `make test` / `make vet` / `make fmt` - test, vet, and format the Go core
 - `DVIDEO_ENABLE_HOTRELOAD=1 ./core/bin/dvideo run -c quickshell` - run
   against the repo QML with hot reload
