@@ -14,6 +14,10 @@ Rectangle {
     signal closeRequested
 
     visible: open
+    onOpenChanged: {
+        if (open)
+            Qt.callLater(() => list.revealIndex(player.playlistPos));
+    }
     width: 360
     color: Theme.overlaySurface
     radius: Theme.cornerRadiusL
@@ -24,7 +28,6 @@ Rectangle {
     Column {
         anchors.fill: parent
 
-        // header
         Item {
             width: parent.width
             height: 44
@@ -33,13 +36,13 @@ Rectangle {
                 anchors.left: parent.left
                 anchors.leftMargin: 14
                 anchors.verticalCenter: parent.verticalCenter
-                text: I18n.tr("Playlist") + " (" + player.playlistCount + ")"
+                text: I18n.tr("Playlist (%1)", "playlist panel title with entry count").arg(player.playlistCount)
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeMedium
             }
             DActionButton {
                 iconName: "clear_all"
-                tooltipText: "Clear playlist"
+                tooltipText: I18n.tr("Clear playlist", "playlist panel clear button tooltip")
                 backgroundColor: Theme.secondaryContainer
                 iconColor: Theme.onSecondaryContainer
                 anchors.right: closeBtn.left
@@ -51,7 +54,7 @@ Rectangle {
             DActionButton {
                 id: closeBtn
                 iconName: "close"
-                tooltipText: "Close"
+                tooltipText: I18n.tr("Close", "playlist panel close button tooltip")
                 buttonSize: Style.buttonHeightXS
                 iconSize: Style.iconSizeSmall
                 iconColor: Style.onSurfaceVariant
@@ -69,13 +72,23 @@ Rectangle {
             opacity: 0.4
         }
 
-        ListView {
+        DListView {
             id: list
             width: parent.width
             height: parent.height - 45
             clip: true
             model: player.playlist
             currentIndex: player.playlistPos
+
+            // Keep the playing entry in view: playlistPos changes come from
+            // playback itself (next/previous, natural advancement), not from
+            // list interaction, so following them never fights the user.
+            Connections {
+                target: panel.player
+                function onPlaylistPosChanged() {
+                    list.revealIndex(panel.player.playlistPos);
+                }
+            }
 
             delegate: Item {
                 id: entry
@@ -119,6 +132,7 @@ Rectangle {
                     id: removeBtn
                     iconName: "remove"
                     size: "s"
+                    tooltipText: I18n.tr("Remove from playlist", "playlist entry remove button tooltip")
                     anchors.right: parent.right
                     anchors.rightMargin: 4
                     anchors.verticalCenter: parent.verticalCenter

@@ -11,8 +11,8 @@
   </developer>
   <description>
     <p>
-      Dux Video is a lightweight audio/video player built on libmpv with a
-      Quickshell QML interface. It follows the Dux Modular Shell design
+      Dux Video is a lightweight audio/video player built on mpv with a
+      Quickshell/QML interface. It follows the Dux Modular Shell design
       language and exposes a standard MPRIS interface, so it integrates with
       DankMaterialShell as well as any Linux desktop.
     </p>

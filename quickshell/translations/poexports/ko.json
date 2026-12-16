@@ -1,0 +1,587 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 GiB": {
+    "%1 GiB": "%1 GiB"
+  },
+  "%1 Mb/s": {
+    "%1 Mb/s": "%1 Mb/s"
+  },
+  "%1 MiB": {
+    "%1 MiB": "%1 MiB"
+  },
+  "%1 fps": {
+    "%1 fps": "%1 fps"
+  },
+  "%1 kHz": {
+    "%1 kHz": "%1 kHz"
+  },
+  "%1 kb/s": {
+    "%1 kb/s": "%1 kb/s"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1 — %2": {
+    "%1 — %2": "%1 — %2"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1, 일치하는 항목 %2개"
+  },
+  "%1, 1 match": {
+    "%1, 1 match": "%1, 일치하는 항목 1개"
+  },
+  "%1×": {
+    "%1×": "%1×"
+  },
+  "3D layout": {
+    "3D layout": "3D 레이아웃"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "정보"
+  },
+  "Add to playlist": {
+    "Add to playlist": "재생목록에 추가"
+  },
+  "Album": {
+    "Album": "앨범"
+  },
+  "Amber": {
+    "Amber": "앰버"
+  },
+  "Appearance": {
+    "Appearance": "모양"
+  },
+  "Artist": {
+    "Artist": "아티스트"
+  },
+  "Aspect ratio": {
+    "Aspect ratio": "화면 비율"
+  },
+  "Aspect ratio: %1": {
+    "Aspect ratio: %1": "화면 비율: %1"
+  },
+  "Audio": {
+    "Audio": "오디오"
+  },
+  "Audio %1": {
+    "Audio %1": "오디오 %1"
+  },
+  "Audio track": {
+    "Audio track": "오디오 트랙"
+  },
+  "Audio: %1": {
+    "Audio: %1": "오디오: %1"
+  },
+  "Auto-hide controls": {
+    "Auto-hide controls": "컨트롤 자동 숨기기"
+  },
+  "Backend": {
+    "Backend": "백엔드"
+  },
+  "Bitrate": {
+    "Bitrate": "비트레이트"
+  },
+  "Blue": {
+    "Blue": "파란색"
+  },
+  "Bottom": {
+    "Bottom": "하단"
+  },
+  "Channels": {
+    "Channels": "채널"
+  },
+  "Chapters": {
+    "Chapters": "챕터"
+  },
+  "Chroma location": {
+    "Chroma location": "크로마 위치"
+  },
+  "Clear playlist": {
+    "Clear playlist": "재생목록 지우기"
+  },
+  "Close": {
+    "Close": "닫기"
+  },
+  "Codec": {
+    "Codec": "코덱"
+  },
+  "Color matrix": {
+    "Color matrix": "색상 행렬"
+  },
+  "Color primaries": {
+    "Color primaries": "색 원색"
+  },
+  "Color range": {
+    "Color range": "색상 범위"
+  },
+  "Color scheme the player follows.": {
+    "Color scheme the player follows.": "플레이어가 따르는 색 구성표입니다."
+  },
+  "Color transfer": {
+    "Color transfer": "전달 함수"
+  },
+  "Comment": {
+    "Comment": "코멘트"
+  },
+  "Connected": {
+    "Connected": "연결됨"
+  },
+  "Controls hide delay": {
+    "Controls hide delay": "컨트롤 숨기기 지연 시간"
+  },
+  "Coral": {
+    "Coral": "코랄"
+  },
+  "Count": {
+    "Count": "개수"
+  },
+  "Crop": {
+    "Crop": "자르기"
+  },
+  "Current": {
+    "Current": "현재"
+  },
+  "Cyan": {
+    "Cyan": "청록색"
+  },
+  "Dark": {
+    "Dark": "다크"
+  },
+  "Date": {
+    "Date": "날짜"
+  },
+  "Distance from the bottom edge of the window.": {
+    "Distance from the bottom edge of the window.": "창 아래쪽 가장자리로부터의 거리입니다."
+  },
+  "Drop a file or open one with dvideo": {
+    "Drop a file or open one with dvideo": "파일을 드롭하거나 dvideo로 여세요"
+  },
+  "Duration": {
+    "Duration": "길이"
+  },
+  "Dux Video": {
+    "Dux Video": "Dux Video"
+  },
+  "Dux Video Settings": {
+    "Dux Video Settings": "Dux Video 설정"
+  },
+  "Empty": {
+    "Empty": "비어 있음"
+  },
+  "Encoder": {
+    "Encoder": "인코더"
+  },
+  "Exit fullscreen": {
+    "Exit fullscreen": "전체 화면 종료"
+  },
+  "Fade out the controls during playback. Move the mouse to bring them back.": {
+    "Fade out the controls during playback. Move the mouse to bring them back.": "재생 중 컨트롤을 서서히 숨깁니다. 마우스를 움직이면 다시 표시됩니다."
+  },
+  "File": {
+    "File": "파일"
+  },
+  "Fit the window to the video's aspect ratio when playback starts.": {
+    "Fit the window to the video's aspect ratio when playback starts.": "재생이 시작되면 창을 동영상의 화면 비율에 맞춥니다."
+  },
+  "Fit to video": {
+    "Fit to video": "동영상에 맞추기"
+  },
+  "Fit window to video": {
+    "Fit window to video": "창을 동영상에 맞추기"
+  },
+  "Format": {
+    "Format": "형식"
+  },
+  "Framerate": {
+    "Framerate": "프레임레이트"
+  },
+  "Fullscreen": {
+    "Fullscreen": "전체 화면"
+  },
+  "General": {
+    "General": "일반"
+  },
+  "Genre": {
+    "Genre": "장르"
+  },
+  "GitHub": {
+    "GitHub": "GitHub"
+  },
+  "Green": {
+    "Green": "초록색"
+  },
+  "HW decode": {
+    "HW decode": "하드웨어 디코딩"
+  },
+  "How long the controls stay visible during playback before fading out.": {
+    "How long the controls stay visible during playback before fading out.": "재생 중 컨트롤이 사라지기 전까지 표시되는 시간입니다."
+  },
+  "Info": {
+    "Info": "정보"
+  },
+  "Interface": {
+    "Interface": "인터페이스"
+  },
+  "Interface and window": {
+    "Interface and window": "인터페이스 및 창"
+  },
+  "Language": {
+    "Language": "언어"
+  },
+  "Light": {
+    "Light": "라이트"
+  },
+  "Loop file": {
+    "Loop file": "파일 반복"
+  },
+  "Loop off": {
+    "Loop off": "반복 끄기"
+  },
+  "MIT License": {
+    "MIT License": "MIT 라이선스"
+  },
+  "Media information": {
+    "Media information": "미디어 정보"
+  },
+  "Menu": {
+    "Menu": "메뉴"
+  },
+  "Metadata": {
+    "Metadata": "메타데이터"
+  },
+  "Minimize": {
+    "Minimize": "최소화"
+  },
+  "Monochrome": {
+    "Monochrome": "모노크롬"
+  },
+  "Mute": {
+    "Mute": "음소거"
+  },
+  "Muted": {
+    "Muted": "음소거됨"
+  },
+  "Name": {
+    "Name": "이름"
+  },
+  "Next in playlist": {
+    "Next in playlist": "재생목록의 다음 항목"
+  },
+  "No results": {
+    "No results": "결과 없음"
+  },
+  "OSD position": {
+    "OSD position": "OSD 위치"
+  },
+  "Off": {
+    "Off": "끔"
+  },
+  "Offline": {
+    "Offline": "오프라인"
+  },
+  "On-screen display": {
+    "On-screen display": "화면 표시"
+  },
+  "Open Media": {
+    "Open Media": "미디어 열기"
+  },
+  "Open file": {
+    "Open file": "파일 열기"
+  },
+  "Opening files while playing": {
+    "Opening files while playing": "재생 중 파일을 열 때"
+  },
+  "Orange": {
+    "Orange": "주황색"
+  },
+  "Original": {
+    "Original": "원본"
+  },
+  "Path": {
+    "Path": "경로"
+  },
+  "Pause": {
+    "Pause": "일시 중지"
+  },
+  "Pink": {
+    "Pink": "분홍색"
+  },
+  "Pixel aspect ratio": {
+    "Pixel aspect ratio": "픽셀 종횡비"
+  },
+  "Pixel format": {
+    "Pixel format": "픽셀 형식"
+  },
+  "Play": {
+    "Play": "재생"
+  },
+  "Playback": {
+    "Playback": "재생"
+  },
+  "Playback options": {
+    "Playback options": "재생 옵션"
+  },
+  "Playlist": {
+    "Playlist": "재생목록"
+  },
+  "Playlist (%1)": {
+    "Playlist (%1)": "재생목록 (%1)"
+  },
+  "Position": {
+    "Position": "재생 위치"
+  },
+  "Previous in playlist": {
+    "Previous in playlist": "재생목록의 이전 항목"
+  },
+  "Profile": {
+    "Profile": "프로필"
+  },
+  "Purple": {
+    "Purple": "보라색"
+  },
+  "Red": {
+    "Red": "빨간색"
+  },
+  "Remember volume": {
+    "Remember volume": "볼륨 기억"
+  },
+  "Remove from playlist": {
+    "Remove from playlist": "재생목록에서 제거"
+  },
+  "Replace playlist": {
+    "Replace playlist": "재생목록 대체"
+  },
+  "Resize window to video": {
+    "Resize window to video": "창 크기를 동영상에 맞추기"
+  },
+  "Resolution": {
+    "Resolution": "해상도"
+  },
+  "Restore the last volume when the player starts.": {
+    "Restore the last volume when the player starts.": "플레이어가 시작될 때 마지막 볼륨을 복원합니다."
+  },
+  "Rotation": {
+    "Rotation": "회전"
+  },
+  "Sample format": {
+    "Sample format": "샘플 형식"
+  },
+  "Sample rate": {
+    "Sample rate": "샘플링 레이트"
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "스크린샷이 %1에 저장됨"
+  },
+  "Search results": {
+    "Search results": "검색 결과"
+  },
+  "Search settings": {
+    "Search settings": "설정 검색"
+  },
+  "Seconds to skip with the left and right arrow keys.": {
+    "Seconds to skip with the left and right arrow keys.": "왼쪽 및 오른쪽 화살표 키로 건너뛸 시간(초)입니다."
+  },
+  "Seek backward": {
+    "Seek backward": "뒤로 건너뛰기"
+  },
+  "Seek forward": {
+    "Seek forward": "앞으로 건너뛰기"
+  },
+  "Seek step": {
+    "Seek step": "건너뛰기 간격"
+  },
+  "Select the first subtitle track when a file starts playing.": {
+    "Select the first subtitle track when a file starts playing.": "파일 재생이 시작되면 첫 번째 자막 트랙을 선택합니다."
+  },
+  "Settings": {
+    "Settings": "설정"
+  },
+  "Show brief playback feedback messages over the video.": {
+    "Show brief playback feedback messages over the video.": "동영상 위에 짧은 재생 상태 메시지를 표시합니다."
+  },
+  "Show subtitles automatically": {
+    "Show subtitles automatically": "자막 자동 표시"
+  },
+  "Shuffle": {
+    "Shuffle": "셔플"
+  },
+  "Size": {
+    "Size": "크기"
+  },
+  "Socket": {
+    "Socket": "소켓"
+  },
+  "Speed": {
+    "Speed": "속도"
+  },
+  "Speed %1×": {
+    "Speed %1×": "속도 %1×"
+  },
+  "Status": {
+    "Status": "상태"
+  },
+  "Stretch": {
+    "Stretch": "늘이기"
+  },
+  "Subtitle %1": {
+    "Subtitle %1": "자막 %1"
+  },
+  "Subtitle font size": {
+    "Subtitle font size": "자막 글꼴 크기"
+  },
+  "Subtitle position": {
+    "Subtitle position": "자막 위치"
+  },
+  "Subtitles": {
+    "Subtitles": "자막"
+  },
+  "Subtitles off": {
+    "Subtitles off": "자막 끔"
+  },
+  "Subtitles unavailable": {
+    "Subtitles unavailable": "자막을 사용할 수 없음"
+  },
+  "Subtitles: %1": {
+    "Subtitles: %1": "자막: %1"
+  },
+  "System": {
+    "System": "시스템"
+  },
+  "System default": {
+    "System default": "시스템 기본값"
+  },
+  "Text size and position": {
+    "Text size and position": "텍스트 크기 및 위치"
+  },
+  "Text size of the subtitle overlay.": {
+    "Text size of the subtitle overlay.": "자막 오버레이의 텍스트 크기입니다."
+  },
+  "Theme": {
+    "Theme": "테마"
+  },
+  "Theme and on-screen display": {
+    "Theme and on-screen display": "테마 및 화면 표시"
+  },
+  "Title": {
+    "Title": "제목"
+  },
+  "Top": {
+    "Top": "상단"
+  },
+  "Tracks": {
+    "Tracks": "트랙"
+  },
+  "Unmute": {
+    "Unmute": "음소거 해제"
+  },
+  "Version": {
+    "Version": "버전"
+  },
+  "Version and links": {
+    "Version and links": "버전 및 링크"
+  },
+  "Video": {
+    "Video": "비디오"
+  },
+  "Video %1": {
+    "Video %1": "비디오 %1"
+  },
+  "Volume %1%": {
+    "Volume %1%": "볼륨 %1%"
+  },
+  "Volume change per scroll step.": {
+    "Volume change per scroll step.": "스크롤 단계당 볼륨 변경량입니다."
+  },
+  "Volume step": {
+    "Volume step": "볼륨 단계"
+  },
+  "Volume, seeking, and opening files": {
+    "Volume, seeking, and opening files": "음량, 건너뛰기 및 파일 열기"
+  },
+  "What happens when you open new files while something is already playing.": {
+    "What happens when you open new files while something is already playing.": "이미 재생 중일 때 새 파일을 열 때의 동작입니다."
+  },
+  "Where on-screen messages appear.": {
+    "Where on-screen messages appear.": "화면 메시지가 표시되는 위치입니다."
+  },
+  "Window": {
+    "Window": "창"
+  },
+  "aspect ratio fit size dimensions": {
+    "aspect ratio fit size dimensions": "화면 비율 맞춤 크기 치수"
+  },
+  "audio level restore startup": {
+    "audio level restore startup": "오디오 레벨 복원 시작"
+  },
+  "audio scroll wheel increment percent": {
+    "audio scroll wheel increment percent": "오디오 스크롤 휠 증분 퍼센트 볼륨"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "데몬 연결됨 오프라인 소켓"
+  },
+  "daemon path unix": {
+    "daemon path unix": "데몬 경로 unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "데몬 프로토콜"
+  },
+  "daemon release build": {
+    "daemon release build": "데몬 릴리스 빌드"
+  },
+  "dark light color scheme mode": {
+    "dark light color scheme mode": "다크 라이트 색 구성표 모드"
+  },
+  "default": {
+    "default": "기본"
+  },
+  "external": {
+    "external": "외부"
+  },
+  "fade interface overlay buttons mouse": {
+    "fade interface overlay buttons mouse": "페이드 인터페이스 오버레이 버튼 마우스"
+  },
+  "fade timeout seconds overlay disappear autohide": {
+    "fade timeout seconds overlay disappear autohide": "페이드 시간 초과 초 오버레이 사라짐 자동 숨기기"
+  },
+  "forced": {
+    "forced": "강제"
+  },
+  "hearing impaired": {
+    "hearing impaired": "청각 장애인용"
+  },
+  "locale translation interface": {
+    "locale translation interface": "로케일 번역 인터페이스 언어"
+  },
+  "osd overlay messages volume feedback": {
+    "osd overlay messages volume feedback": "osd 오버레이 메시지 볼륨 피드백"
+  },
+  "osd top bottom overlay placement": {
+    "osd top bottom overlay placement": "osd 위 아래 오버레이 배치"
+  },
+  "playlist queue append replace double click file manager": {
+    "playlist queue append replace double click file manager": "재생목록 대기열 추가 바꾸기 더블 클릭 파일 관리자"
+  },
+  "skip jump arrow keys seconds rewind forward": {
+    "skip jump arrow keys seconds rewind forward": "건너뛰기 점프 화살표 키 초 뒤로 앞으로"
+  },
+  "source code repository issues": {
+    "source code repository issues": "소스 코드 저장소 문제"
+  },
+  "subtitles automatic first track captions enable": {
+    "subtitles automatic first track captions enable": "자막 자동 첫 번째 트랙 캡션 사용"
+  },
+  "subtitles bottom margin vertical offset captions": {
+    "subtitles bottom margin vertical offset captions": "자막 하단 여백 수직 오프셋 캡션"
+  },
+  "subtitles text size captions scale": {
+    "subtitles text size captions scale": "자막 텍스트 크기 캡션 배율"
+  },
+  "visually impaired": {
+    "visually impaired": "시각 장애인용"
+  }
+}

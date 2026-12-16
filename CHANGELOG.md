@@ -7,6 +7,156 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Interface internationalization: user-facing strings are contextual
+  translation terms, a Language setting is available and defaults to the
+  system language, POEditor-ready catalogs are generated with
+  `make i18n-extract`, and translations ship for Spanish, French, German,
+  Italian, Simplified Chinese, Japanese, and Korean
+- Audio track switching now shows real track labels from container
+  metadata (title and language, e.g. "Commentary (English)") in the
+  track list and the OSD, with a new `#` key binding to cycle tracks
+- Audio and subtitle track buttons in the controls bar, each with a track
+  count badge and a popup listing the tracks with their real labels for
+  direct selection; the subtitle popup includes an "Off" entry. The audio
+  selector is disabled when there is only one audio track
+- Subtitle support for embedded and external text subtitles: the daemon
+  extracts the selected track with ffmpeg, including sidecar files mpv finds
+  next to the video such as `.srt`, and the player renders cues itself in a
+  themed overlay synced to playback. New key bindings: `j` cycles subtitle
+  tracks (including off), `v` toggles subtitle visibility
+- OSD is now themed (follows matugen/DMS colors like the rest of the UI),
+  with new Appearance settings to disable it or move it to the bottom
+- Subtitle appearance settings: font size and distance from the bottom edge
+- The first subtitle track is now selected automatically when playback
+  starts, controlled by the new "Show subtitles automatically" setting
+- Seek backward/forward buttons flanking play/pause in the controls bar,
+  using circular skip icons and the configured seek step, and playlist
+  previous/next buttons on the outer sides of the transport cluster
+- All controls bar buttons now have tooltips
+- Window controls, panel close buttons, the compact settings menu button,
+  and playlist entry removal buttons now have tooltips
+- Playback menu in the controls bar grouping shuffle, file looping, aspect
+  ratio cycling, and application settings behind one overflow button; the
+  aspect-ratio action shows the currently selected mode
+- Fit-window-to-video button beside the maximize control in the window header
+- The seek slider shows the dragged-to time in a tooltip while scrubbing,
+  and the volume slider shows the percentage while dragging
+- Playlist support: opening several files at once plays the first one and
+  queues the rest; the playlist panel (new button in the controls bar or the
+  `b` key) lists the queue with click-to-play, per-entry removal, and a
+  clear-all button
+- Opening a folder queues every video file it contains, naturally sorted
+  (ep2 before ep10); non-video files and subfolders are skipped
+- New "Opening files while playing" setting: files opened while something is
+  playing are either added to the playlist (default) or replace it
+- `dvideo open --append` forces queueing regardless of that setting
+- Shuffle toggle in the controls bar: mpv physically reorders the playlist
+  and can restore the original order
+- Playlist and media-info buttons in the controls bar are now proper toggles
+  showing whether their panel is open
+- The media information panel now includes container metadata, codec
+  profiles, aspect/color/chroma details, audio sample format, per-track
+  languages and flags, and chapter position when mpv provides them; missing
+  video framerates now fall back to container or playback framerate estimates
+- The file picker allows selecting multiple files at once: they open as a
+  batch, first one playing and the rest queued, following the
+  "Opening files while playing" setting like other batch opens
+- New "Controls hide delay" setting (1-10 seconds) for how long the
+  controls stay visible during playback before fading out
+- Playlist navigation and control through IPC (`player.next`,
+  `player.previous`, `player.playlistPlayIndex`, `player.playlistRemove`,
+  `player.playlistMove`, `player.playlistClear`, `player.playlist` query)
+  and through MPRIS: Next/Previous, LoopStatus "Playlist", and writable
+  Shuffle, with CanGoNext/CanGoPrevious now reflecting the queue
+- `dvideo version` prints the application version, source commit, and build
+  time instead of being interpreted as a media file name
+- Keyboard shortcut reference in Settings, grouped by playback, tracks,
+  window, and settings-navigation context with read-only key caps
+
+### Changed
+
+- **Breaking:** Closing the window (close button or compositor close such as
+  super+q) now always exits the entire app — UI, daemon, and MPRIS — with no
+  lingering processes. The system tray icon and the close-to-tray setting are
+  removed
+- Subtitle rendering no longer uses the playback engine's own compositing
+  at all; the player renders subtitle text itself, so appearance is uniform
+  across containers and follows the theme. Plain text only: no ASS/SSA
+  styling
+- The default subtitle distance from the bottom edge is now 50 px instead
+  of 96 px
+- The stop button is gone from the controls bar — playback stop remains
+  available through IPC
+- Controls bar buttons no longer take keyboard focus: clicking one and then
+  using the keyboard no longer leaves a lingering focus tint that read as a
+  phantom "on" state, and space always toggles pause instead of re-clicking
+  the last-clicked button
+- Playlist previous/next buttons now use the same tonal circular styling as
+  the seek backward/forward buttons, and the transport buttons are evenly
+  spaced
+- The controls bar is reorganized with playlist, mute, volume, and audio track
+  on the left; playback controls centered in the window with the time readout
+  to their right; and file, panel, and playback-settings actions
+  on the right. The application settings button moved from the window header
+  into that menu
+- The playback time readout has more separation from the transport controls
+- The daemon now watches the UI startup: if the shell process fails to
+  connect within 12 seconds of launch, the whole app shuts down cleanly
+  instead of staying running windowless in the background, so the next
+  launch starts fresh instead of talking to a zombie
+- Screenshots are saved to `~/Pictures/dvideo-<number>.png` instead of
+  mpv's default `mpv-shot` naming
+- Settings are now a separate window with a sidebar, section search, and
+  keyboard navigation, following the Dux Files layout: General, Playback,
+  Appearance, and Subtitles sections plus an About section with the version,
+  backend status, and project links. The standalone about dialog is gone, and
+  so is the info button in the window header
+- The window header no longer shows the playing file's name; the OS-level
+  window title still does
+
+### Fixed
+
+- `dvideo status -w` and other subscribers now receive the cached playback,
+  playlist, and track-list state immediately after subscribing instead of
+  waiting for the next player report
+- Distro packages now depend on the ffmpeg CLI used for subtitle extraction
+- The fit-window button now resizes the window around the currently displayed
+  video size instead of scaling back toward the source video's native size
+- The top-positioned OSD is now vertically centered with the window header
+  buttons
+- Subtitles now move above a bottom-positioned OSD or the visible bottom
+  control panel only when their resting position would overlap it, with a
+  quick transition matching the interface motion settings
+- The bottom-positioned OSD now clears the visible bottom control panel
+  instead of overlapping it
+- Button tooltips now appear correctly: the passive input monitor no longer
+  blocks hover, bottom-bar tooltips open above their buttons, and header
+  button tooltips open below them
+- Tooltips and other spring-driven states no longer stay invisible when
+  running on upstream quickshell; without the fork spring runtime they snap
+  to their final state instead
+- Audio and subtitle track selection checkmarks now use the same trailing
+  position as checkmarks in the playback menu
+- The controls bar now reflows correctly while the window is resized instead
+  of keeping stale button positions, hides less essential controls
+  progressively at narrow widths, keeps those hidden controls available in
+  the playback overflow menu, and fits within the 480×270 minimum window size
+- Drag-and-drop events reach the player window again: the drop target was
+  buried under the full-window click surface and video output, and Qt on
+  Wayland delivers drag events by z-order hit-testing, so overlapping
+  siblings consumed them all. The drop target is now the topmost item
+  covering the whole window. This is the receiver-side fix; it cannot repair
+  sources whose drag payloads are incompatible or empty
+
+### Removed
+
+- Zoom in/out (keys, ctrl+wheel, control bar buttons); aspect ratio cycling
+  remains
+- The "Window title bar" setting, which never had any effect on the player
+  window
+
 ## [0.6.0] - 2026-12-14
 
 ### Added

@@ -4,12 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"slices"
 	"strings"
 
 	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	dankipc "github.com/duxlabs-dev/dux-go/ipc"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
 	"github.com/frontyard/dvideo/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/subs"
 )
 
 type Server = dankipc.Server
@@ -18,6 +20,9 @@ type ConnWriter = dankipc.ConnWriter
 type Subscriber = dankipc.Subscriber
 
 func NewServer(deps *Deps) *Server {
+	if deps.Store == nil {
+		deps.Store = state.New()
+	}
 	if deps.Bus == nil {
 		deps.Bus = dankipc.NewEventBus()
 	}
@@ -37,6 +42,7 @@ func NewServer(deps *Deps) *Server {
 			"subscribe", "ui", "player", "files",
 		},
 		OnSubscribe: func(topics []string, _ *Subscriber) {
+			replayState(topics, deps)
 			deps.Files.Attach(topics)
 			deps.FlushPending()
 		},
@@ -45,6 +51,22 @@ func NewServer(deps *Deps) *Server {
 	return dankipc.NewServer(cfg, func(ctx context.Context, w *ConnWriter, req Request, _ *Subscriber) {
 		route(ctx, w, req, deps)
 	})
+}
+
+// replayState gives late subscribers the same current snapshot they would
+// have seen had they connected before the last player.report.
+func replayState(topics []string, deps *Deps) {
+	if slices.Contains(topics, TopicPlayer) {
+		snap, _ := deps.Store.Get()
+		deps.Bus.Publish(TopicPlayer, snap)
+	}
+	details := deps.Store.Details()
+	if slices.Contains(topics, TopicPlaylist) {
+		deps.Bus.Publish(TopicPlaylist, map[string]any{"playlist": details.Playlist})
+	}
+	if slices.Contains(topics, TopicTrackList) {
+		deps.Bus.Publish(TopicTrackList, map[string]any{"trackList": details.TrackList})
+	}
 }
 
 func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
@@ -66,18 +88,20 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 	case TopicTrackList:
 		w.Respond(req.ID, map[string]any{"trackList": deps.Store.Details().TrackList})
 	case "player.open":
+		subs.InvalidateAll()
 		handleOpen(w, req, deps)
-	case "player.play", "player.pause", "player.toggle", "player.stop",
-		"player.next", "player.previous", "player.quit",
-		"player.frameStep", "player.frameBackStep", "player.playlistClear",
+	case "subs.cues":
+		handleSubsCues(ctx, w, req)
+	case "player.play", "player.pause", "player.toggle", "player.stop", "player.quit",
+		"player.next", "player.previous", "player.playlistClear",
 		"player.cycleAudio", "player.cycleSubtitle", "player.cycleSubVisibility",
-		"player.screenshot":
+		"player.frameStep", "player.frameBackStep", "player.screenshot":
 		simpleCmd(w, req, deps)
 	case "player.seek", "player.seekTo", "player.setPosition", "player.seekPercent",
 		"player.volume", "player.mute", "player.speed",
-		"player.loop", "player.shuffle", "player.command",
+		"player.loop", "player.shuffle", "player.setAudioId", "player.setSubtitleId",
 		"player.playlistPlayIndex", "player.playlistRemove", "player.playlistMove",
-		"player.setAudioId", "player.setSubtitleId":
+		"player.command":
 		paramCmd(w, req, deps)
 	case "ui.show", "ui.hide", "ui.toggle":
 		action := req.Method[len("ui."):]
@@ -98,16 +122,17 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 
 var methods = []string{
 	"version", "describe", "subscribe", "unsubscribe", "ping",
-	"player.report", "player.status", "player.playlist", "player.trackList", "player.open",
-	"player.play", "player.pause", "player.toggle", "player.stop",
-	"player.next", "player.previous", "player.quit",
+	"player.report", "player.status", "player.trackList", "player.open",
+	"player.play", "player.pause", "player.toggle", "player.stop", "player.quit",
 	"player.seek", "player.seekTo", "player.setPosition", "player.seekPercent",
 	"player.volume", "player.mute", "player.speed",
-	"player.loop", "player.shuffle", "player.command",
-	"player.frameStep", "player.frameBackStep",
-	"player.playlistPlayIndex", "player.playlistRemove", "player.playlistClear", "player.playlistMove",
-	"player.cycleAudio", "player.cycleSubtitle", "player.cycleSubVisibility",
+	"player.loop", "player.cycleAudio", "player.cycleSubtitle", "player.cycleSubVisibility",
 	"player.setAudioId", "player.setSubtitleId", "player.screenshot",
+	"player.frameStep", "player.frameBackStep", "player.command",
+	"player.next", "player.previous", "player.playlist",
+	"player.playlistPlayIndex", "player.playlistRemove", "player.playlistMove",
+	"player.playlistClear", "player.shuffle",
+	"subs.cues",
 	"ui.show", "ui.hide", "ui.toggle", "app.quit", "system.colorScheme.get",
 	"files.list", "files.watch", "files.unwatch", "files.stat",
 	"files.count", "files.thumbnail", "files.icon", "files.userDirs",
@@ -215,4 +240,31 @@ func paramCmd(w *ConnWriter, req Request, deps *Deps) {
 	}
 	deps.Publish(TopicCmd, data)
 	w.Respond(req.ID, map[string]any{"ok": true})
+}
+
+// handleSubsCues extracts the index-th subtitle stream of a media file or
+// external subtitle file with the ffmpeg CLI and returns parsed cues.
+func handleSubsCues(ctx context.Context, w *ConnWriter, req Request) {
+	path := params.StringOpt(req.Params, "path", "")
+	track := params.IntOpt(req.Params, "track", -1)
+	externalPath := params.StringOpt(req.Params, "externalPath", "")
+	if path == "" || track < 0 {
+		w.RespondError(req.ID, "subs.cues needs path and track")
+		return
+	}
+	sourcePath := path
+	if externalPath != "" {
+		sourcePath = externalPath
+	}
+	cues, err := subs.Extract(ctx, sourcePath, track)
+	if err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+	w.Respond(req.ID, map[string]any{
+		"cues":         cues,
+		"path":         path,
+		"track":        track,
+		"externalPath": externalPath,
+	})
 }

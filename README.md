@@ -4,29 +4,29 @@
   <img src="assets/icon.svg" width="128" alt="Dux Video icon">
 </p>
 
-A lightweight, fast video player built on **libmpv** with a **Quickshell/QML**
-interface. It follows the Dux Modular Shell design language — including live
-DMS/matugen theming — and exposes a standard **MPRIS** interface, so it works
-with Dux Modular Shell as well as any Linux desktop.
+A lightweight, fast audio/video player built on **mpv** with a
+**Quickshell/QML** interface. It follows the Dux Modular Shell design language
+— including live DMS/matugen theming — and exposes a standard **MPRIS**
+interface, so it works with Dux Modular Shell as well as any Linux desktop.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-20-59.png" alt="Dux Video playback controls with a green DMS theme"></td>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-21-42.png" alt="Dux Video playback controls with a blue DMS theme"></td>
+    <td width="50%"><img src="assets/screenshots/playback.png" alt="Dux Video playback with floating controls and subtitles"></td>
+    <td width="50%"><img src="assets/screenshots/subtitles.png" alt="Dux Video themed subtitle overlay"></td>
   </tr>
   <tr>
     <td align="center">Playback controls with live DMS/matugen theming</td>
-    <td align="center">Automatic color-scheme adaptation</td>
+    <td align="center">Themed subtitle overlay</td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-22-45.png" alt="Dux Video media information panel"></td>
-    <td width="50%"><img src="assets/screenshots/Screenshot%20from%202026-12-12%2022-23-15.png" alt="Dux Video playlist panel"></td>
+    <td width="50%"><img src="assets/screenshots/settings.png" alt="Dux Video settings window"></td>
+    <td width="50%"></td>
   </tr>
   <tr>
-    <td align="center">Media information and hardware-decoding details</td>
-    <td align="center">Playlist management</td>
+    <td align="center">Settings window with sidebar and search</td>
+    <td align="center"></td>
   </tr>
 </table>
 
@@ -36,7 +36,7 @@ with Dux Modular Shell as well as any Linux desktop.
         ┌──────────────┐   unix socket   ┌────────────────────────┐
         │  qs (QML UI) │◄── JSON lines ─►│  dvideo daemon (Go)    │
         │  MpvItem     │  req/rep + pub/ │  IPC + MPRIS + state   │
-        │  (libmpv GL) │  sub topics     │                        │
+        │  (libmpv)    │  sub topics     │                        │
         └──────────────┘                 └────────────────────────┘
                ▲                                  ▲
                │ QML2_IMPORT_PATH                 │ org.mpris.MediaPlayer2.dvideo
@@ -44,11 +44,12 @@ with Dux Modular Shell as well as any Linux desktop.
 ```
 
 - **`qml-plugin/`** — C++ Qt plugin exposing `MpvItem`, a
-  `QQuickFramebufferObject` driven by the mpv render API. Hardware decoding is
-  enabled via `hwdec=auto` (mpv picks a zero-copy interop mode like
-  vaapi/dmabuf-wayland, falling back to copy/software where unavailable);
-  override with `DVIDEO_HWDEC` (`auto`, `vaapi`, `no`, ...). Loaded into `qs` through
-  `QML2_IMPORT_PATH`.
+  `QQuickFramebufferObject` driven by the mpv render API. It owns playback,
+  playlists, tracks, screenshots, and aspect-aware window resizing. Hardware
+  decoding uses `hwdec=auto-safe` by default (`DVIDEO_HWDEC` overrides it).
+  mpv never renders subtitles itself: the daemon extracts text cues with
+  ffmpeg and the UI composites a themed subtitle overlay. Loaded into `qs`
+  through `QML2_IMPORT_PATH`.
 - **`core/`** — Go daemon (`dvideo`). Supervises the `qs` UI process, serves
   a JSON-lines IPC socket in `$XDG_RUNTIME_DIR`, owns the MPRIS name, and
   relays commands (`player.cmd` events to the UI) and state
@@ -59,10 +60,13 @@ with Dux Modular Shell as well as any Linux desktop.
   `DCommon -> ../dux-qml-common/DCommon` symlink) plus a trimmed copy of the
   dux-files `Common/` theme layer, which auto-loads
   `~/.cache/dms/dms-colors.json` when DMS is present.
+
 ## Building
 
-Requirements: Go ≥ 1.27 (older toolchains auto-download it), Qt6 base +
-declarative dev packages, libmpv dev headers, `moc`.
+Requirements: Go ≥ 1.27 (older toolchains auto-download it), a C++ compiler,
+pkg-config, Qt6 base + declarative dev packages including `moc`, and the mpv
+development package (`libmpv-dev`, `mpv-devel`, or equivalent). Subtitle
+extraction also needs the `ffmpeg` executable at runtime.
 
 ```sh
 make            # dev build: core/bin/dvideo (needs -c) + qml plugin
@@ -71,9 +75,11 @@ sudo make install           # PREFIX=/usr/local by default
 make install PREFIX=$HOME/.local
 ```
 
-`make release` first runs `shell-embed`: `cp -aL` copies `quickshell/` into
+`make release` first runs `shell-embed`: tar copies `quickshell/` into
 `core/internal/shellembed/dist`, dereferencing the `DCommon` symlink since
-`go:embed` rejects symlinks.
+`go:embed` rejects symlinks. The target also writes a `.dankrev` content key
+so the embedded shell can be extracted and reused without re-hashing it on
+every launch.
 
 ### Distro packages
 
@@ -183,15 +189,17 @@ lands in `/usr/lib/dvideo/` because the daemon's locator probes
 `<exe>/../lib/<exe>` literally.
 
 Since the runtime is bundled, **installed packages need no quickshell
-binary** — Qt6/mpv are the only distro deps. Building the runtime pulls
-private Qt headers and must match the target's Qt release, which is why
-each package build compiles it inside its own distro container. Dev builds
-straight from the repo still use `qs` from PATH (or `DVIDEO_QS_CHILD=1`
-on packaged installs).
+binary** — Qt6, mpv, and the ffmpeg executable are the main distro deps.
+Building the runtime pulls private Qt headers and must match the target's Qt
+release, which is why each package build compiles it inside its own distro
+container. Dev builds can stage the same runtime with `make shell-runtime`;
+without it they fall back to `qs` from PATH (`DVIDEO_QS_CHILD=1` forces the
+fallback).
 
-CI (`.github/workflows/ci.yml`) runs gofmt/vet/build on every push/PR and
-builds all three packages in matching containers on `v*` tag pushes and
-manual `workflow_dispatch` runs, attaching them to a GitHub release on tags.
+CI (`.github/workflows/ci.yml`) runs gofmt/test/vet/build on every branch
+push and PR, and builds all three packages in matching containers on `v*`
+tag pushes and manual `workflow_dispatch` runs, attaching them to a GitHub
+release on tags.
 `.github/workflows/release.yml` drives the release: version bump →
 CHANGELOG fold → tag → dispatch ci.yml on the tag.
 
@@ -202,24 +210,27 @@ dvideo video.mp4            # open in the running instance (cold-starts it)
 dvideo run                  # foreground daemon + UI
 dvideo run -d               # daemonized
 dvideo -c quickshell run    # dev: QML straight from the repo (hot-reloadable)
-dvideo status               # last reported state (incl. hwdecCurrent)
-dvideo status -w            # stream state changes
+dvideo status               # last reported state
+dvideo status -w            # stream state changes (starts with the cached state)
+dvideo version              # version, commit, and build time
 dvideo ipc player.seek offset=-30
-dvideo open --append a.mp3 b.mp3
 ```
 
-Player keys (mpv-style): `space`/`k` play-pause, `←→` ±5 s (`shift` ±1 s),
-`↑↓` ±60 s, `wheel`/`m` volume/mute, `f` fullscreen, `l` loop, `b` playlist,
-`a` aspect cycle (original/16:9/4:3/2.35:1/stretch), `+`/`-`/`0` zoom/reset,
-`ctrl`+`wheel` zoom, `,`/`.` frame step, `[`/`]` speed, `o` open file dialog,
-`q` quit, `esc` leave fullscreen / close panels / hide window. The fit button resizes the
-window to the video aspect (floating) or crop-fills (tiled). Drag-and-drop of
-files/URLs onto the window replaces the playlist with the dropped items.
+Player keys: `space`/`k` play-pause, `←→` seek step (`shift` ±1 s),
+`↑↓` ±60 s, `wheel`/`m` volume/mute, `f` fullscreen, `l` loop file,
+`a` aspect cycle (original/16:9/4:3/2.35:1/stretch), `[`/`]` speed,
+`.` / `,` frame step forward/back, `#` cycle audio tracks, `j` cycle subtitle
+tracks, `v` subtitle visibility, `b` playlist panel, `o` open file dialog,
+`q` quit, `esc` leave fullscreen / close panels. The fit button resizes the
+window to the video aspect. Drag-and-drop a file/URL onto the window to open
+it. Closing the window (or super+q) exits the whole app — there is no hidden
+or background playback. The same keyboard reference is available in
+Settings → Keyboard.
 
 ### niri
 
 On niri the window opens tiled by default — tiled windows are compositor-sized
-so client resizes are ignored and "fit to video" falls back to crop-fill.
+so client resizes are ignored and "fit to video" cannot resize them.
 `assets/niri.kdl` ships a ready rule (`open-floating` for `dev.duxlabs.video`);
 `make install` drops it at `$(PREFIX)/share/dvideo/niri.kdl`. Include it from
 `config.kdl`, copy it into `windows.kdl`, or add the same rule through
@@ -229,36 +240,43 @@ DMS Settings → Window Rules — niri live-reloads config, no restart needed.
 
 Socket: `$XDG_RUNTIME_DIR/dvideo-<pid>.sock` — JSON lines
 `{"id","method","params"}` → `{"id","result"|"error"}`; events arrive as
-`{"event": topic, "data": ...}` after `{"method":"subscribe"}`.
+`{"event": topic, "data": ...}` after `{"method":"subscribe"}`. Subscribing
+to `player`, `player.playlist`, or `player.trackList` immediately replays the
+cached state before later updates.
 
 Player control methods are asynchronous: the daemon publishes them on
-`player.cmd` and the UI executes them against mpv, so a successful reply means
-accepted/queued rather than executed.
+`player.cmd` and the UI executes them against mpv, so a successful reply
+means accepted/queued rather than executed. `dvideo --help` documents the
+same surface with examples.
 
 | method | params | effect |
 |---|---|---|
-| `player.open` | `urls`/`path`, `append` | open media, replacing or appending to the playlist |
-| `player.play/pause/toggle/stop/next/previous/quit` | — | transport and playlist navigation |
+| `player.open` | `urls`/`path`, `append` | open media; multiple URLs can form or extend the playlist |
+| `player.play/pause/toggle/stop/quit` | — | transport |
+| `player.next` `player.previous` | — | playlist navigation |
 | `player.seek` / `player.seekTo` / `player.setPosition` | `offset` / `position` seconds | relative/absolute seek |
 | `player.seekPercent` | `percent` | percent seek |
-| `player.volume` `player.mute` `player.speed` `player.loop` `player.shuffle` | `value` / `mode` | audio, rate, loop and shuffle control |
-| `player.frameStep/frameBackStep` | — | frame stepping |
-| `player.playlistPlayIndex` `player.playlistRemove` `player.playlistMove` | `index` / `from`,`to` | playlist entry control |
-| `player.playlistClear` | — | clear playlist |
+| `player.volume` `player.mute` `player.speed` | `value` | audio and playback-rate control |
+| `player.loop` `player.shuffle` | `mode` / `value` | file/playlist looping and shuffled order |
+| `player.frameStep` `player.frameBackStep` | — | frame stepping |
+| `player.command` | `args` | raw mpv command escape hatch |
+| `player.playlistPlayIndex` `player.playlistRemove` `player.playlistMove` | indexes | playlist entry control |
+| `player.playlistClear` `player.playlist` | — | clear/query the cached playlist |
 | `player.cycleAudio` `player.cycleSubtitle` `player.cycleSubVisibility` | — | cycle tracks/subtitle visibility |
 | `player.setAudioId` `player.setSubtitleId` | `id` | select tracks |
-| `player.screenshot` | — | mpv screenshot |
-| `player.command` | `args:[...]` raw mpv cmd | escape hatch for other mpv commands |
+| `player.screenshot` | — | save a frame grab to `~/Pictures` |
+| `subs.cues` | `path`, `track`, optional `externalPath` | extract subtitle cues with ffmpeg |
 | `player.report` | snapshot | UI state report (broadcast on `player`) |
 | `player.status` | — | last reported playback, track-id and window state |
-| `player.playlist` / `player.trackList` | — | cached playlist / track list (also broadcast on same-named topics when they change) |
+| `player.trackList` | — | cached track list (also broadcast on the same-named topic when it changes) |
 | `ui.show` `ui.hide` `ui.toggle` | — | window visibility |
 | `system.colorScheme.get` | — | portal color-scheme |
 | `app.quit`, `version`, `describe`, `ping` | — | lifecycle/meta |
 | `files.*` | file-browser params | list/watch/stat/thumbnails plus mkdir/rename/trash for the picker |
 
-MPRIS: `org.mpris.MediaPlayer2.dvideo` (PlaybackStatus, LoopStatus, Rate,
-Shuffle, Volume, Position, Metadata, Seeked, OpenUri, Raise/Quit).
+MPRIS: `org.mpris.MediaPlayer2.dvideo` exposes PlaybackStatus, writable
+LoopStatus/Rate/Shuffle/Volume, Position, Metadata, Seeked, OpenUri,
+Raise/Quit, and playlist-aware Next/Previous.
 
 ## DMS integration
 
@@ -269,7 +287,7 @@ the player out of the box — no extra plugin needed.
 ## Layout
 
 ```
-core/           Go daemon (cmd/dvideo, internal/{app,ipc,mpris,state,shellembed,tray})
+core/           Go daemon (cmd/dvideo, internal/{app,ipc,mpris,state,shellembed})
 qml-plugin/     C++ MpvItem plugin → build/qml/DuxVideo/libdvideo.so
 quickshell/     QML UI (shell.qml, Common/ theme, Modules/, Services/, DCommon→)
 assets/         .desktop, icons, AppStream metainfo, D-Bus activation service,
@@ -287,8 +305,7 @@ Bundled and embedded components keep their own licenses. Notably,
 `dux-qml-common` is MIT-licensed, packaged builds bundle the LGPLv3-licensed
 `dux-qt-base` runtime, and that runtime's vendored crash-reporting code also
 statically includes LGPLv2.1-licensed libdwarf. The embedded QML assets
-include Apache-2.0, OFL-1.1 and BSD-3-Clause material. System-provided Qt and
-libmpv remain covered by their respective licenses; libmpv is GPLv2+ in
-default GPL builds and LGPLv2.1+ in LGPL builds. The Go binary statically
-includes modules under MIT, Apache-2.0, BSD-2-Clause and BSD-3-Clause
-licenses.
+include Apache-2.0, OFL-1.1 and BSD-3-Clause material. System-provided Qt,
+mpv, and ffmpeg remain covered by their respective licenses. The Go binary
+statically includes modules under MIT, Apache-2.0, BSD-2-Clause and
+BSD-3-Clause licenses.

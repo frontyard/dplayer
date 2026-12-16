@@ -3,8 +3,8 @@
 #
 # Sets PKGVER (deb/arch version), RPMVER/RPMREL (rpm Version/Release) and
 # DESC (raw git describe) from the closest git tag. Source tarballs carry the
-# resolved DESC in .pkgversion so builds outside a git checkout — or nested
-# inside another repo — produce the same version.
+# resolved DESC in .pkgversion and the source commit in .pkgcommit so builds
+# outside a git checkout — or nested inside another repo — produce the same metadata.
 resolve_version() {
     if [ -f .pkgversion ]; then
         DESC=$(cat .pkgversion)
@@ -41,6 +41,11 @@ resolve_version() {
 make_src_tarball() {
     vdir=$(mktemp -d)
     printf '%s\n' "$DESC" > "$vdir/.pkgversion"
+    if [ -f .pkgcommit ]; then
+        cp .pkgcommit "$vdir/.pkgcommit"
+    elif ! git rev-parse --short=8 HEAD 2>/dev/null > "$vdir/.pkgcommit"; then
+        printf 'unknown\n' > "$vdir/.pkgcommit"
+    fi
     # The transform anchors on "./" because it also rewrites symlink targets —
     # "^." alone would mangle "../dux-qml-common/DCommon" into a dangling link.
     tar --exclude-vcs \
@@ -50,7 +55,7 @@ make_src_tarball() {
         --exclude='./core/internal/shellembed/dist' \
         --exclude='./qml-plugin/build' \
         --transform "s,^\./,$2/," \
-        -czf "$1" -C . . -C "$vdir" ./.pkgversion || rc=$?
+        -czf "$1" -C . . -C "$vdir" ./.pkgversion ./.pkgcommit || rc=$?
     rm -rf "$vdir"
     return "${rc:-0}"
 }

@@ -148,8 +148,9 @@ func (s *Service) Play() *dbus.Error      { return s.cmd("play") }
 func (s *Service) Pause() *dbus.Error     { return s.cmd("pause") }
 func (s *Service) PlayPause() *dbus.Error { return s.cmd("toggle") }
 func (s *Service) Stop() *dbus.Error      { return s.cmd("stop") }
-func (s *Service) Next() *dbus.Error      { return s.cmd("next") }
-func (s *Service) Previous() *dbus.Error  { return s.cmd("prev") }
+
+func (s *Service) Next() *dbus.Error     { return s.cmd("next") }
+func (s *Service) Previous() *dbus.Error { return s.cmd("prev") }
 func (s *Service) OpenUri(uri string) *dbus.Error {
 	return s.cmdData(map[string]any{"action": "open", "urls": []string{uri}})
 }
@@ -175,11 +176,17 @@ func (s *Service) cmdData(data map[string]any) *dbus.Error {
 
 func (s *Service) setLoopStatus(c *prop.Change) *dbus.Error {
 	mode, _ := c.Value.(string)
-	deps := map[string]string{"None": "no", "Track": "file", "Playlist": "playlist"}[mode]
-	if deps == "" {
+	loop, ok := map[string]string{"None": "no", "Track": "file", "Playlist": "playlist"}[mode]
+	if !ok {
 		return dbus.MakeFailedError(fmt.Errorf("invalid LoopStatus %q", mode))
 	}
-	s.deps.Publish(ipc.TopicCmd, map[string]any{"action": "loop", "mode": deps})
+	s.deps.Publish(ipc.TopicCmd, map[string]any{"action": "loop", "mode": loop})
+	return nil
+}
+
+func (s *Service) setShuffle(c *prop.Change) *dbus.Error {
+	v, _ := c.Value.(bool)
+	s.deps.Publish(ipc.TopicCmd, map[string]any{"action": "shuffle", "value": v})
 	return nil
 }
 
@@ -189,12 +196,6 @@ func (s *Service) setRate(c *prop.Change) *dbus.Error {
 		return dbus.MakeFailedError(fmt.Errorf("invalid rate"))
 	}
 	s.deps.Publish(ipc.TopicCmd, map[string]any{"action": "speed", "value": rate})
-	return nil
-}
-
-func (s *Service) setShuffle(c *prop.Change) *dbus.Error {
-	v, _ := c.Value.(bool)
-	s.deps.Publish(ipc.TopicCmd, map[string]any{"action": "shuffle", "value": v})
 	return nil
 }
 
@@ -224,9 +225,6 @@ func (s *Service) onStateChange(old, cur state.Snapshot) {
 	if old.Speed != cur.Speed {
 		s.emitProp("Rate", cur.Speed)
 	}
-	if old.Shuffle != cur.Shuffle {
-		s.emitProp("Shuffle", cur.Shuffle)
-	}
 	if old.Volume != cur.Volume || old.Muted != cur.Muted {
 		vol := cur.Volume / 100
 		if cur.Muted {
@@ -243,6 +241,9 @@ func (s *Service) onStateChange(old, cur state.Snapshot) {
 	if (old.PlaylistCount > 1) != canNav {
 		s.emitProp("CanGoNext", canNav)
 		s.emitProp("CanGoPrevious", canNav)
+	}
+	if old.Shuffle != cur.Shuffle {
+		s.emitProp("Shuffle", cur.Shuffle)
 	}
 	canSeek := cur.Loaded() && cur.Duration > 0
 	if (old.Loaded() && old.Duration > 0) != canSeek {
@@ -282,11 +283,7 @@ func metadataEqual(a, b map[string]any) bool {
 // metadata builds the MPRIS Metadata dict from the snapshot.
 func metadata(snap state.Snapshot) map[string]dbus.Variant {
 	m := map[string]dbus.Variant{}
-	track := int64(0)
-	if snap.PlaylistPos >= 0 {
-		track = snap.PlaylistPos
-	}
-	m["mpris:trackid"] = dbus.MakeVariant(dbus.ObjectPath(fmt.Sprintf("%s%d", trackBase, track)))
+	m["mpris:trackid"] = dbus.MakeVariant(dbus.ObjectPath(trackBase + "0"))
 	if snap.Duration > 0 {
 		m["mpris:length"] = dbus.MakeVariant(int64(snap.Duration * 1e6))
 	}

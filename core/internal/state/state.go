@@ -29,19 +29,15 @@ type Snapshot struct {
 	LoopPlaylist        string         `json:"loopPlaylist"`
 	Shuffle             bool           `json:"shuffle"`
 	HasVideo            bool           `json:"hasVideo"`
-	Seeking             bool           `json:"seeking"`
 	PausedForCache      bool           `json:"pausedForCache"`
 	CacheBufferingState int            `json:"cacheBufferingState"`
 	AudioID             int            `json:"audioId"`
 	SubtitleID          int            `json:"subtitleId"`
 	SubVisibility       bool           `json:"subVisibility"`
-	HwdecCurrent        string         `json:"hwdecCurrent"`
-	HwdecConfigured     string         `json:"hwdecConfigured"`
 	WindowVisible       bool           `json:"windowVisible"`
 	Fullscreen          bool           `json:"fullscreen"`
 	PlaylistPanelOpen   bool           `json:"playlistPanelOpen"`
 	InfoPanelOpen       bool           `json:"infoPanelOpen"`
-	ZoomFactor          float64        `json:"zoomFactor"`
 	AspectMode          string         `json:"aspectMode"`
 }
 
@@ -86,7 +82,7 @@ func (s Snapshot) EstPosition(now time.Time, reportedAt time.Time) int64 {
 
 // Details are the potentially large media lists reported only when they
 // change. They are kept out of Snapshot so the once-per-second state update
-// does not deep-compare or rebroadcast whole playlists.
+// does not deep-compare or rebroadcast the track list.
 type Details struct {
 	Playlist  []map[string]any `json:"playlist"`
 	TrackList []map[string]any `json:"trackList"`

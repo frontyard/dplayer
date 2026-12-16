@@ -2,31 +2,122 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Window
 import qs.Common
+import qs.DCommon.Common
+import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
-import qs.Services
 
 Rectangle {
     id: bar
 
     required property var player
+    property bool infoOpen: false
+    property bool playlistOpen: false
+    property string aspectModeText: ""
     signal playlistToggleRequested
     signal infoToggleRequested
     signal openFileRequested
-    signal fitToVideoRequested
     signal aspectCycleRequested
-    signal zoomInRequested
-    signal zoomOutRequested
+    signal settingsRequested
 
-    readonly property bool compact: width < 860
-    readonly property bool tight: width < 610
+    readonly property real horizontalPadding: Theme.spacingM * 2
+    readonly property real controlSpacing: Theme.spacingXS
+    readonly property real timeSpacing: Theme.spacingM
+    readonly property real volumeSliderWidth: 90
+    readonly property string positionText: fmtTime(player.position)
+    readonly property string durationText: fmtTime(player.duration)
+    readonly property string fullTimeText: positionText + " / " + durationText
+    readonly property string speedText: player.speed !== 1 ? I18n.tr("%1×", "playback speed").arg(player.speed.toFixed(2)) : ""
+    readonly property real actionWidth: openButton.implicitWidth
+    readonly property real transportWidth: Style.buttonHeightXS * 4 + playButton.implicitWidth + controlSpacing * 4
+    readonly property real fullTimeWidth: Math.ceil(fullTimeMeasure.implicitWidth)
+    readonly property real shortTimeWidth: Math.ceil(shortTimeMeasure.implicitWidth)
+    readonly property real speedWidth: Math.ceil(speedMeasure.implicitWidth)
+
+    function itemsWidth(itemCount, fixedWidth, buttonCount) {
+        if (itemCount <= 0)
+            return 0;
+        return fixedWidth + buttonCount * actionWidth + (itemCount - 1) * controlSpacing;
+    }
+
+    function requirement(leftWidth, rightWidth, timeWidth, centerWidth) {
+        const leftSpace = leftWidth * 2 + controlSpacing * 2;
+        const rightSpace = rightWidth * 2 + timeWidth * 2 + controlSpacing * 2 + timeSpacing * 2;
+        return horizontalPadding + centerWidth + Math.max(leftSpace, rightSpace);
+    }
+
+    readonly property real leftFullWidth: itemsWidth(4, volumeSliderWidth, 3)
+    readonly property real leftCompactWidth: itemsWidth(4, volumeSliderWidth, 3)
+    readonly property real leftTightWidth: itemsWidth(3, 0, 3)
+    readonly property real leftSmallWidth: itemsWidth(2, 0, 2)
+    readonly property real rightFullWidth: itemsWidth(5, speedWidth, 4)
+    readonly property real rightCompactWidth: itemsWidth(4, 0, 4)
+    readonly property real rightTightWidth: itemsWidth(2, 0, 2)
+    readonly property real rightSmallWidth: itemsWidth(2, 0, 2)
+
+    readonly property real microTransportWidth: transportWidth - (Style.buttonHeightXS + controlSpacing) * 2
+    readonly property real fullRequirement: requirement(leftFullWidth, rightFullWidth, fullTimeWidth, transportWidth)
+    readonly property real compactRequirement: requirement(leftCompactWidth, rightCompactWidth, shortTimeWidth, transportWidth)
+    readonly property real tightRequirement: requirement(leftTightWidth, rightTightWidth, shortTimeWidth, transportWidth)
+    readonly property real microRequirement: requirement(leftTightWidth, rightTightWidth, shortTimeWidth, microTransportWidth)
+    readonly property real smallRequirement: requirement(leftSmallWidth, rightSmallWidth, shortTimeWidth, microTransportWidth)
+
+    // Progressive hiding as the bar narrows, least essential first.
+    readonly property bool compact: width < fullRequirement
+    readonly property bool tight: width < compactRequirement
+    readonly property bool micro: width < tightRequirement
+    readonly property bool small: width < microRequirement
 
     height: layout.implicitHeight + 14
     radius: Theme.cornerRadiusL
     color: Theme.overlaySurface
     border.width: 1
     border.color: Theme.outlineMedium
+    clip: true
+
+    // never focused: buttons are clicked or bypassed via keyboard shortcuts, and a
+    // lingering focus tint reads as a phantom "on" state next to the real toggles
+    component BarButton: DIconButton {
+        focusPolicy: Qt.NoFocus
+        tooltipSide: "top"
+        y: Math.round((parent.height - height) / 2)
+    }
+
+    // Rows do not reliably re-position children on visibility changes in the shell runtime.
+    function relayoutControls() {
+        leftControls.forceLayout();
+        centerControls.forceLayout();
+        rightControls.forceLayout();
+    }
+
+    function queueControlsLayout() {
+        Qt.callLater(relayoutControls);
+    }
+
+    onCompactChanged: queueControlsLayout()
+    onTightChanged: queueControlsLayout()
+    onSmallChanged: queueControlsLayout()
+    onMicroChanged: queueControlsLayout()
+    onActionWidthChanged: queueControlsLayout()
+    onTransportWidthChanged: queueControlsLayout()
+    onFullTimeWidthChanged: queueControlsLayout()
+    onShortTimeWidthChanged: queueControlsLayout()
+    onSpeedWidthChanged: queueControlsLayout()
+
+    function seekIcon(backward) {
+        switch (SettingsData.seekStep) {
+        case 5:
+        case 10:
+        case 30:
+            return (backward ? "replay_" : "forward_") + SettingsData.seekStep;
+        default:
+            return backward ? "replay" : "forward_media";
+        }
+    }
+
+    function wideTimeText(text) {
+        return text.replace(/[0-9]/g, "8");
+    }
 
     function fmtTime(seconds) {
         if (!isFinite(seconds) || seconds < 0)
@@ -39,11 +130,35 @@ Rectangle {
         return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
     }
 
+    StyledText {
+        id: fullTimeMeasure
+        visible: false
+        text: bar.wideTimeText(bar.durationText) + " / " + bar.durationText
+        font.pixelSize: Theme.fontSizeSmall
+        wrapMode: Text.NoWrap
+    }
+
+    StyledText {
+        id: shortTimeMeasure
+        visible: false
+        text: bar.wideTimeText(bar.durationText)
+        font.pixelSize: Theme.fontSizeSmall
+        wrapMode: Text.NoWrap
+    }
+
+    StyledText {
+        id: speedMeasure
+        visible: false
+        text: bar.speedText
+        font.pixelSize: Theme.fontSizeXSmall
+        wrapMode: Text.NoWrap
+    }
+
     ColumnLayout {
         id: layout
         anchors.fill: parent
-        anchors.leftMargin: 12
-        anchors.rightMargin: 12
+        anchors.leftMargin: Theme.spacingM
+        anchors.rightMargin: Theme.spacingM
         anchors.topMargin: 6
         anchors.bottomMargin: 8
         spacing: 0
@@ -56,8 +171,14 @@ Rectangle {
             minimum: 0
             maximum: 1000
             step: 1
-            showValue: false
+            // value tooltip only while actually scrubbing, showing the time
+            // being dragged to (showValue is bound to the drag state)
+            showValue: isDragging
             enabled: player.duration > 0
+
+            function formatValue(v) {
+                return bar.fmtTime(player.duration * v / 1000);
+            }
 
             // value is driven imperatively: a property binding here would be
             // destroyed by the first imperative commit() inside DSlider.
@@ -77,136 +198,332 @@ Rectangle {
             }
         }
 
-        RowLayout {
+        Item {
             id: buttonRow
             Layout.fillWidth: true
-            spacing: 4
+            implicitHeight: Math.max(leftControls.implicitHeight, centerControls.implicitHeight, rightControls.implicitHeight)
 
-            DIconButton {
-                iconName: "skip_previous"
-                enabled: player.playlistPos > 0
-                onClicked: player.playlistPrev()
+            Row {
+                id: leftControls
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                width: implicitWidth
+                height: implicitHeight
+                spacing: bar.controlSpacing
+
+                BarButton {
+                    iconName: "playlist_play"
+                    tooltipText: I18n.tr("Playlist", "controls bar tooltip")
+                    checkable: true
+                    checked: bar.playlistOpen
+                    onClicked: bar.playlistToggleRequested()
+                }
+                BarButton {
+                    iconName: player.muted ? "volume_off" : (player.volume > 50 ? "volume_up" : "volume_down")
+                    tooltipText: player.muted ? I18n.tr("Unmute", "controls bar tooltip") : I18n.tr("Mute", "controls bar tooltip")
+                    onClicked: player.setMuted(!player.muted)
+                }
+                DSlider {
+                    id: volumeSlider
+                    visible: !bar.tight
+                    y: Math.round((parent.height - height) / 2)
+                    width: bar.volumeSliderWidth
+                    minimum: 0
+                    maximum: 100
+                    showValue: isDragging
+                    unit: "%"
+
+                    function sync() {
+                        if (!isDragging)
+                            value = Math.round(player.volume);
+                    }
+
+                    onSliderDragFinished: finalValue => player.setVolume(finalValue)
+                    onSliderValueChanged: v => { if (isDragging) player.setVolume(v); }
+
+                    Connections {
+                        target: player
+                        function onVolumeChanged() { volumeSlider.sync(); }
+                    }
+                }
+                BarButton {
+                    id: audioTrackButton
+                    iconName: "audiotrack"
+                    tooltipText: I18n.tr("Audio track", "controls bar tooltip")
+                    enabled: player.audioTrackCount > 1
+                    visible: !bar.small
+                    onClicked: audioMenu.openAbove(audioTrackButton)
+
+                    // track count badge, only interesting when there is a choice
+                    Rectangle {
+                        visible: player.audioTrackCount > 1
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.rightMargin: -2
+                        anchors.topMargin: -2
+                        width: 15
+                        height: 15
+                        radius: 8
+                        color: Theme.primary
+
+                        StyledText {
+                            anchors.centerIn: parent
+                            text: player.audioTrackCount
+                            color: Theme.primaryText
+                            font.pixelSize: 9
+                            font.weight: Font.Bold
+                        }
+                    }
+                }
             }
-            DIconButton {
-                iconName: player.paused ? "play_arrow" : "pause"
-                variant: "filled"
-                onClicked: player.togglePause()
-            }
-            DIconButton {
-                iconName: "skip_next"
-                enabled: player.playlistPos < player.playlistCount - 1
-                onClicked: player.playlistNext()
-            }
-            DIconButton {
-                iconName: "stop"
-                enabled: !player.idleActive
-                visible: !bar.compact
-                onClicked: player.stop()
+
+            Row {
+                id: centerControls
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.verticalCenter: parent.verticalCenter
+                width: implicitWidth
+                height: implicitHeight
+                spacing: bar.controlSpacing
+
+                BarButton {
+                    iconName: "skip_previous"
+                    tooltipText: I18n.tr("Previous in playlist", "controls bar tooltip")
+                    enabled: player.playlistPos > 0
+                    variant: "tonal"
+                    buttonSize: Style.buttonHeightXS
+                    width: buttonSize
+                    iconSize: Style.iconSizeSmall
+                    onClicked: player.playlistPrev()
+                }
+                BarButton {
+                    iconName: bar.seekIcon(true)
+                    tooltipText: I18n.tr("Seek backward", "controls bar tooltip")
+                    enabled: !player.idleActive
+                    visible: !bar.micro
+                    variant: "tonal"
+                    buttonSize: Style.buttonHeightXS
+                    width: buttonSize
+                    iconSize: Style.iconSizeSmall
+                    onClicked: player.seekRelative(-SettingsData.seekStep)
+                }
+                BarButton {
+                    id: playButton
+                    iconName: player.paused ? "play_arrow" : "pause"
+                    tooltipText: player.paused ? I18n.tr("Play", "controls bar tooltip") : I18n.tr("Pause", "controls bar tooltip")
+                    variant: "filled"
+                    onClicked: player.togglePause()
+                }
+                BarButton {
+                    iconName: bar.seekIcon(false)
+                    tooltipText: I18n.tr("Seek forward", "controls bar tooltip")
+                    enabled: !player.idleActive
+                    visible: !bar.micro
+                    variant: "tonal"
+                    buttonSize: Style.buttonHeightXS
+                    width: buttonSize
+                    iconSize: Style.iconSizeSmall
+                    onClicked: player.seekRelative(SettingsData.seekStep)
+                }
+                BarButton {
+                    iconName: "skip_next"
+                    tooltipText: I18n.tr("Next in playlist", "controls bar tooltip")
+                    enabled: player.playlistPos < player.playlistCount - 1 || player.loopPlaylist === "inf"
+                    variant: "tonal"
+                    buttonSize: Style.buttonHeightXS
+                    width: buttonSize
+                    iconSize: Style.iconSizeSmall
+                    onClicked: player.playlistNext()
+                }
             }
 
             StyledText {
-                text: bar.tight ? bar.fmtTime(player.position) : bar.fmtTime(player.position) + " / " + bar.fmtTime(player.duration)
+                id: timeText
+                anchors.left: centerControls.right
+                anchors.leftMargin: bar.timeSpacing
+                anchors.verticalCenter: parent.verticalCenter
+                text: bar.compact ? bar.positionText : bar.fullTimeText
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeSmall
-                Layout.leftMargin: 6
+                wrapMode: Text.NoWrap
             }
 
-            Item { Layout.fillWidth: true }
+            Row {
+                id: rightControls
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                width: implicitWidth
+                height: implicitHeight
+                spacing: bar.controlSpacing
 
-            DIconButton {
-                iconName: player.muted ? "volume_off" : (player.volume > 50 ? "volume_up" : "volume_down")
-                onClicked: player.setMuted(!player.muted)
-            }
-            DSlider {
-                id: volumeSlider
-                visible: !bar.tight
-                Layout.preferredWidth: 90
-                minimum: 0
-                maximum: 100
-                showValue: false
-
-                function sync() {
-                    if (!isDragging)
-                        value = Math.round(player.volume);
+                StyledText {
+                    visible: !bar.compact
+                    text: bar.speedText
+                    color: Theme.surfaceVariantText
+                    font.pixelSize: Theme.fontSizeXSmall
+                    y: Math.round((parent.height - height) / 2)
                 }
+                BarButton {
+                    id: subtitleButton
+                    iconName: "subtitles"
+                    tooltipText: I18n.tr("Subtitles", "controls bar tooltip")
+                    enabled: player.subtitleTrackCount > 0
+                    visible: !bar.tight
+                    onClicked: subtitleMenu.openAbove(subtitleButton)
 
-                onSliderDragFinished: finalValue => player.setVolume(finalValue)
-                onSliderValueChanged: v => { if (isDragging) player.setVolume(v); }
+                    Rectangle {
+                        visible: player.subtitleTrackCount > 1
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.rightMargin: -2
+                        anchors.topMargin: -2
+                        width: 15
+                        height: 15
+                        radius: 8
+                        color: Theme.primary
 
-                Connections {
-                    target: player
-                    function onVolumeChanged() { volumeSlider.sync(); }
+                        StyledText {
+                            anchors.centerIn: parent
+                            text: player.subtitleTrackCount
+                            color: Theme.primaryText
+                            font.pixelSize: 9
+                            font.weight: Font.Bold
+                        }
+                    }
                 }
-            }
-
-            StyledText {
-                visible: !bar.compact
-                text: player.speed !== 1 ? player.speed.toFixed(2) + "x" : ""
-                color: Theme.surfaceVariantText
-                font.pixelSize: Theme.fontSizeXSmall
-                Layout.leftMargin: 6
-            }
-
-            DIconButton {
-                iconName: "shuffle"
-                checkable: true
-                checked: player.shuffle
-                visible: !bar.tight
-                onClicked: player.setShuffle(!player.shuffle)
-            }
-            DIconButton {
-                iconName: player.loopFile === "inf" ? "repeat_one" : "repeat"
-                checkable: true
-                checked: player.loopFile === "inf" || player.loopPlaylist === "inf"
-                visible: !bar.tight
-                onClicked: {
-                    if (player.loopFile === "inf")
-                        player.setLoop("no");
-                    else
-                        player.setLoop("file");
+                BarButton {
+                    iconName: "info"
+                    tooltipText: I18n.tr("Media information", "controls bar tooltip")
+                    checkable: true
+                    checked: bar.infoOpen
+                    visible: !bar.tight
+                    onClicked: bar.infoToggleRequested()
                 }
-            }
-            DIconButton {
-                iconName: "aspect_ratio"
-                visible: !bar.compact
-                tooltipText: "Aspect ratio"
-                enabled: player.hasVideo
-                onClicked: bar.aspectCycleRequested()
-            }
-            DIconButton {
-                iconName: "zoom_out"
-                visible: !bar.compact
-                tooltipText: "Zoom out"
-                enabled: player.hasVideo
-                onClicked: bar.zoomOutRequested()
-            }
-            DIconButton {
-                iconName: "zoom_in"
-                visible: !bar.compact
-                tooltipText: "Zoom in"
-                enabled: player.hasVideo
-                onClicked: bar.zoomInRequested()
-            }
-            DIconButton {
-                iconName: "fit_screen"
-                visible: !bar.compact
-                tooltipText: "Fit window to video"
-                enabled: player.hasVideo
-                onClicked: bar.fitToVideoRequested()
-            }
-            DIconButton {
-                iconName: "info"
-                onClicked: bar.infoToggleRequested()
-            }
-            DIconButton {
-                iconName: "playlist_play"
-                onClicked: bar.playlistToggleRequested()
-            }
-            DIconButton {
-                iconName: "file_open"
-                tooltipText: "Open file"
-                onClicked: bar.openFileRequested()
+                BarButton {
+                    id: openButton
+                    iconName: "file_open"
+                    tooltipText: I18n.tr("Open file", "controls bar tooltip")
+                    onClicked: bar.openFileRequested()
+                }
+                BarButton {
+                    id: playbackMenuButton
+                    iconName: "more_vert"
+                    tooltipText: I18n.tr("Playback options", "controls bar tooltip")
+                    onClicked: playbackMenu.openAbove(playbackMenuButton)
+                }
             }
         }
+    }
+
+    FileMenu {
+        id: playbackMenu
+
+        function openAbove(anchor) {
+            parent = anchor;
+            const anchorX = anchor.mapToItem(null, 0, 0).x;
+            const fitsRight = anchorX + width + FileBrowserMetrics.menuMargin <= anchor.Window.width;
+            x = fitsRight ? 0 : anchor.width - width;
+            y = Qt.binding(() => -height - 8);
+            open();
+        }
+
+        FileMenuItem {
+            iconName: "shuffle"
+            text: I18n.tr("Shuffle", "playback options menu item")
+            checked: player.shuffle
+            onClicked: {
+                playbackMenu.close();
+                player.setShuffle(!player.shuffle);
+            }
+        }
+        FileMenuItem {
+            iconName: "repeat_one"
+            text: I18n.tr("Loop file", "playback options menu item")
+            checked: player.loopFile === "inf"
+            onClicked: {
+                playbackMenu.close();
+                player.setLoop(player.loopFile === "inf" ? "no" : "file");
+            }
+        }
+        FileMenuDivider {}
+        FileMenuItem {
+            id: overflowAudioRow
+            visible: bar.small
+            iconName: "audiotrack"
+            text: I18n.tr("Audio track", "playback options menu item")
+            enabled: player.audioTrackCount > 1
+            submenu: true
+            onClicked: playbackMenu.openSubmenu(audioMenu, overflowAudioRow)
+        }
+        FileMenuItem {
+            visible: bar.micro
+            iconName: bar.seekIcon(true)
+            text: I18n.tr("Seek backward", "playback options menu item")
+            enabled: !player.idleActive
+            onClicked: {
+                playbackMenu.close();
+                player.seekRelative(-SettingsData.seekStep);
+            }
+        }
+        FileMenuItem {
+            visible: bar.micro
+            iconName: bar.seekIcon(false)
+            text: I18n.tr("Seek forward", "playback options menu item")
+            enabled: !player.idleActive
+            onClicked: {
+                playbackMenu.close();
+                player.seekRelative(SettingsData.seekStep);
+            }
+        }
+        FileMenuItem {
+            id: overflowSubtitleRow
+            visible: bar.tight
+            iconName: "subtitles"
+            text: I18n.tr("Subtitles", "playback options menu item")
+            enabled: player.subtitleTrackCount > 0
+            submenu: true
+            onClicked: playbackMenu.openSubmenu(subtitleMenu, overflowSubtitleRow)
+        }
+        FileMenuItem {
+            visible: bar.tight
+            iconName: "info"
+            text: I18n.tr("Media information", "playback options menu item")
+            checked: bar.infoOpen
+            onClicked: {
+                playbackMenu.close();
+                bar.infoToggleRequested();
+            }
+        }
+        FileMenuDivider {}
+        FileMenuItem {
+            iconName: "aspect_ratio"
+            text: I18n.tr("Aspect ratio", "playback options menu item")
+            hintText: bar.aspectModeText
+            enabled: player.hasVideo
+            onClicked: {
+                playbackMenu.close();
+                bar.aspectCycleRequested();
+            }
+        }
+        FileMenuDivider {}
+        FileMenuItem {
+            iconName: "settings"
+            text: I18n.tr("Settings", "playback options menu item")
+            onClicked: {
+                playbackMenu.close();
+                bar.settingsRequested();
+            }
+        }
+    }
+
+    TrackMenu {
+        id: audioMenu
+        entries: player.audioTrackEntries
+        onTrackPicked: id => player.setAudioId(id)
+    }
+
+    TrackMenu {
+        id: subtitleMenu
+        entries: player.subtitleTrackEntries
+        onTrackPicked: id => player.setSubtitleId(id)
     }
 }

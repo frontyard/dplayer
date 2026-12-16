@@ -1,0 +1,1322 @@
+[
+  {
+    "term": " or ",
+    "context": " or ",
+    "reference": "Modules/SettingsKeybindingRow.qml:14",
+    "comment": "separator between alternative keyboard shortcuts in accessibility descriptions"
+  },
+  {
+    "term": "%1 (%2)",
+    "context": "%1 (%2)",
+    "reference": "Modules/InfoPanel.qml:140, Modules/PlayerWindow.qml:201",
+    "comment": "track label with title then language code"
+  },
+  {
+    "term": "%1 GiB",
+    "context": "%1 GiB",
+    "reference": "Modules/InfoPanel.qml:32",
+    "comment": "file size in gibibytes"
+  },
+  {
+    "term": "%1 Mb/s",
+    "context": "%1 Mb/s",
+    "reference": "Modules/InfoPanel.qml:40",
+    "comment": "bitrate in megabits per second"
+  },
+  {
+    "term": "%1 MiB",
+    "context": "%1 MiB",
+    "reference": "Modules/InfoPanel.qml:33",
+    "comment": "file size in mebibytes"
+  },
+  {
+    "term": "%1 fps",
+    "context": "%1 fps",
+    "reference": "Modules/InfoPanel.qml:71",
+    "comment": "video framerate"
+  },
+  {
+    "term": "%1 kHz",
+    "context": "%1 kHz",
+    "reference": "Modules/InfoPanel.qml:78",
+    "comment": "audio sample rate"
+  },
+  {
+    "term": "%1 kb/s",
+    "context": "%1 kb/s",
+    "reference": "Modules/InfoPanel.qml:41",
+    "comment": "bitrate in kilobits per second"
+  },
+  {
+    "term": "%1 × %2",
+    "context": "%1 × %2",
+    "reference": "Modules/InfoPanel.qml:148, Modules/InfoPanel.qml:277, Modules/InfoPanel.qml:299",
+    "comment": "video resolution width then height"
+  },
+  {
+    "term": "%1 — %2",
+    "context": "%1 — %2",
+    "reference": "Modules/PlayerWindow.qml:218",
+    "comment": "track language then numbered track label"
+  },
+  {
+    "term": "%1, %2 matches",
+    "context": "%1, %2 matches",
+    "reference": "Modules/SettingsSidebarItem.qml:28",
+    "comment": "accessible description of a settings page while searching, name then count"
+  },
+  {
+    "term": "%1, 1 match",
+    "context": "%1, 1 match",
+    "reference": "Modules/SettingsSidebarItem.qml:27",
+    "comment": "accessible description of a settings page with one search match, name then count"
+  },
+  {
+    "term": "%1×",
+    "context": "%1×",
+    "reference": "Modules/ControlsBar.qml:30, Modules/InfoPanel.qml:336",
+    "comment": "playback speed"
+  },
+  {
+    "term": "3D layout",
+    "context": "3D layout",
+    "reference": "Modules/InfoPanel.qml:305",
+    "comment": "media information stereo video layout row"
+  },
+  {
+    "term": "API",
+    "context": "API",
+    "reference": "Modules/SettingsAboutPage.qml:49",
+    "comment": "about page daemon api version column label"
+  },
+  {
+    "term": "About",
+    "context": "About",
+    "reference": "Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:91",
+    "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Add to playlist",
+    "context": "Add to playlist",
+    "reference": "Modules/SettingsContent.qml:337",
+    "comment": "settings open behavior append option"
+  },
+  {
+    "term": "Album",
+    "context": "Album",
+    "reference": "Modules/InfoPanel.qml:182",
+    "comment": "media information metadata album row"
+  },
+  {
+    "term": "Amber",
+    "context": "Amber",
+    "reference": "Common/Theme.qml:99",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Appearance",
+    "context": "Appearance",
+    "reference": "Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:76",
+    "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Artist",
+    "context": "Artist",
+    "reference": "Modules/InfoPanel.qml:181",
+    "comment": "media information metadata artist row"
+  },
+  {
+    "term": "Aspect ratio",
+    "context": "Aspect ratio",
+    "reference": "Modules/ControlsBar.qml:499, Modules/InfoPanel.qml:281",
+    "comment": "media information aspect ratio row | playback options menu item"
+  },
+  {
+    "term": "Aspect ratio: %1",
+    "context": "Aspect ratio: %1",
+    "reference": "Modules/PlayerWindow.qml:995",
+    "comment": "osd selected aspect ratio mode"
+  },
+  {
+    "term": "Audio",
+    "context": "Audio",
+    "reference": "Modules/InfoPanel.qml:317",
+    "comment": "media information audio section"
+  },
+  {
+    "term": "Audio %1",
+    "context": "Audio %1",
+    "reference": "Modules/InfoPanel.qml:117, Modules/PlayerWindow.qml:208",
+    "comment": "numbered audio track label"
+  },
+  {
+    "term": "Audio track",
+    "context": "Audio track",
+    "reference": "Modules/ControlsBar.qml:252, Modules/ControlsBar.qml:452",
+    "comment": "controls bar tooltip | playback options menu item"
+  },
+  {
+    "term": "Audio: %1",
+    "context": "Audio: %1",
+    "reference": "Modules/PlayerWindow.qml:371",
+    "comment": "osd selected audio track"
+  },
+  {
+    "term": "Auto-hide controls",
+    "context": "Auto-hide controls",
+    "reference": "Modules/SettingsContent.qml:266",
+    "comment": "settings autohide row"
+  },
+  {
+    "term": "Backend",
+    "context": "Backend",
+    "reference": "Modules/SettingsAboutPage.qml:40",
+    "comment": "about page daemon section header"
+  },
+  {
+    "term": "Bitrate",
+    "context": "Bitrate",
+    "reference": "Modules/InfoPanel.qml:308, Modules/InfoPanel.qml:327",
+    "comment": "media information bitrate row"
+  },
+  {
+    "term": "Blue",
+    "context": "Blue",
+    "reference": "Common/Theme.qml:87",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Bottom",
+    "context": "Bottom",
+    "reference": "Modules/SettingsContent.qml:392",
+    "comment": "settings osd position bottom option"
+  },
+  {
+    "term": "Channels",
+    "context": "Channels",
+    "reference": "Modules/InfoPanel.qml:321",
+    "comment": "media information audio channels row"
+  },
+  {
+    "term": "Chapters",
+    "context": "Chapters",
+    "reference": "Modules/InfoPanel.qml:213",
+    "comment": "media information chapters section"
+  },
+  {
+    "term": "Chroma location",
+    "context": "Chroma location",
+    "reference": "Modules/InfoPanel.qml:294",
+    "comment": "media information chroma location row"
+  },
+  {
+    "term": "Clear playlist",
+    "context": "Clear playlist",
+    "reference": "Modules/PlaylistPanel.qml:45",
+    "comment": "playlist panel clear button tooltip"
+  },
+  {
+    "term": "Clear search or close settings",
+    "context": "Clear search or close settings",
+    "reference": "Modules/SettingsKeyboardPage.qml:149",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Close",
+    "context": "Close",
+    "reference": "Modules/InfoPanel.qml:376, Modules/PlaylistPanel.qml:57, Modules/SettingsWindow.qml:95, Modules/WindowHeader.qml:128, Modules/WindowHeader.qml:129",
+    "comment": "media information panel close button tooltip | playlist panel close button tooltip | window close button tooltip"
+  },
+  {
+    "term": "Codec",
+    "context": "Codec",
+    "reference": "Modules/InfoPanel.qml:274, Modules/InfoPanel.qml:318",
+    "comment": "media information codec row"
+  },
+  {
+    "term": "Color matrix",
+    "context": "Color matrix",
+    "reference": "Modules/InfoPanel.qml:290",
+    "comment": "media information color matrix row"
+  },
+  {
+    "term": "Color primaries",
+    "context": "Color primaries",
+    "reference": "Modules/InfoPanel.qml:291",
+    "comment": "media information color primaries row"
+  },
+  {
+    "term": "Color range",
+    "context": "Color range",
+    "reference": "Modules/InfoPanel.qml:293",
+    "comment": "media information color range row"
+  },
+  {
+    "term": "Color scheme the player follows.",
+    "context": "Color scheme the player follows.",
+    "reference": "Modules/SettingsContent.qml:365",
+    "comment": "settings theme description"
+  },
+  {
+    "term": "Color transfer",
+    "context": "Color transfer",
+    "reference": "Modules/InfoPanel.qml:292",
+    "comment": "media information color transfer row"
+  },
+  {
+    "term": "Comment",
+    "context": "Comment",
+    "reference": "Modules/InfoPanel.qml:185",
+    "comment": "media information metadata comment row"
+  },
+  {
+    "term": "Connected",
+    "context": "Connected",
+    "reference": "Modules/SettingsAboutPage.qml:57",
+    "comment": "about page daemon status value"
+  },
+  {
+    "term": "Controls hide delay",
+    "context": "Controls hide delay",
+    "reference": "Modules/SettingsContent.qml:276",
+    "comment": "settings hide delay row"
+  },
+  {
+    "term": "Coral",
+    "context": "Coral",
+    "reference": "Common/Theme.qml:101",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Count",
+    "context": "Count",
+    "reference": "Modules/InfoPanel.qml:217",
+    "comment": "media information chapter count row"
+  },
+  {
+    "term": "Crop",
+    "context": "Crop",
+    "reference": "Modules/InfoPanel.qml:299",
+    "comment": "media information crop size row"
+  },
+  {
+    "term": "Current",
+    "context": "Current",
+    "reference": "Modules/InfoPanel.qml:226",
+    "comment": "media information current chapter row"
+  },
+  {
+    "term": "Cyan",
+    "context": "Cyan",
+    "reference": "Common/Theme.qml:95",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Cycle aspect ratio",
+    "context": "Cycle aspect ratio",
+    "reference": "Modules/SettingsKeyboardPage.qml:105",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Cycle audio track",
+    "context": "Cycle audio track",
+    "reference": "Modules/SettingsKeyboardPage.qml:81",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Cycle subtitle track",
+    "context": "Cycle subtitle track",
+    "reference": "Modules/SettingsKeyboardPage.qml:86",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Dark",
+    "context": "Dark",
+    "reference": "Modules/SettingsContent.qml:366",
+    "comment": "settings theme dark option"
+  },
+  {
+    "term": "Date",
+    "context": "Date",
+    "reference": "Modules/InfoPanel.qml:183",
+    "comment": "media information metadata date row"
+  },
+  {
+    "term": "Decrease playback speed",
+    "context": "Decrease playback speed",
+    "reference": "Modules/SettingsKeyboardPage.qml:57",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Distance from the bottom edge of the window.",
+    "context": "Distance from the bottom edge of the window.",
+    "reference": "Modules/SettingsContent.qml:434",
+    "comment": "settings subtitle position description"
+  },
+  {
+    "term": "Drop a file or open one with dvideo",
+    "context": "Drop a file or open one with dvideo",
+    "reference": "Modules/PlayerWindow.qml:802",
+    "comment": "empty state"
+  },
+  {
+    "term": "Duration",
+    "context": "Duration",
+    "reference": "Modules/InfoPanel.qml:266",
+    "comment": "media information duration row"
+  },
+  {
+    "term": "Dux Video",
+    "context": "Dux Video",
+    "reference": "Modules/PlayerWindow.qml:40, Modules/SettingsAboutPage.qml:25",
+    "comment": "application name"
+  },
+  {
+    "term": "Dux Video Settings",
+    "context": "Dux Video Settings",
+    "reference": "Modules/SettingsWindow.qml:36",
+    "comment": "settings window title"
+  },
+  {
+    "term": "Empty",
+    "context": "Empty",
+    "reference": "Modules/PlaylistPanel.qml:154",
+    "comment": "empty playlist"
+  },
+  {
+    "term": "Encoder",
+    "context": "Encoder",
+    "reference": "Modules/InfoPanel.qml:186",
+    "comment": "media information metadata encoder row"
+  },
+  {
+    "term": "Exit fullscreen",
+    "context": "Exit fullscreen",
+    "reference": "Modules/WindowHeader.qml:115, Modules/WindowHeader.qml:116",
+    "comment": "window fullscreen button tooltip"
+  },
+  {
+    "term": "Fade out the controls during playback. Move the mouse to bring them back.",
+    "context": "Fade out the controls during playback. Move the mouse to bring them back.",
+    "reference": "Modules/SettingsContent.qml:268",
+    "comment": "settings autohide description"
+  },
+  {
+    "term": "File",
+    "context": "File",
+    "reference": "Modules/InfoPanel.qml:259",
+    "comment": "media information file section"
+  },
+  {
+    "term": "Fit the window to the video's aspect ratio when playback starts.",
+    "context": "Fit the window to the video's aspect ratio when playback starts.",
+    "reference": "Modules/SettingsContent.qml:258",
+    "comment": "settings autofit description"
+  },
+  {
+    "term": "Fit to video",
+    "context": "Fit to video",
+    "reference": "Modules/PlayerWindow.qml:988",
+    "comment": "osd after resizing the window to the video"
+  },
+  {
+    "term": "Fit window to video",
+    "context": "Fit window to video",
+    "reference": "Modules/PlayerWindow.qml:1148",
+    "comment": "window header fit button tooltip"
+  },
+  {
+    "term": "Format",
+    "context": "Format",
+    "reference": "Modules/InfoPanel.qml:263",
+    "comment": "media information container format row"
+  },
+  {
+    "term": "Framerate",
+    "context": "Framerate",
+    "reference": "Modules/InfoPanel.qml:284",
+    "comment": "media information framerate row"
+  },
+  {
+    "term": "Fullscreen",
+    "context": "Fullscreen",
+    "reference": "Modules/SettingsKeyboardPage.qml:100, Modules/WindowHeader.qml:115, Modules/WindowHeader.qml:116",
+    "comment": "keyboard shortcut row title | window fullscreen button tooltip"
+  },
+  {
+    "term": "General",
+    "context": "General",
+    "reference": "Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:55",
+    "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Genre",
+    "context": "Genre",
+    "reference": "Modules/InfoPanel.qml:184",
+    "comment": "media information metadata genre row"
+  },
+  {
+    "term": "GitHub",
+    "context": "GitHub",
+    "reference": "Modules/SettingsAboutPage.qml:32",
+    "comment": "about page resource button"
+  },
+  {
+    "term": "Green",
+    "context": "Green",
+    "reference": "Common/Theme.qml:89",
+    "comment": "color palette name"
+  },
+  {
+    "term": "HW decode",
+    "context": "HW decode",
+    "reference": "Modules/InfoPanel.qml:311",
+    "comment": "media information hardware decoder row"
+  },
+  {
+    "term": "How long the controls stay visible during playback before fading out.",
+    "context": "How long the controls stay visible during playback before fading out.",
+    "reference": "Modules/SettingsContent.qml:278",
+    "comment": "settings hide delay description"
+  },
+  {
+    "term": "Increase playback speed",
+    "context": "Increase playback speed",
+    "reference": "Modules/SettingsKeyboardPage.qml:62",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Info",
+    "context": "Info",
+    "reference": "Modules/InfoPanel.qml:370",
+    "comment": "media information panel title"
+  },
+  {
+    "term": "Interface",
+    "context": "Interface",
+    "reference": "Modules/SettingsContent.qml:234",
+    "comment": "settings interface card title"
+  },
+  {
+    "term": "Interface and window",
+    "context": "Interface and window",
+    "reference": "Modules/SettingsSidebar.qml:56",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "Keyboard",
+    "context": "Keyboard",
+    "reference": "Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:69",
+    "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Language",
+    "context": "Language",
+    "reference": "Modules/SettingsContent.qml:239",
+    "comment": "interface language setting label"
+  },
+  {
+    "term": "Leave fullscreen or close panels",
+    "context": "Leave fullscreen or close panels",
+    "reference": "Modules/SettingsKeyboardPage.qml:120",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Light",
+    "context": "Light",
+    "reference": "Modules/SettingsContent.qml:366",
+    "comment": "settings theme light option"
+  },
+  {
+    "term": "Loop file",
+    "context": "Loop file",
+    "reference": "Modules/ControlsBar.qml:440, Modules/PlayerWindow.qml:1037, Modules/SettingsKeyboardPage.qml:72",
+    "comment": "keyboard shortcut row title | osd loop enabled | playback options menu item"
+  },
+  {
+    "term": "Loop off",
+    "context": "Loop off",
+    "reference": "Modules/PlayerWindow.qml:1037",
+    "comment": "osd loop disabled"
+  },
+  {
+    "term": "MIT License",
+    "context": "MIT License",
+    "reference": "Modules/SettingsAboutPage.qml:73",
+    "comment": "about page license footer link"
+  },
+  {
+    "term": "Media information",
+    "context": "Media information",
+    "reference": "Modules/ControlsBar.qml:395, Modules/ControlsBar.qml:489",
+    "comment": "controls bar tooltip | playback options menu item"
+  },
+  {
+    "term": "Menu",
+    "context": "Menu",
+    "reference": "Modules/SettingsWindow.qml:102, Modules/SettingsWindow.qml:103",
+    "comment": "settings header button that shows the section list on narrow windows"
+  },
+  {
+    "term": "Metadata",
+    "context": "Metadata",
+    "reference": "Modules/InfoPanel.qml:189",
+    "comment": "media information metadata section"
+  },
+  {
+    "term": "Minimize",
+    "context": "Minimize",
+    "reference": "Modules/WindowHeader.qml:99, Modules/WindowHeader.qml:100",
+    "comment": "window minimize button tooltip"
+  },
+  {
+    "term": "Monochrome",
+    "context": "Monochrome",
+    "reference": "Common/Theme.qml:103",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Move to next section",
+    "context": "Move to next section",
+    "reference": "Modules/SettingsKeyboardPage.qml:134",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Move to previous section",
+    "context": "Move to previous section",
+    "reference": "Modules/SettingsKeyboardPage.qml:139",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Mute",
+    "context": "Mute",
+    "reference": "Modules/ControlsBar.qml:223",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "Mute or unmute",
+    "context": "Mute or unmute",
+    "reference": "Modules/SettingsKeyboardPage.qml:67",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Muted",
+    "context": "Muted",
+    "reference": "Modules/PlayerWindow.qml:1030",
+    "comment": "osd muted state"
+  },
+  {
+    "term": "Name",
+    "context": "Name",
+    "reference": "Modules/InfoPanel.qml:260",
+    "comment": "media information file name row"
+  },
+  {
+    "term": "Next in playlist",
+    "context": "Next in playlist",
+    "reference": "Modules/ControlsBar.qml:329",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "No results",
+    "context": "No results",
+    "reference": "Modules/SettingsContent.qml:205",
+    "comment": "search results header when nothing matched"
+  },
+  {
+    "term": "OSD position",
+    "context": "OSD position",
+    "reference": "Modules/SettingsContent.qml:389",
+    "comment": "settings osd position row"
+  },
+  {
+    "term": "Off",
+    "context": "Off",
+    "reference": "Modules/PlayerWindow.qml:273",
+    "comment": "subtitle track off entry"
+  },
+  {
+    "term": "Offline",
+    "context": "Offline",
+    "reference": "Modules/SettingsAboutPage.qml:57",
+    "comment": "about page daemon status value"
+  },
+  {
+    "term": "On-screen display",
+    "context": "On-screen display",
+    "reference": "Modules/SettingsContent.qml:374, Modules/SettingsContent.qml:379",
+    "comment": "settings osd card title | settings osd row"
+  },
+  {
+    "term": "Open Media",
+    "context": "Open Media",
+    "reference": "Modules/PlayerWindow.qml:96",
+    "comment": "file picker window title"
+  },
+  {
+    "term": "Open file",
+    "context": "Open file",
+    "reference": "Modules/ControlsBar.qml:404, Modules/SettingsKeyboardPage.qml:115",
+    "comment": "controls bar tooltip | keyboard shortcut row title"
+  },
+  {
+    "term": "Open highlighted section",
+    "context": "Open highlighted section",
+    "reference": "Modules/SettingsKeyboardPage.qml:144",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Opening files while playing",
+    "context": "Opening files while playing",
+    "reference": "Modules/SettingsContent.qml:334",
+    "comment": "settings open behavior row"
+  },
+  {
+    "term": "Orange",
+    "context": "Orange",
+    "reference": "Common/Theme.qml:91",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Original",
+    "context": "Original",
+    "reference": "Modules/PlayerWindow.qml:939",
+    "comment": "aspect ratio mode option"
+  },
+  {
+    "term": "Path",
+    "context": "Path",
+    "reference": "Modules/InfoPanel.qml:267",
+    "comment": "media information file path row"
+  },
+  {
+    "term": "Pause",
+    "context": "Pause",
+    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:1012",
+    "comment": "controls bar tooltip | osd playback state"
+  },
+  {
+    "term": "Pink",
+    "context": "Pink",
+    "reference": "Common/Theme.qml:97",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Pixel aspect ratio",
+    "context": "Pixel aspect ratio",
+    "reference": "Modules/InfoPanel.qml:297",
+    "comment": "media information pixel aspect ratio row"
+  },
+  {
+    "term": "Pixel format",
+    "context": "Pixel format",
+    "reference": "Modules/InfoPanel.qml:289",
+    "comment": "media information pixel format row"
+  },
+  {
+    "term": "Play",
+    "context": "Play",
+    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:1012",
+    "comment": "controls bar tooltip | osd playback state"
+  },
+  {
+    "term": "Play or pause",
+    "context": "Play or pause",
+    "reference": "Modules/SettingsKeyboardPage.qml:12",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Playback",
+    "context": "Playback",
+    "reference": "Modules/InfoPanel.qml:333, Modules/SettingsContent.qml:20, Modules/SettingsKeyboardPage.qml:9, Modules/SettingsSidebar.qml:62",
+    "comment": "keyboard shortcuts playback section title | media information playback section | settings sidebar tab label"
+  },
+  {
+    "term": "Playback options",
+    "context": "Playback options",
+    "reference": "Modules/ControlsBar.qml:410",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "Playlist",
+    "context": "Playlist",
+    "reference": "Modules/ControlsBar.qml:216",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "Playlist (%1)",
+    "context": "Playlist (%1)",
+    "reference": "Modules/PlaylistPanel.qml:39",
+    "comment": "playlist panel title with entry count"
+  },
+  {
+    "term": "Position",
+    "context": "Position",
+    "reference": "Modules/InfoPanel.qml:334",
+    "comment": "media information playback position row"
+  },
+  {
+    "term": "Previous in playlist",
+    "context": "Previous in playlist",
+    "reference": "Modules/ControlsBar.qml:290",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "Profile",
+    "context": "Profile",
+    "reference": "Modules/InfoPanel.qml:276, Modules/InfoPanel.qml:320",
+    "comment": "media information codec profile row"
+  },
+  {
+    "term": "Purple",
+    "context": "Purple",
+    "reference": "Common/Theme.qml:85",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Quit",
+    "context": "Quit",
+    "reference": "Modules/SettingsKeyboardPage.qml:125",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Red",
+    "context": "Red",
+    "reference": "Common/Theme.qml:93",
+    "comment": "color palette name"
+  },
+  {
+    "term": "Remember volume",
+    "context": "Remember volume",
+    "reference": "Modules/SettingsContent.qml:298",
+    "comment": "settings remember volume row"
+  },
+  {
+    "term": "Remove from playlist",
+    "context": "Remove from playlist",
+    "reference": "Modules/PlaylistPanel.qml:135",
+    "comment": "playlist entry remove button tooltip"
+  },
+  {
+    "term": "Replace playlist",
+    "context": "Replace playlist",
+    "reference": "Modules/SettingsContent.qml:337",
+    "comment": "settings open behavior replace option"
+  },
+  {
+    "term": "Resize window to video",
+    "context": "Resize window to video",
+    "reference": "Modules/SettingsContent.qml:256",
+    "comment": "settings autofit row"
+  },
+  {
+    "term": "Resolution",
+    "context": "Resolution",
+    "reference": "Modules/InfoPanel.qml:277",
+    "comment": "media information resolution row"
+  },
+  {
+    "term": "Restore the last volume when the player starts.",
+    "context": "Restore the last volume when the player starts.",
+    "reference": "Modules/SettingsContent.qml:300",
+    "comment": "settings remember volume description"
+  },
+  {
+    "term": "Rotation",
+    "context": "Rotation",
+    "reference": "Modules/InfoPanel.qml:302",
+    "comment": "media information rotation row"
+  },
+  {
+    "term": "Sample format",
+    "context": "Sample format",
+    "reference": "Modules/InfoPanel.qml:324",
+    "comment": "media information audio sample format row"
+  },
+  {
+    "term": "Sample rate",
+    "context": "Sample rate",
+    "reference": "Modules/InfoPanel.qml:323",
+    "comment": "media information sample rate row"
+  },
+  {
+    "term": "Screenshot saved to %1",
+    "context": "Screenshot saved to %1",
+    "reference": "Modules/PlayerWindow.qml:461",
+    "comment": "osd screenshot result, %1 is the destination folder"
+  },
+  {
+    "term": "Search results",
+    "context": "Search results",
+    "reference": "Modules/SettingsContent.qml:158",
+    "comment": "settings page header while a search query is typed"
+  },
+  {
+    "term": "Search settings",
+    "context": "Search settings",
+    "reference": "Modules/SettingsSidebar.qml:117",
+    "comment": "placeholder in the settings search field"
+  },
+  {
+    "term": "Seconds to skip with the left and right arrow keys.",
+    "context": "Seconds to skip with the left and right arrow keys.",
+    "reference": "Modules/SettingsContent.qml:323",
+    "comment": "settings seek step description"
+  },
+  {
+    "term": "Seek backward",
+    "context": "Seek backward",
+    "reference": "Modules/ControlsBar.qml:300, Modules/ControlsBar.qml:460, Modules/SettingsKeyboardPage.qml:17",
+    "comment": "controls bar tooltip | keyboard shortcut row title | playback options menu item"
+  },
+  {
+    "term": "Seek backward one minute",
+    "context": "Seek backward one minute",
+    "reference": "Modules/SettingsKeyboardPage.qml:37",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Seek backward one second",
+    "context": "Seek backward one second",
+    "reference": "Modules/SettingsKeyboardPage.qml:27",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Seek forward",
+    "context": "Seek forward",
+    "reference": "Modules/ControlsBar.qml:318, Modules/ControlsBar.qml:470, Modules/SettingsKeyboardPage.qml:22",
+    "comment": "controls bar tooltip | keyboard shortcut row title | playback options menu item"
+  },
+  {
+    "term": "Seek forward one minute",
+    "context": "Seek forward one minute",
+    "reference": "Modules/SettingsKeyboardPage.qml:42",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Seek forward one second",
+    "context": "Seek forward one second",
+    "reference": "Modules/SettingsKeyboardPage.qml:32",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Seek step",
+    "context": "Seek step",
+    "reference": "Modules/SettingsContent.qml:321",
+    "comment": "settings seek step row"
+  },
+  {
+    "term": "Select the first subtitle track when a file starts playing.",
+    "context": "Select the first subtitle track when a file starts playing.",
+    "reference": "Modules/SettingsContent.qml:411",
+    "comment": "settings auto subtitles description"
+  },
+  {
+    "term": "Settings",
+    "context": "Settings",
+    "reference": "Modules/ControlsBar.qml:510, Modules/SettingsKeyboardPage.qml:131, Modules/SettingsWindow.qml:94",
+    "comment": "keyboard shortcuts settings section title | playback options menu item | settings window header title"
+  },
+  {
+    "term": "Shortcut reference",
+    "context": "Shortcut reference",
+    "reference": "Modules/SettingsSidebar.qml:70",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "Show brief playback feedback messages over the video.",
+    "context": "Show brief playback feedback messages over the video.",
+    "reference": "Modules/SettingsContent.qml:381",
+    "comment": "settings osd description"
+  },
+  {
+    "term": "Show or hide playlist",
+    "context": "Show or hide playlist",
+    "reference": "Modules/SettingsKeyboardPage.qml:110",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Show or hide subtitles",
+    "context": "Show or hide subtitles",
+    "reference": "Modules/SettingsKeyboardPage.qml:91",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Show subtitles automatically",
+    "context": "Show subtitles automatically",
+    "reference": "Modules/SettingsContent.qml:409",
+    "comment": "settings auto subtitles row"
+  },
+  {
+    "term": "Shuffle",
+    "context": "Shuffle",
+    "reference": "Modules/ControlsBar.qml:431",
+    "comment": "playback options menu item"
+  },
+  {
+    "term": "Size",
+    "context": "Size",
+    "reference": "Modules/InfoPanel.qml:265",
+    "comment": "media information file size row"
+  },
+  {
+    "term": "Socket",
+    "context": "Socket",
+    "reference": "Modules/SettingsAboutPage.qml:65",
+    "comment": "about page daemon socket row label"
+  },
+  {
+    "term": "Speed",
+    "context": "Speed",
+    "reference": "Modules/InfoPanel.qml:336",
+    "comment": "media information playback speed row"
+  },
+  {
+    "term": "Speed %1×",
+    "context": "Speed %1×",
+    "reference": "Modules/PlayerWindow.qml:1065, Modules/PlayerWindow.qml:1069",
+    "comment": "osd playback speed"
+  },
+  {
+    "term": "Status",
+    "context": "Status",
+    "reference": "Modules/SettingsAboutPage.qml:55",
+    "comment": "about page daemon status column label"
+  },
+  {
+    "term": "Step backward one frame",
+    "context": "Step backward one frame",
+    "reference": "Modules/SettingsKeyboardPage.qml:47",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Step forward one frame",
+    "context": "Step forward one frame",
+    "reference": "Modules/SettingsKeyboardPage.qml:52",
+    "comment": "keyboard shortcut row title"
+  },
+  {
+    "term": "Stretch",
+    "context": "Stretch",
+    "reference": "Modules/PlayerWindow.qml:941",
+    "comment": "aspect ratio mode option"
+  },
+  {
+    "term": "Subtitle %1",
+    "context": "Subtitle %1",
+    "reference": "Modules/InfoPanel.qml:119, Modules/PlayerWindow.qml:211",
+    "comment": "numbered subtitle track label"
+  },
+  {
+    "term": "Subtitle font size",
+    "context": "Subtitle font size",
+    "reference": "Modules/SettingsContent.qml:419",
+    "comment": "settings subtitle font size row"
+  },
+  {
+    "term": "Subtitle position",
+    "context": "Subtitle position",
+    "reference": "Modules/SettingsContent.qml:432",
+    "comment": "settings subtitle position row"
+  },
+  {
+    "term": "Subtitles",
+    "context": "Subtitles",
+    "reference": "Modules/ControlsBar.qml:368, Modules/ControlsBar.qml:481, Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:83",
+    "comment": "controls bar tooltip | playback options menu item | settings sidebar tab label"
+  },
+  {
+    "term": "Subtitles off",
+    "context": "Subtitles off",
+    "reference": "Modules/PlayerWindow.qml:435",
+    "comment": "osd subtitles disabled"
+  },
+  {
+    "term": "Subtitles unavailable",
+    "context": "Subtitles unavailable",
+    "reference": "Modules/PlayerWindow.qml:405, Modules/PlayerWindow.qml:417",
+    "comment": "osd subtitle extraction failed"
+  },
+  {
+    "term": "Subtitles: %1",
+    "context": "Subtitles: %1",
+    "reference": "Modules/PlayerWindow.qml:435",
+    "comment": "osd selected subtitle track"
+  },
+  {
+    "term": "System",
+    "context": "System",
+    "reference": "Modules/SettingsContent.qml:366",
+    "comment": "settings theme system option"
+  },
+  {
+    "term": "System default",
+    "context": "System default",
+    "reference": "Modules/SettingsContent.qml:30, Modules/SettingsContent.qml:244",
+    "comment": "language dropdown option that follows the system language"
+  },
+  {
+    "term": "Text size and position",
+    "context": "Text size and position",
+    "reference": "Modules/SettingsSidebar.qml:84",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "Text size of the subtitle overlay.",
+    "context": "Text size of the subtitle overlay.",
+    "reference": "Modules/SettingsContent.qml:421",
+    "comment": "settings subtitle font size description"
+  },
+  {
+    "term": "Theme",
+    "context": "Theme",
+    "reference": "Modules/SettingsContent.qml:358, Modules/SettingsContent.qml:363",
+    "comment": "settings theme card title | settings theme row"
+  },
+  {
+    "term": "Theme and on-screen display",
+    "context": "Theme and on-screen display",
+    "reference": "Modules/SettingsSidebar.qml:77",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "Title",
+    "context": "Title",
+    "reference": "Modules/InfoPanel.qml:180",
+    "comment": "media information metadata title row"
+  },
+  {
+    "term": "Top",
+    "context": "Top",
+    "reference": "Modules/SettingsContent.qml:392",
+    "comment": "settings osd position top option"
+  },
+  {
+    "term": "Tracks",
+    "context": "Tracks",
+    "reference": "Modules/InfoPanel.qml:197, Modules/SettingsKeyboardPage.qml:78",
+    "comment": "keyboard shortcuts tracks section title | media information tracks section"
+  },
+  {
+    "term": "Unmute",
+    "context": "Unmute",
+    "reference": "Modules/ControlsBar.qml:223",
+    "comment": "controls bar tooltip"
+  },
+  {
+    "term": "Version",
+    "context": "Version",
+    "reference": "Modules/SettingsAboutPage.qml:43",
+    "comment": "about page daemon version column label"
+  },
+  {
+    "term": "Version and links",
+    "context": "Version and links",
+    "reference": "Modules/SettingsSidebar.qml:92",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "Video",
+    "context": "Video",
+    "reference": "Modules/InfoPanel.qml:273",
+    "comment": "media information video section"
+  },
+  {
+    "term": "Video %1",
+    "context": "Video %1",
+    "reference": "Modules/InfoPanel.qml:121, Modules/PlayerWindow.qml:214",
+    "comment": "numbered video track label"
+  },
+  {
+    "term": "Volume %1%",
+    "context": "Volume %1%",
+    "reference": "Modules/PlayerWindow.qml:1030, Modules/PlayerWindow.qml:1087",
+    "comment": "osd volume level"
+  },
+  {
+    "term": "Volume change per scroll step.",
+    "context": "Volume change per scroll step.",
+    "reference": "Modules/SettingsContent.qml:310",
+    "comment": "settings volume step description"
+  },
+  {
+    "term": "Volume step",
+    "context": "Volume step",
+    "reference": "Modules/SettingsContent.qml:308",
+    "comment": "settings volume step row"
+  },
+  {
+    "term": "Volume, seeking, and opening files",
+    "context": "Volume, seeking, and opening files",
+    "reference": "Modules/SettingsSidebar.qml:63",
+    "comment": "settings sidebar tab hint"
+  },
+  {
+    "term": "What happens when you open new files while something is already playing.",
+    "context": "What happens when you open new files while something is already playing.",
+    "reference": "Modules/SettingsContent.qml:336",
+    "comment": "settings open behavior description"
+  },
+  {
+    "term": "Where on-screen messages appear.",
+    "context": "Where on-screen messages appear.",
+    "reference": "Modules/SettingsContent.qml:391",
+    "comment": "settings osd position description"
+  },
+  {
+    "term": "Window",
+    "context": "Window",
+    "reference": "Modules/SettingsContent.qml:251, Modules/SettingsKeyboardPage.qml:97",
+    "comment": "keyboard shortcuts window section title | settings window card title"
+  },
+  {
+    "term": "aspect ratio fit size dimensions",
+    "context": "aspect ratio fit size dimensions",
+    "reference": "Modules/SettingsContent.qml:257",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "audio level restore startup",
+    "context": "audio level restore startup",
+    "reference": "Modules/SettingsContent.qml:299",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "audio scroll wheel increment percent",
+    "context": "audio scroll wheel increment percent",
+    "reference": "Modules/SettingsContent.qml:309",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon connected offline socket",
+    "context": "daemon connected offline socket",
+    "reference": "Modules/SettingsAboutPage.qml:56",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon path unix",
+    "context": "daemon path unix",
+    "reference": "Modules/SettingsAboutPage.qml:66",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon protocol",
+    "context": "daemon protocol",
+    "reference": "Modules/SettingsAboutPage.qml:50",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "daemon release build",
+    "context": "daemon release build",
+    "reference": "Modules/SettingsAboutPage.qml:44",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "dark light color scheme mode",
+    "context": "dark light color scheme mode",
+    "reference": "Modules/SettingsContent.qml:364",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "default",
+    "context": "default",
+    "reference": "Modules/InfoPanel.qml:159",
+    "comment": "track flag shown in media information"
+  },
+  {
+    "term": "external",
+    "context": "external",
+    "reference": "Modules/InfoPanel.qml:163",
+    "comment": "track flag shown in media information"
+  },
+  {
+    "term": "fade interface overlay buttons mouse",
+    "context": "fade interface overlay buttons mouse",
+    "reference": "Modules/SettingsContent.qml:267",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "fade timeout seconds overlay disappear autohide",
+    "context": "fade timeout seconds overlay disappear autohide",
+    "reference": "Modules/SettingsContent.qml:277",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "forced",
+    "context": "forced",
+    "reference": "Modules/InfoPanel.qml:161",
+    "comment": "track flag shown in media information"
+  },
+  {
+    "term": "hearing impaired",
+    "context": "hearing impaired",
+    "reference": "Modules/InfoPanel.qml:165",
+    "comment": "accessibility track flag shown in media information"
+  },
+  {
+    "term": "keyboard shortcut hotkey key binding",
+    "context": "keyboard shortcut hotkey key binding",
+    "reference": "Modules/SettingsKeybindingRow.qml:13",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "locale translation interface",
+    "context": "locale translation interface",
+    "reference": "Modules/SettingsContent.qml:240",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "osd overlay messages volume feedback",
+    "context": "osd overlay messages volume feedback",
+    "reference": "Modules/SettingsContent.qml:380",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "osd top bottom overlay placement",
+    "context": "osd top bottom overlay placement",
+    "reference": "Modules/SettingsContent.qml:390",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "playlist queue append replace double click file manager",
+    "context": "playlist queue append replace double click file manager",
+    "reference": "Modules/SettingsContent.qml:335",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "skip jump arrow keys seconds rewind forward",
+    "context": "skip jump arrow keys seconds rewind forward",
+    "reference": "Modules/SettingsContent.qml:322",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "source code repository issues",
+    "context": "source code repository issues",
+    "reference": "Modules/SettingsAboutPage.qml:33",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "subtitles automatic first track captions enable",
+    "context": "subtitles automatic first track captions enable",
+    "reference": "Modules/SettingsContent.qml:410",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "subtitles bottom margin vertical offset captions",
+    "context": "subtitles bottom margin vertical offset captions",
+    "reference": "Modules/SettingsContent.qml:433",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "subtitles text size captions scale",
+    "context": "subtitles text size captions scale",
+    "reference": "Modules/SettingsContent.qml:420",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "visually impaired",
+    "context": "visually impaired",
+    "reference": "Modules/InfoPanel.qml:167",
+    "comment": "accessibility track flag shown in media information"
+  }
+]

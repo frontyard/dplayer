@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -20,7 +21,7 @@ const ipcHelp = `
 IPC:
   Use dvideo ipc <method> key=value. Values that parse as JSON become JSON
   values; everything else is sent as a string. Player control is asynchronous:
-  a successful reply means accepted/queued, not that mpv already executed it.
+  a successful reply means accepted/queued, not already executed by the player.
   dvideo ipc describe returns the machine-readable method list.
 
 Playback and opening:
@@ -31,38 +32,42 @@ Playback and opening:
   player.seekTo             position=SECONDS (absolute)
   player.setPosition        position=SECONDS (absolute alias)
   player.seekPercent        percent=0..100
-  player.frameStep, player.frameBackStep
   player.volume             value=0..100
   player.mute               value=true|false
   player.speed              value=RATE
   player.loop               mode=no|file|playlist
   player.shuffle            value=true|false
-  player.command            args='["mpv-command","arg"]' (raw mpv escape hatch)
+  player.frameStep, player.frameBackStep
+  player.command            args='["seek",5,"relative"]' (raw mpv command)
 
-Playlist, tracks, and subtitles:
+Playlist:
   player.playlistPlayIndex  index=N
   player.playlistRemove     index=N
-  player.playlistMove       from=N to=M
   player.playlistClear
+  player.playlistMove       from=N to=M
+  player.playlist           cached playlist entries
+
+Tracks and subtitles:
   player.cycleAudio, player.cycleSubtitle, player.cycleSubVisibility
   player.setAudioId         id=N
   player.setSubtitleId      id=N
   player.screenshot
+  subs.cues                 path=... track=N, optional externalPath=...
+                            (track is the subtitle-stream index in that source)
 
 Window, state, and meta:
   ui.show, ui.hide, ui.toggle
   app.quit
   player.status             compact playback/window snapshot
-  player.playlist           cached playlist entries
   player.trackList          cached audio/subtitle/video tracks
   player.report             UI-internal state upload
   system.colorScheme.get
   version, describe, ping, subscribe, unsubscribe
 
 Events:
-  subscribe                 topics='["player","player.playlist","player.trackList"]'
-  Topics: player, player.playlist, player.trackList, system, tray,
-  files:<watchId>. player.cmd and ui are internal bridge topics.
+  subscribe                 topics='["player","player.trackList","player.playlist"]'
+  Topics: player, player.trackList, player.playlist, system, files:<watchId>.
+  player.cmd and ui are internal bridge topics.
 
 File-browser service used by the picker:
   files.list, files.watch, files.unwatch       directory listing and watches
@@ -88,13 +93,13 @@ Environment overrides:
 
 var rootCmd = &cobra.Command{
 	Use:   "dvideo [files...]",
-	Short: "Dux Video — mpv-based audio/video player",
-	Long: `dvideo plays audio and video through mpv, with a quickshell UI.
+	Short: "Dux Video — audio/video player",
+	Long: `dvideo plays one audio or video file at a time through mpv,
+with a quickshell UI.
 
 Examples:
-  dvideo file.mp4                     open files in the running instance (starts it)
+  dvideo file.mp4                     open a file in the running instance (starts it)
   dvideo                              show the window
-  dvideo open --append a.mp3 b.mp3    append files to the playlist
   dvideo run                          launch backend + UI in the foreground
   dvideo status --watch               stream playback state
   dvideo ipc player.seekPercent percent=50
@@ -105,25 +110,25 @@ Examples:
 		if len(args) == 0 {
 			return callOrLaunch("ui.show", nil)
 		}
-		urls := make([]string, 0, len(args))
-		for _, a := range args {
-			urls = append(urls, toURL(a))
-		}
-		return callOrLaunch("player.open", map[string]any{"urls": urls})
+		return callOrLaunch("player.open", map[string]any{"urls": expandArgs(args)})
 	},
 }
 
 var openCmd = &cobra.Command{
 	Use:   "open <uri...>",
-	Short: "Open files or URLs in the running player",
+	Short: "Open a file or URL in the running player",
 	Args:  cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		urls := make([]string, 0, len(args))
-		for _, a := range args {
-			urls = append(urls, toURL(a))
-		}
 		append, _ := cmd.Flags().GetBool("append")
-		return callOrLaunch("player.open", map[string]any{"urls": urls, "append": append})
+		return callOrLaunch("player.open", map[string]any{"urls": expandArgs(args), "append": append})
+	},
+}
+
+var versionCmd = &cobra.Command{
+	Use:   "version",
+	Short: "Show version information",
+	Run: func(cmd *cobra.Command, _ []string) {
+		fmt.Fprintf(cmd.OutOrStdout(), "dvideo %s (commit %s, built %s)\n", Version, Commit, BuildTime)
 	},
 }
 
@@ -162,9 +167,8 @@ var ipcCmd = &cobra.Command{
 	Long:  "Send an IPC request to the running dvideo daemon." + ipcHelp,
 	Example: `  dvideo ipc player.toggle
   dvideo ipc player.volume value=75
-  dvideo ipc player.playlistMove from=0 to=2
-  dvideo ipc player.command args='["cycle","sub-visibility"]'
-  dvideo ipc subscribe topics='["player","player.playlist"]'`,
+  dvideo ipc player.cycleSubtitle
+  dvideo ipc subscribe topics='["player"]'`,
 	Args:                  cobra.MinimumNArgs(1),
 	DisableFlagsInUseLine: true,
 	RunE: func(_ *cobra.Command, args []string) error {
@@ -200,7 +204,7 @@ func init() {
 	rootCmd.PersistentFlags().StringVarP(shellApp.CustomConfigVar(), "config", "c", "", "Path to a UI config dir (containing shell.qml) (env: DVIDEO_SHELL_DIR)")
 	openCmd.Flags().Bool("append", false, "Append to playlist instead of replacing")
 	statusCmd.Flags().BoolP("watch", "w", false, "Stream player state changes")
-	rootCmd.AddCommand(openCmd, statusCmd, ipcCmd)
+	rootCmd.AddCommand(openCmd, versionCmd, statusCmd, ipcCmd)
 	rootCmd.AddCommand(shellApp.Commands()...)
 }
 
@@ -224,6 +228,84 @@ func toURL(arg string) string {
 		return arg
 	}
 	return "file://" + abs
+}
+
+// videoExts are the file extensions expanded when a directory is opened.
+// Sorted alphabetically; matched case-insensitively.
+var videoExts = map[string]bool{
+	".3gp": true, ".avi": true, ".flv": true, ".m2ts": true, ".m4v": true,
+	".mkv": true, ".mov": true, ".mp4": true, ".mpeg": true, ".mpg": true,
+	".mts": true, ".ogv": true, ".ts": true, ".vob": true, ".webm": true,
+	".wmv": true,
+}
+
+// expandArgs turns file arguments into URLs, expanding directories into the
+// naturally sorted list of video files they contain.
+func expandArgs(args []string) []string {
+	urls := make([]string, 0, len(args))
+	for _, a := range args {
+		if u, err := url.Parse(a); err == nil && u.Scheme != "" && len(u.Scheme) > 1 {
+			urls = append(urls, a)
+			continue
+		}
+		info, err := os.Stat(a)
+		if err != nil || !info.IsDir() {
+			urls = append(urls, toURL(a))
+			continue
+		}
+		entries, err := os.ReadDir(a)
+		if err != nil {
+			urls = append(urls, toURL(a))
+			continue
+		}
+		names := make([]string, 0, len(entries))
+		for _, e := range entries {
+			if e.IsDir() {
+				continue
+			}
+			if videoExts[strings.ToLower(filepath.Ext(e.Name()))] {
+				names = append(names, e.Name())
+			}
+		}
+		sort.SliceStable(names, func(i, j int) bool { return naturalLess(names[i], names[j]) })
+		for _, n := range names {
+			urls = append(urls, toURL(filepath.Join(a, n)))
+		}
+	}
+	return urls
+}
+
+// naturalLess orders strings so embedded numbers compare numerically
+// ("ep2" before "ep10").
+func naturalLess(a, b string) bool {
+	ai, bi := 0, 0
+	for ai < len(a) && bi < len(b) {
+		ac, bc := a[ai], b[bi]
+		aDigit, bDigit := ac >= '0' && ac <= '9', bc >= '0' && bc <= '9'
+		if aDigit && bDigit {
+			as, bs := ai, bi
+			for ai < len(a) && a[ai] >= '0' && a[ai] <= '9' {
+				ai++
+			}
+			for bi < len(b) && b[bi] >= '0' && b[bi] <= '9' {
+				bi++
+			}
+			an, bn := strings.TrimLeft(a[as:ai], "0"), strings.TrimLeft(b[bs:bi], "0")
+			if len(an) != len(bn) {
+				return len(an) < len(bn)
+			}
+			if an != bn {
+				return an < bn
+			}
+			continue
+		}
+		if ac != bc {
+			return ac < bc
+		}
+		ai++
+		bi++
+	}
+	return len(a)-ai < len(b)-bi
 }
 
 // watchEvents subscribes to the "player" topic and prints each snapshot.

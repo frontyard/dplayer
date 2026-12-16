@@ -18,7 +18,6 @@ Singleton {
     property bool subscribed: false
     property int apiVersion: 0
     property string daemonVersion: ""
-    property bool trayActive: false
 
     property var pendingRequests: ({})
     property var topicHandlers: ({})
@@ -32,7 +31,6 @@ Singleton {
     Component.onCompleted: {
         subscribeTopic("player.cmd", data => root.playerCommand(data));
         subscribeTopic("ui", data => root.windowActionRequested(data.action || ""));
-        subscribeTopic("tray", data => root.trayActive = data.active === true);
         requestSocket.connected = socketPath !== "";
     }
 

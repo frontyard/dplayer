@@ -1,0 +1,587 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 GiB": {
+    "%1 GiB": "%1 GiB"
+  },
+  "%1 Mb/s": {
+    "%1 Mb/s": "%1 Mb/s"
+  },
+  "%1 MiB": {
+    "%1 MiB": "%1 MiB"
+  },
+  "%1 fps": {
+    "%1 fps": "%1 fps"
+  },
+  "%1 kHz": {
+    "%1 kHz": "%1 kHz"
+  },
+  "%1 kb/s": {
+    "%1 kb/s": "%1 kb/s"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1 — %2": {
+    "%1 — %2": "%1 — %2"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1, %2 coincidencias"
+  },
+  "%1, 1 match": {
+    "%1, 1 match": "%1, 1 coincidencia"
+  },
+  "%1×": {
+    "%1×": "%1×"
+  },
+  "3D layout": {
+    "3D layout": "Disposición 3D"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Acerca de"
+  },
+  "Add to playlist": {
+    "Add to playlist": "Añadir a la lista de reproducción"
+  },
+  "Album": {
+    "Album": "Álbum"
+  },
+  "Amber": {
+    "Amber": "Ámbar"
+  },
+  "Appearance": {
+    "Appearance": "Apariencia"
+  },
+  "Artist": {
+    "Artist": "Artista"
+  },
+  "Aspect ratio": {
+    "Aspect ratio": "Relación de aspecto"
+  },
+  "Aspect ratio: %1": {
+    "Aspect ratio: %1": "Relación de aspecto: %1"
+  },
+  "Audio": {
+    "Audio": "Audio"
+  },
+  "Audio %1": {
+    "Audio %1": "Audio %1"
+  },
+  "Audio track": {
+    "Audio track": "Pista de audio"
+  },
+  "Audio: %1": {
+    "Audio: %1": "Audio: %1"
+  },
+  "Auto-hide controls": {
+    "Auto-hide controls": "Ocultar controles automáticamente"
+  },
+  "Backend": {
+    "Backend": "Backend"
+  },
+  "Bitrate": {
+    "Bitrate": "Tasa de bits"
+  },
+  "Blue": {
+    "Blue": "Azul"
+  },
+  "Bottom": {
+    "Bottom": "Abajo"
+  },
+  "Channels": {
+    "Channels": "Canales"
+  },
+  "Chapters": {
+    "Chapters": "Capítulos"
+  },
+  "Chroma location": {
+    "Chroma location": "Ubicación de croma"
+  },
+  "Clear playlist": {
+    "Clear playlist": "Vaciar lista de reproducción"
+  },
+  "Close": {
+    "Close": "Cerrar"
+  },
+  "Codec": {
+    "Codec": "Códec"
+  },
+  "Color matrix": {
+    "Color matrix": "Matriz de color"
+  },
+  "Color primaries": {
+    "Color primaries": "Primarios de color"
+  },
+  "Color range": {
+    "Color range": "Rango de color"
+  },
+  "Color scheme the player follows.": {
+    "Color scheme the player follows.": "Esquema de color que sigue el reproductor."
+  },
+  "Color transfer": {
+    "Color transfer": "Función de transferencia"
+  },
+  "Comment": {
+    "Comment": "Comentario"
+  },
+  "Connected": {
+    "Connected": "Conectado"
+  },
+  "Controls hide delay": {
+    "Controls hide delay": "Tiempo antes de ocultar los controles"
+  },
+  "Coral": {
+    "Coral": "Coral"
+  },
+  "Count": {
+    "Count": "Cantidad"
+  },
+  "Crop": {
+    "Crop": "Recorte"
+  },
+  "Current": {
+    "Current": "Actual"
+  },
+  "Cyan": {
+    "Cyan": "Cian"
+  },
+  "Dark": {
+    "Dark": "Oscuro"
+  },
+  "Date": {
+    "Date": "Fecha"
+  },
+  "Distance from the bottom edge of the window.": {
+    "Distance from the bottom edge of the window.": "Distancia desde el borde inferior de la ventana."
+  },
+  "Drop a file or open one with dvideo": {
+    "Drop a file or open one with dvideo": "Suelta un archivo o abre uno con dvideo"
+  },
+  "Duration": {
+    "Duration": "Duración"
+  },
+  "Dux Video": {
+    "Dux Video": "Dux Video"
+  },
+  "Dux Video Settings": {
+    "Dux Video Settings": "Ajustes de Dux Video"
+  },
+  "Empty": {
+    "Empty": "Vacía"
+  },
+  "Encoder": {
+    "Encoder": "Codificador"
+  },
+  "Exit fullscreen": {
+    "Exit fullscreen": "Salir de pantalla completa"
+  },
+  "Fade out the controls during playback. Move the mouse to bring them back.": {
+    "Fade out the controls during playback. Move the mouse to bring them back.": "Oculta gradualmente los controles durante la reproducción. Mueve el ratón para mostrarlos de nuevo."
+  },
+  "File": {
+    "File": "Archivo"
+  },
+  "Fit the window to the video's aspect ratio when playback starts.": {
+    "Fit the window to the video's aspect ratio when playback starts.": "Ajusta la ventana a la relación de aspecto del vídeo cuando empiece la reproducción."
+  },
+  "Fit to video": {
+    "Fit to video": "Ajustar al vídeo"
+  },
+  "Fit window to video": {
+    "Fit window to video": "Ajustar ventana al vídeo"
+  },
+  "Format": {
+    "Format": "Formato"
+  },
+  "Framerate": {
+    "Framerate": "Velocidad de fotogramas"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Pantalla completa"
+  },
+  "General": {
+    "General": "General"
+  },
+  "Genre": {
+    "Genre": "Género"
+  },
+  "GitHub": {
+    "GitHub": "GitHub"
+  },
+  "Green": {
+    "Green": "Verde"
+  },
+  "HW decode": {
+    "HW decode": "Decodificación por hardware"
+  },
+  "How long the controls stay visible during playback before fading out.": {
+    "How long the controls stay visible during playback before fading out.": "Tiempo que los controles permanecen visibles durante la reproducción antes de atenuarse."
+  },
+  "Info": {
+    "Info": "Información"
+  },
+  "Interface": {
+    "Interface": "Interfaz"
+  },
+  "Interface and window": {
+    "Interface and window": "Interfaz y ventana"
+  },
+  "Language": {
+    "Language": "Idioma"
+  },
+  "Light": {
+    "Light": "Claro"
+  },
+  "Loop file": {
+    "Loop file": "Repetir archivo"
+  },
+  "Loop off": {
+    "Loop off": "Repetición desactivada"
+  },
+  "MIT License": {
+    "MIT License": "Licencia MIT"
+  },
+  "Media information": {
+    "Media information": "Información del medio"
+  },
+  "Menu": {
+    "Menu": "Menú"
+  },
+  "Metadata": {
+    "Metadata": "Metadatos"
+  },
+  "Minimize": {
+    "Minimize": "Minimizar"
+  },
+  "Monochrome": {
+    "Monochrome": "Monocromático"
+  },
+  "Mute": {
+    "Mute": "Silenciar"
+  },
+  "Muted": {
+    "Muted": "Silenciado"
+  },
+  "Name": {
+    "Name": "Nombre"
+  },
+  "Next in playlist": {
+    "Next in playlist": "Siguiente en la lista de reproducción"
+  },
+  "No results": {
+    "No results": "Sin resultados"
+  },
+  "OSD position": {
+    "OSD position": "Posición del OSD"
+  },
+  "Off": {
+    "Off": "Ninguno"
+  },
+  "Offline": {
+    "Offline": "Sin conexión"
+  },
+  "On-screen display": {
+    "On-screen display": "Visualización en pantalla"
+  },
+  "Open Media": {
+    "Open Media": "Abrir medio"
+  },
+  "Open file": {
+    "Open file": "Abrir archivo"
+  },
+  "Opening files while playing": {
+    "Opening files while playing": "Apertura de archivos durante la reproducción"
+  },
+  "Orange": {
+    "Orange": "Naranja"
+  },
+  "Original": {
+    "Original": "Original"
+  },
+  "Path": {
+    "Path": "Ruta"
+  },
+  "Pause": {
+    "Pause": "Pausar"
+  },
+  "Pink": {
+    "Pink": "Rosa"
+  },
+  "Pixel aspect ratio": {
+    "Pixel aspect ratio": "Relación de aspecto de píxel"
+  },
+  "Pixel format": {
+    "Pixel format": "Formato de píxel"
+  },
+  "Play": {
+    "Play": "Reproducir"
+  },
+  "Playback": {
+    "Playback": "Reproducción"
+  },
+  "Playback options": {
+    "Playback options": "Opciones de reproducción"
+  },
+  "Playlist": {
+    "Playlist": "Lista de reproducción"
+  },
+  "Playlist (%1)": {
+    "Playlist (%1)": "Lista de reproducción (%1)"
+  },
+  "Position": {
+    "Position": "Posición"
+  },
+  "Previous in playlist": {
+    "Previous in playlist": "Anterior en la lista de reproducción"
+  },
+  "Profile": {
+    "Profile": "Perfil"
+  },
+  "Purple": {
+    "Purple": "Púrpura"
+  },
+  "Red": {
+    "Red": "Rojo"
+  },
+  "Remember volume": {
+    "Remember volume": "Recordar volumen"
+  },
+  "Remove from playlist": {
+    "Remove from playlist": "Quitar de la lista de reproducción"
+  },
+  "Replace playlist": {
+    "Replace playlist": "Reemplazar lista de reproducción"
+  },
+  "Resize window to video": {
+    "Resize window to video": "Redimensionar ventana al vídeo"
+  },
+  "Resolution": {
+    "Resolution": "Resolución"
+  },
+  "Restore the last volume when the player starts.": {
+    "Restore the last volume when the player starts.": "Restaura el último volumen al iniciar el reproductor."
+  },
+  "Rotation": {
+    "Rotation": "Rotación"
+  },
+  "Sample format": {
+    "Sample format": "Formato de muestra"
+  },
+  "Sample rate": {
+    "Sample rate": "Frecuencia de muestreo"
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "Captura guardada en %1"
+  },
+  "Search results": {
+    "Search results": "Resultados de búsqueda"
+  },
+  "Search settings": {
+    "Search settings": "Buscar en los ajustes"
+  },
+  "Seconds to skip with the left and right arrow keys.": {
+    "Seconds to skip with the left and right arrow keys.": "Segundos que se saltan con las teclas de flecha izquierda y derecha."
+  },
+  "Seek backward": {
+    "Seek backward": "Retroceder"
+  },
+  "Seek forward": {
+    "Seek forward": "Avanzar"
+  },
+  "Seek step": {
+    "Seek step": "Intervalo de salto"
+  },
+  "Select the first subtitle track when a file starts playing.": {
+    "Select the first subtitle track when a file starts playing.": "Selecciona la primera pista de subtítulos cuando un archivo empiece a reproducirse."
+  },
+  "Settings": {
+    "Settings": "Ajustes"
+  },
+  "Show brief playback feedback messages over the video.": {
+    "Show brief playback feedback messages over the video.": "Muestra breves mensajes de estado de reproducción sobre el vídeo."
+  },
+  "Show subtitles automatically": {
+    "Show subtitles automatically": "Mostrar subtítulos automáticamente"
+  },
+  "Shuffle": {
+    "Shuffle": "Aleatorio"
+  },
+  "Size": {
+    "Size": "Tamaño"
+  },
+  "Socket": {
+    "Socket": "Socket"
+  },
+  "Speed": {
+    "Speed": "Velocidad"
+  },
+  "Speed %1×": {
+    "Speed %1×": "Velocidad %1×"
+  },
+  "Status": {
+    "Status": "Estado"
+  },
+  "Stretch": {
+    "Stretch": "Estirar"
+  },
+  "Subtitle %1": {
+    "Subtitle %1": "Subtítulos %1"
+  },
+  "Subtitle font size": {
+    "Subtitle font size": "Tamaño de fuente de los subtítulos"
+  },
+  "Subtitle position": {
+    "Subtitle position": "Posición de los subtítulos"
+  },
+  "Subtitles": {
+    "Subtitles": "Subtítulos"
+  },
+  "Subtitles off": {
+    "Subtitles off": "Subtítulos desactivados"
+  },
+  "Subtitles unavailable": {
+    "Subtitles unavailable": "Subtítulos no disponibles"
+  },
+  "Subtitles: %1": {
+    "Subtitles: %1": "Subtítulos: %1"
+  },
+  "System": {
+    "System": "Sistema"
+  },
+  "System default": {
+    "System default": "Predeterminado del sistema"
+  },
+  "Text size and position": {
+    "Text size and position": "Tamaño del texto y posición"
+  },
+  "Text size of the subtitle overlay.": {
+    "Text size of the subtitle overlay.": "Tamaño del texto de la superposición de subtítulos."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme and on-screen display": {
+    "Theme and on-screen display": "Tema y visualización en pantalla"
+  },
+  "Title": {
+    "Title": "Título"
+  },
+  "Top": {
+    "Top": "Arriba"
+  },
+  "Tracks": {
+    "Tracks": "Pistas"
+  },
+  "Unmute": {
+    "Unmute": "Activar sonido"
+  },
+  "Version": {
+    "Version": "Versión"
+  },
+  "Version and links": {
+    "Version and links": "Versión y enlaces"
+  },
+  "Video": {
+    "Video": "Vídeo"
+  },
+  "Video %1": {
+    "Video %1": "Vídeo %1"
+  },
+  "Volume %1%": {
+    "Volume %1%": "Volumen %1%"
+  },
+  "Volume change per scroll step.": {
+    "Volume change per scroll step.": "Cambio de volumen por paso de desplazamiento."
+  },
+  "Volume step": {
+    "Volume step": "Paso de volumen"
+  },
+  "Volume, seeking, and opening files": {
+    "Volume, seeking, and opening files": "Volumen, saltos y apertura de archivos"
+  },
+  "What happens when you open new files while something is already playing.": {
+    "What happens when you open new files while something is already playing.": "Qué ocurre al abrir archivos nuevos mientras ya hay algo en reproducción."
+  },
+  "Where on-screen messages appear.": {
+    "Where on-screen messages appear.": "Dónde aparecen los mensajes en pantalla."
+  },
+  "Window": {
+    "Window": "Ventana"
+  },
+  "aspect ratio fit size dimensions": {
+    "aspect ratio fit size dimensions": "relación de aspecto ajustar tamaño dimensiones"
+  },
+  "audio level restore startup": {
+    "audio level restore startup": "nivel de audio restaurar inicio"
+  },
+  "audio scroll wheel increment percent": {
+    "audio scroll wheel increment percent": "audio rueda desplazamiento incremento porcentaje volumen"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon conectado sin conexión socket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "ruta daemon unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "protocolo daemon"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon versión compilación"
+  },
+  "dark light color scheme mode": {
+    "dark light color scheme mode": "oscuro claro esquema de color modo"
+  },
+  "default": {
+    "default": "predeterminada"
+  },
+  "external": {
+    "external": "externa"
+  },
+  "fade interface overlay buttons mouse": {
+    "fade interface overlay buttons mouse": "atenuar interfaz superposición botones ratón"
+  },
+  "fade timeout seconds overlay disappear autohide": {
+    "fade timeout seconds overlay disappear autohide": "atenuación tiempo espera segundos superposición desaparecer ocultar automáticamente"
+  },
+  "forced": {
+    "forced": "forzada"
+  },
+  "hearing impaired": {
+    "hearing impaired": "discapacidad auditiva"
+  },
+  "locale translation interface": {
+    "locale translation interface": "configuración regional traducción interfaz idioma"
+  },
+  "osd overlay messages volume feedback": {
+    "osd overlay messages volume feedback": "osd superposición mensajes volumen estado"
+  },
+  "osd top bottom overlay placement": {
+    "osd top bottom overlay placement": "osd arriba abajo superposición ubicación"
+  },
+  "playlist queue append replace double click file manager": {
+    "playlist queue append replace double click file manager": "lista de reproducción cola añadir reemplazar doble clic gestor de archivos"
+  },
+  "skip jump arrow keys seconds rewind forward": {
+    "skip jump arrow keys seconds rewind forward": "saltar avanzar teclas de flecha segundos retroceder"
+  },
+  "source code repository issues": {
+    "source code repository issues": "código fuente repositorio problemas"
+  },
+  "subtitles automatic first track captions enable": {
+    "subtitles automatic first track captions enable": "subtítulos automáticos primera pista leyendas activar"
+  },
+  "subtitles bottom margin vertical offset captions": {
+    "subtitles bottom margin vertical offset captions": "subtítulos margen inferior desplazamiento vertical leyendas"
+  },
+  "subtitles text size captions scale": {
+    "subtitles text size captions scale": "subtítulos tamaño texto leyendas escala"
+  },
+  "visually impaired": {
+    "visually impaired": "discapacidad visual"
+  }
+}

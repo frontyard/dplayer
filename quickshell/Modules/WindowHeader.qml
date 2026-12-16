@@ -92,6 +92,15 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Style.windowInset
 
+        WindowButton {
+            objectName: "minimizeWindow"
+            visible: !root.compositorDecorated && (root.controls?.canMinimize ?? false)
+            iconName: "minimize"
+            tooltipText: I18n.tr("Minimize", "window minimize button tooltip")
+            Accessible.name: I18n.tr("Minimize", "window minimize button tooltip")
+            onClicked: root.controls.tryMinimize()
+        }
+
         Row {
             id: extraActions
             anchors.verticalCenter: parent.verticalCenter
@@ -99,19 +108,12 @@ Item {
         }
 
         WindowButton {
-            objectName: "minimizeWindow"
-            visible: !root.compositorDecorated && (root.controls?.canMinimize ?? false)
-            iconName: "minimize"
-            Accessible.name: I18n.tr("Minimize")
-            onClicked: root.controls.tryMinimize()
-        }
-
-        WindowButton {
             objectName: "maximizeWindow"
             visible: !root.compositorDecorated && (root.controls?.canMaximize ?? false)
             backgroundColor: root.actionBackgroundColor
-            iconName: root.controls?.targetWindow?.maximized ? "fullscreen_exit" : "fullscreen"
-            Accessible.name: root.controls?.targetWindow?.maximized ? I18n.tr("Restore") : I18n.tr("Maximize")
+            iconName: root.controls?.targetWindow?.fullscreen ? "fullscreen_exit" : "fullscreen"
+            tooltipText: root.controls?.targetWindow?.fullscreen ? I18n.tr("Exit fullscreen", "window fullscreen button tooltip") : I18n.tr("Fullscreen", "window fullscreen button tooltip")
+            Accessible.name: root.controls?.targetWindow?.fullscreen ? I18n.tr("Exit fullscreen", "window fullscreen button tooltip") : I18n.tr("Fullscreen", "window fullscreen button tooltip")
             onClicked: root.controls.tryToggleMaximize()
         }
 
@@ -123,8 +125,8 @@ Item {
             iconName: "close"
             backgroundColor: Style.withAlpha(Style.secondaryContainer, 1)
             iconColor: Style.onSecondaryContainer
-            tooltipText: root.closeTooltipText || null
-            Accessible.name: root.closeTooltipText || I18n.tr("Close")
+            tooltipText: root.closeTooltipText || I18n.tr("Close", "window close button tooltip")
+            Accessible.name: root.closeTooltipText || I18n.tr("Close", "window close button tooltip")
             onClicked: root.closeRequested()
         }
     }

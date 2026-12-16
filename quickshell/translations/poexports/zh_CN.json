@@ -1,0 +1,587 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 GiB": {
+    "%1 GiB": "%1 GiB"
+  },
+  "%1 Mb/s": {
+    "%1 Mb/s": "%1 Mb/s"
+  },
+  "%1 MiB": {
+    "%1 MiB": "%1 MiB"
+  },
+  "%1 fps": {
+    "%1 fps": "%1 fps"
+  },
+  "%1 kHz": {
+    "%1 kHz": "%1 kHz"
+  },
+  "%1 kb/s": {
+    "%1 kb/s": "%1 kb/s"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1 — %2": {
+    "%1 — %2": "%1 — %2"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1，%2 个匹配"
+  },
+  "%1, 1 match": {
+    "%1, 1 match": "%1，1 个匹配"
+  },
+  "%1×": {
+    "%1×": "%1×"
+  },
+  "3D layout": {
+    "3D layout": "3D 布局"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "关于"
+  },
+  "Add to playlist": {
+    "Add to playlist": "添加到播放列表"
+  },
+  "Album": {
+    "Album": "专辑"
+  },
+  "Amber": {
+    "Amber": "琥珀色"
+  },
+  "Appearance": {
+    "Appearance": "外观"
+  },
+  "Artist": {
+    "Artist": "艺术家"
+  },
+  "Aspect ratio": {
+    "Aspect ratio": "宽高比"
+  },
+  "Aspect ratio: %1": {
+    "Aspect ratio: %1": "宽高比：%1"
+  },
+  "Audio": {
+    "Audio": "音频"
+  },
+  "Audio %1": {
+    "Audio %1": "音频 %1"
+  },
+  "Audio track": {
+    "Audio track": "音轨"
+  },
+  "Audio: %1": {
+    "Audio: %1": "音频：%1"
+  },
+  "Auto-hide controls": {
+    "Auto-hide controls": "自动隐藏控制栏"
+  },
+  "Backend": {
+    "Backend": "后端"
+  },
+  "Bitrate": {
+    "Bitrate": "比特率"
+  },
+  "Blue": {
+    "Blue": "蓝色"
+  },
+  "Bottom": {
+    "Bottom": "底部"
+  },
+  "Channels": {
+    "Channels": "声道"
+  },
+  "Chapters": {
+    "Chapters": "章节"
+  },
+  "Chroma location": {
+    "Chroma location": "色度位置"
+  },
+  "Clear playlist": {
+    "Clear playlist": "清空播放列表"
+  },
+  "Close": {
+    "Close": "关闭"
+  },
+  "Codec": {
+    "Codec": "编解码器"
+  },
+  "Color matrix": {
+    "Color matrix": "色彩矩阵"
+  },
+  "Color primaries": {
+    "Color primaries": "色彩原色"
+  },
+  "Color range": {
+    "Color range": "色彩范围"
+  },
+  "Color scheme the player follows.": {
+    "Color scheme the player follows.": "播放器遵循的配色方案。"
+  },
+  "Color transfer": {
+    "Color transfer": "传递函数"
+  },
+  "Comment": {
+    "Comment": "备注"
+  },
+  "Connected": {
+    "Connected": "已连接"
+  },
+  "Controls hide delay": {
+    "Controls hide delay": "控制栏隐藏延迟"
+  },
+  "Coral": {
+    "Coral": "珊瑚色"
+  },
+  "Count": {
+    "Count": "数量"
+  },
+  "Crop": {
+    "Crop": "裁剪"
+  },
+  "Current": {
+    "Current": "当前"
+  },
+  "Cyan": {
+    "Cyan": "青色"
+  },
+  "Dark": {
+    "Dark": "深色"
+  },
+  "Date": {
+    "Date": "日期"
+  },
+  "Distance from the bottom edge of the window.": {
+    "Distance from the bottom edge of the window.": "距离窗口底部的距离。"
+  },
+  "Drop a file or open one with dvideo": {
+    "Drop a file or open one with dvideo": "拖放文件，或使用 dvideo 打开文件"
+  },
+  "Duration": {
+    "Duration": "时长"
+  },
+  "Dux Video": {
+    "Dux Video": "Dux Video"
+  },
+  "Dux Video Settings": {
+    "Dux Video Settings": "Dux Video 设置"
+  },
+  "Empty": {
+    "Empty": "空"
+  },
+  "Encoder": {
+    "Encoder": "编码器"
+  },
+  "Exit fullscreen": {
+    "Exit fullscreen": "退出全屏"
+  },
+  "Fade out the controls during playback. Move the mouse to bring them back.": {
+    "Fade out the controls during playback. Move the mouse to bring them back.": "播放期间淡出控制栏。移动鼠标可将其恢复。"
+  },
+  "File": {
+    "File": "文件"
+  },
+  "Fit the window to the video's aspect ratio when playback starts.": {
+    "Fit the window to the video's aspect ratio when playback starts.": "开始播放时将窗口调整为视频的宽高比。"
+  },
+  "Fit to video": {
+    "Fit to video": "适应视频"
+  },
+  "Fit window to video": {
+    "Fit window to video": "使窗口适应视频"
+  },
+  "Format": {
+    "Format": "格式"
+  },
+  "Framerate": {
+    "Framerate": "帧率"
+  },
+  "Fullscreen": {
+    "Fullscreen": "全屏"
+  },
+  "General": {
+    "General": "常规"
+  },
+  "Genre": {
+    "Genre": "流派"
+  },
+  "GitHub": {
+    "GitHub": "GitHub"
+  },
+  "Green": {
+    "Green": "绿色"
+  },
+  "HW decode": {
+    "HW decode": "硬件解码"
+  },
+  "How long the controls stay visible during playback before fading out.": {
+    "How long the controls stay visible during playback before fading out.": "播放期间控制栏在淡出前保持可见的时间。"
+  },
+  "Info": {
+    "Info": "信息"
+  },
+  "Interface": {
+    "Interface": "界面"
+  },
+  "Interface and window": {
+    "Interface and window": "界面和窗口"
+  },
+  "Language": {
+    "Language": "语言"
+  },
+  "Light": {
+    "Light": "浅色"
+  },
+  "Loop file": {
+    "Loop file": "循环播放文件"
+  },
+  "Loop off": {
+    "Loop off": "循环关闭"
+  },
+  "MIT License": {
+    "MIT License": "MIT 许可证"
+  },
+  "Media information": {
+    "Media information": "媒体信息"
+  },
+  "Menu": {
+    "Menu": "菜单"
+  },
+  "Metadata": {
+    "Metadata": "元数据"
+  },
+  "Minimize": {
+    "Minimize": "最小化"
+  },
+  "Monochrome": {
+    "Monochrome": "单色"
+  },
+  "Mute": {
+    "Mute": "静音"
+  },
+  "Muted": {
+    "Muted": "已静音"
+  },
+  "Name": {
+    "Name": "名称"
+  },
+  "Next in playlist": {
+    "Next in playlist": "播放列表中的下一项"
+  },
+  "No results": {
+    "No results": "无结果"
+  },
+  "OSD position": {
+    "OSD position": "OSD 位置"
+  },
+  "Off": {
+    "Off": "关闭"
+  },
+  "Offline": {
+    "Offline": "离线"
+  },
+  "On-screen display": {
+    "On-screen display": "屏幕显示"
+  },
+  "Open Media": {
+    "Open Media": "打开媒体"
+  },
+  "Open file": {
+    "Open file": "打开文件"
+  },
+  "Opening files while playing": {
+    "Opening files while playing": "播放时打开文件"
+  },
+  "Orange": {
+    "Orange": "橙色"
+  },
+  "Original": {
+    "Original": "原始"
+  },
+  "Path": {
+    "Path": "路径"
+  },
+  "Pause": {
+    "Pause": "暂停"
+  },
+  "Pink": {
+    "Pink": "粉色"
+  },
+  "Pixel aspect ratio": {
+    "Pixel aspect ratio": "像素宽高比"
+  },
+  "Pixel format": {
+    "Pixel format": "像素格式"
+  },
+  "Play": {
+    "Play": "播放"
+  },
+  "Playback": {
+    "Playback": "播放"
+  },
+  "Playback options": {
+    "Playback options": "播放选项"
+  },
+  "Playlist": {
+    "Playlist": "播放列表"
+  },
+  "Playlist (%1)": {
+    "Playlist (%1)": "播放列表 (%1)"
+  },
+  "Position": {
+    "Position": "播放位置"
+  },
+  "Previous in playlist": {
+    "Previous in playlist": "播放列表中的上一项"
+  },
+  "Profile": {
+    "Profile": "配置文件"
+  },
+  "Purple": {
+    "Purple": "紫色"
+  },
+  "Red": {
+    "Red": "红色"
+  },
+  "Remember volume": {
+    "Remember volume": "记住音量"
+  },
+  "Remove from playlist": {
+    "Remove from playlist": "从播放列表移除"
+  },
+  "Replace playlist": {
+    "Replace playlist": "替换播放列表"
+  },
+  "Resize window to video": {
+    "Resize window to video": "调整窗口以适应视频"
+  },
+  "Resolution": {
+    "Resolution": "分辨率"
+  },
+  "Restore the last volume when the player starts.": {
+    "Restore the last volume when the player starts.": "播放器启动时恢复上次的音量。"
+  },
+  "Rotation": {
+    "Rotation": "旋转"
+  },
+  "Sample format": {
+    "Sample format": "采样格式"
+  },
+  "Sample rate": {
+    "Sample rate": "采样率"
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "截图已保存到 %1"
+  },
+  "Search results": {
+    "Search results": "搜索结果"
+  },
+  "Search settings": {
+    "Search settings": "搜索设置"
+  },
+  "Seconds to skip with the left and right arrow keys.": {
+    "Seconds to skip with the left and right arrow keys.": "使用左右方向键跳过的秒数。"
+  },
+  "Seek backward": {
+    "Seek backward": "快退"
+  },
+  "Seek forward": {
+    "Seek forward": "快进"
+  },
+  "Seek step": {
+    "Seek step": "跳转步长"
+  },
+  "Select the first subtitle track when a file starts playing.": {
+    "Select the first subtitle track when a file starts playing.": "文件开始播放时选择第一条字幕轨。"
+  },
+  "Settings": {
+    "Settings": "设置"
+  },
+  "Show brief playback feedback messages over the video.": {
+    "Show brief playback feedback messages over the video.": "在视频上显示简短的播放反馈消息。"
+  },
+  "Show subtitles automatically": {
+    "Show subtitles automatically": "自动显示字幕"
+  },
+  "Shuffle": {
+    "Shuffle": "随机播放"
+  },
+  "Size": {
+    "Size": "大小"
+  },
+  "Socket": {
+    "Socket": "套接字"
+  },
+  "Speed": {
+    "Speed": "速度"
+  },
+  "Speed %1×": {
+    "Speed %1×": "速度 %1×"
+  },
+  "Status": {
+    "Status": "状态"
+  },
+  "Stretch": {
+    "Stretch": "拉伸"
+  },
+  "Subtitle %1": {
+    "Subtitle %1": "字幕 %1"
+  },
+  "Subtitle font size": {
+    "Subtitle font size": "字幕字体大小"
+  },
+  "Subtitle position": {
+    "Subtitle position": "字幕位置"
+  },
+  "Subtitles": {
+    "Subtitles": "字幕"
+  },
+  "Subtitles off": {
+    "Subtitles off": "字幕关闭"
+  },
+  "Subtitles unavailable": {
+    "Subtitles unavailable": "字幕不可用"
+  },
+  "Subtitles: %1": {
+    "Subtitles: %1": "字幕：%1"
+  },
+  "System": {
+    "System": "系统"
+  },
+  "System default": {
+    "System default": "系统默认"
+  },
+  "Text size and position": {
+    "Text size and position": "文本大小和位置"
+  },
+  "Text size of the subtitle overlay.": {
+    "Text size of the subtitle overlay.": "字幕叠加层的文字大小。"
+  },
+  "Theme": {
+    "Theme": "主题"
+  },
+  "Theme and on-screen display": {
+    "Theme and on-screen display": "主题和屏幕显示"
+  },
+  "Title": {
+    "Title": "标题"
+  },
+  "Top": {
+    "Top": "顶部"
+  },
+  "Tracks": {
+    "Tracks": "轨道"
+  },
+  "Unmute": {
+    "Unmute": "取消静音"
+  },
+  "Version": {
+    "Version": "版本"
+  },
+  "Version and links": {
+    "Version and links": "版本和链接"
+  },
+  "Video": {
+    "Video": "视频"
+  },
+  "Video %1": {
+    "Video %1": "视频 %1"
+  },
+  "Volume %1%": {
+    "Volume %1%": "音量 %1%"
+  },
+  "Volume change per scroll step.": {
+    "Volume change per scroll step.": "每次滚动改变的音量。"
+  },
+  "Volume step": {
+    "Volume step": "音量步进"
+  },
+  "Volume, seeking, and opening files": {
+    "Volume, seeking, and opening files": "音量、跳转和打开文件"
+  },
+  "What happens when you open new files while something is already playing.": {
+    "What happens when you open new files while something is already playing.": "正在播放时打开新文件的行为。"
+  },
+  "Where on-screen messages appear.": {
+    "Where on-screen messages appear.": "屏幕消息显示的位置。"
+  },
+  "Window": {
+    "Window": "窗口"
+  },
+  "aspect ratio fit size dimensions": {
+    "aspect ratio fit size dimensions": "宽高比 适应 大小 尺寸"
+  },
+  "audio level restore startup": {
+    "audio level restore startup": "音频 音量 恢复 启动"
+  },
+  "audio scroll wheel increment percent": {
+    "audio scroll wheel increment percent": "音频 滚轮 增量 百分比 音量"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "守护进程 已连接 离线 套接字"
+  },
+  "daemon path unix": {
+    "daemon path unix": "守护进程 路径 unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "守护进程 协议"
+  },
+  "daemon release build": {
+    "daemon release build": "守护进程 发布 构建"
+  },
+  "dark light color scheme mode": {
+    "dark light color scheme mode": "深色 浅色 配色方案 模式"
+  },
+  "default": {
+    "default": "默认"
+  },
+  "external": {
+    "external": "外部"
+  },
+  "fade interface overlay buttons mouse": {
+    "fade interface overlay buttons mouse": "淡出 界面 叠加层 按钮 鼠标"
+  },
+  "fade timeout seconds overlay disappear autohide": {
+    "fade timeout seconds overlay disappear autohide": "淡出 超时 秒 叠加层 消失 自动隐藏"
+  },
+  "forced": {
+    "forced": "强制"
+  },
+  "hearing impaired": {
+    "hearing impaired": "听障辅助"
+  },
+  "locale translation interface": {
+    "locale translation interface": "区域设置 翻译 界面 语言"
+  },
+  "osd overlay messages volume feedback": {
+    "osd overlay messages volume feedback": "osd 叠加层 消息 音量 反馈"
+  },
+  "osd top bottom overlay placement": {
+    "osd top bottom overlay placement": "osd 顶部 底部 叠加层 位置"
+  },
+  "playlist queue append replace double click file manager": {
+    "playlist queue append replace double click file manager": "播放列表 队列 追加 替换 双击 文件管理器"
+  },
+  "skip jump arrow keys seconds rewind forward": {
+    "skip jump arrow keys seconds rewind forward": "跳过 跳转 方向键 秒 快退 快进"
+  },
+  "source code repository issues": {
+    "source code repository issues": "源代码 仓库 问题"
+  },
+  "subtitles automatic first track captions enable": {
+    "subtitles automatic first track captions enable": "字幕 自动 第一条 轨道 启用"
+  },
+  "subtitles bottom margin vertical offset captions": {
+    "subtitles bottom margin vertical offset captions": "字幕 底部 边距 垂直 偏移"
+  },
+  "subtitles text size captions scale": {
+    "subtitles text size captions scale": "字幕 文字 大小 缩放"
+  },
+  "visually impaired": {
+    "visually impaired": "视障辅助"
+  }
+}

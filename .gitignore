@@ -5,3 +5,4 @@ core/internal/shellembed/dist/
 qml-plugin/build/
 third_party/
 .history/
+__pycache__/

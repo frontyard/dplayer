@@ -33,42 +33,31 @@ FloatingWindow {
         return 0;
     }
     property string osdText: ""
-    property bool playlistOpen: false
     property bool infoOpen: false
+    property bool playlistOpen: false
+    property var settingsWindow: null
 
-    title: player.mediaTitle !== "" ? player.mediaTitle : "Dux Video"
+    title: player.mediaTitle !== "" ? player.mediaTitle : I18n.tr("Dux Video", "application name")
     implicitWidth: 960
-    implicitHeight: 560
-    minimumSize: Qt.size(420, 260)
+    implicitHeight: 540
+    minimumSize: Qt.size(480, 270)
     color: "black"
     surfaceFormat.opaque: false
 
     // One close path for the header button and compositor-driven closes
-    // (super+q et al.): quickshell turns a compositor close into a hide, so
-    // close-to-tray is already done when this fires; otherwise quit.
+    // (super+q et al.): there is no tray and no hidden playback, so closing
+    // always tears the whole app down — daemon included, via child reaping.
     function performClose() {
-        if (SettingsData.closeToTray && DuxVideoService.trayActive)
-            window.visible = false;
-        else
-            DuxVideoService.quit();
+        Qt.quit();
     }
 
     onClosed: performClose()
 
-    property bool volumeRestored: false
-
-    function restoreVolume() {
-        if (volumeRestored || !player.ready)
-            return;
-        volumeRestored = true;
-        if (SettingsData.rememberVolume && SettingsData.lastVolume >= 0)
-            player.setVolume(SettingsData.lastVolume);
-    }
-
     Component.onCompleted: {
         if (!SettingsData.controlsAutoHide)
             controlsLayer.reveal();
-        restoreVolume();
+        if (SettingsData.rememberVolume && SettingsData.lastVolume >= 0)
+            player.setVolume(SettingsData.lastVolume);
         if (DuxVideoService.connected)
             reportNow(true);
     }
@@ -79,16 +68,8 @@ FloatingWindow {
             controlsLayer.reveal();
         reportNow();
     }
-    // Hidden playback is never wanted: every hide path (close-to-tray,
-    // Escape, ui.hide) lands here. Showing again does not auto-resume.
-    onVisibleChanged: {
-        if (!window.visible)
-            player.setPaused(true);
-        reportNow();
-    }
-    onPlaylistOpenChanged: reportNow()
+    onVisibleChanged: reportNow()
     onInfoOpenChanged: reportNow()
-    onZoomFactorChanged: reportNow()
     onAspectModeIndexChanged: reportNow()
 
     FloatingWindowControls {
@@ -96,8 +77,8 @@ FloatingWindow {
         targetWindow: window
     }
 
-    // For a player, the header's expand glyph means mpv-style fullscreen,
-    // not window maximize — remap tryToggleMaximize accordingly.
+    // For a player, the header's expand glyph means fullscreen, not window
+    // maximize — remap tryToggleMaximize accordingly.
     QtObject {
         id: headerControls
         readonly property bool canMinimize: windowControls.canMinimize
@@ -107,8 +88,6 @@ FloatingWindow {
         function tryMinimize() { windowControls.tryMinimize(); }
         function tryToggleMaximize() { window.toggleFullscreen(); }
     }
-
-
 
     FileBrowserModal {
         id: openDialog
@@ -123,10 +102,8 @@ FloatingWindow {
             "*.ape", "*.aiff", "*.aif", "*.wv", "*.mpc", "*.oga", "*.ac3", "*.dts", "*.eac3"
         ]
         onAccepted: paths => {
-            const urls = [];
-            for (const path of paths)
-                urls.push(FilePaths.toFileUrl(path));
-            window.openUrls(urls, false);
+            if (paths.length > 0)
+                openUrls(paths.map(p => FilePaths.toFileUrl(p)));
         }
     }
 
@@ -146,6 +123,399 @@ FloatingWindow {
         return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
     }
 
+    // ---- playback -------------------------------------------------------------
+    // libmpv does the decoding/rendering through MpvItem (in the stage below);
+    // the `player` QtObject is a facade presenting the rest of the UI with a
+    // stable second-based, 0-100-volume API, so panels and the daemon state
+    // report do not care what the engine looks like.
+
+    QtObject {
+        id: player
+
+        readonly property bool ready: mpv.ready
+        readonly property real position: mpv.position
+        readonly property real duration: mpv.duration
+        readonly property bool paused: mpv.paused
+        readonly property real volume: mpv.volume
+        readonly property bool muted: mpv.muted
+        readonly property real speed: mpv.speed
+        readonly property string path: mpv.path
+        readonly property bool idleActive: mpv.idleActive
+        readonly property bool eofReached: mpv.eofReached
+        readonly property bool seeking: mpv.seeking
+        readonly property bool pausedForCache: mpv.pausedForCache
+        readonly property int cacheBufferingState: mpv.cacheBufferingState
+        readonly property bool hasVideo: mpv.hasVideo
+        readonly property string loopFile: mpv.loopFile
+        readonly property string loopPlaylist: mpv.loopPlaylist
+        readonly property bool shuffle: mpv.shuffle
+        readonly property int playlistCount: mpv.playlistCount
+        readonly property int playlistPos: mpv.playlistPos
+        readonly property var playlist: mpv.playlist
+        readonly property string hwdecCurrent: mpv.hwdecCurrent
+        readonly property int audioId: mpv.audioId
+        // subtitleId is facade state, not mpv's sid: it is the menu ordinal
+        // across all subtitle tracks. Each track entry carries the extraction
+        // index for its own media or external subtitle source. mpv never
+        // selects or renders subtitles — the overlay below does.
+        property int subtitleId: -1
+        property var subCues: []
+        property int subCuesTrack: -1
+        property string subCuesPath: ""
+        readonly property string subText: {
+            if (!subVisibility || subCues.length === 0)
+                return "";
+            const pos = position;
+            let lo = 0, hi = subCues.length - 1, idx = -1;
+            while (lo <= hi) {
+                const mid = (lo + hi) >> 1;
+                if (subCues[mid].start <= pos) {
+                    idx = mid;
+                    lo = mid + 1;
+                } else {
+                    hi = mid - 1;
+                }
+            }
+            if (idx < 0)
+                return "";
+            const cue = subCues[idx];
+            return pos < cue.end ? cue.text : "";
+        }
+        readonly property bool subVisibility: subtitleId >= 0
+        readonly property var videoParams: mpv.videoParams
+        readonly property var metadata: mpv.metadata
+        readonly property string mediaTitle: mpv.mediaTitle
+        property var trackList: []
+        property var audioTrackEntries: []
+        property int audioTrackCount: 0
+        property var subtitleTrackEntries: []
+        property int subtitleTrackCount: 0
+        property int _lastSubTrack: -1
+        property bool _autoSubtitlePending: false
+
+        // mpv track entries carry title and lang (ISO 639 code) natively.
+        function trackLabel(track, type, ordinal) {
+            const title = track.title || "";
+            const lang = track.lang || "";
+            if (title !== "" && lang !== "")
+                return I18n.tr("%1 (%2)", "track label with title then language code").arg(title).arg(lang);
+            if (title !== "")
+                return title;
+
+            let fallback;
+            switch (type) {
+            case "audio":
+                fallback = I18n.tr("Audio %1", "numbered audio track label").arg(ordinal + 1);
+                break;
+            case "sub":
+                fallback = I18n.tr("Subtitle %1", "numbered subtitle track label").arg(ordinal + 1);
+                break;
+            default:
+                fallback = I18n.tr("Video %1", "numbered video track label").arg(ordinal + 1);
+                break;
+            }
+            if (lang !== "")
+                return I18n.tr("%1 — %2", "track language then numbered track label").arg(lang).arg(fallback);
+            return fallback;
+        }
+
+        function trackTitle(type, id) {
+            for (const entry of trackList) {
+                if (entry.type === type && entry.id === id)
+                    return entry.title;
+            }
+            return "";
+        }
+
+        function refreshTracks() {
+            if (subCuesPath !== "" && subCuesPath !== mpv.path) {
+                subCues = [];
+                subCuesTrack = -1;
+            }
+            const list = [];
+            let audioOrdinal = 0;
+            let subOrdinal = 0;
+            let embeddedSubOrdinal = 0;
+            let videoOrdinal = 0;
+            const externalSubOrdinals = {};
+            for (const track of mpv.trackList) {
+                if (track.type === "video") {
+                    list.push({ "type": "video", "id": track.id, "selected": track.selected === true,
+                                "title": trackLabel(track, "video", videoOrdinal) });
+                    videoOrdinal++;
+                } else if (track.type === "audio") {
+                    list.push({ "type": "audio", "id": track.id, "selected": mpv.audioId === track.id,
+                                "title": trackLabel(track, "audio", audioOrdinal) });
+                    audioOrdinal++;
+                } else if (track.type === "sub") {
+                    const external = track.external === true;
+                    const externalPath = external ? track["external-filename"] || "" : "";
+                    let extractionIndex;
+                    if (external) {
+                        extractionIndex = externalSubOrdinals[externalPath] ?? 0;
+                        externalSubOrdinals[externalPath] = extractionIndex + 1;
+                    } else {
+                        extractionIndex = embeddedSubOrdinal;
+                        embeddedSubOrdinal++;
+                    }
+                    list.push({ "type": "sub", "id": subOrdinal, "mpvId": track.id,
+                                "selected": subtitleId === subOrdinal,
+                                "title": trackLabel(track, "sub", subOrdinal),
+                                "external": external, "externalPath": externalPath,
+                                "extractionIndex": extractionIndex });
+                    subOrdinal++;
+                }
+            }
+            trackList = list;
+            audioTrackEntries = list.filter(entry => entry.type === "audio");
+            audioTrackCount = audioOrdinal;
+            subtitleTrackEntries = [{ "type": "sub", "id": -1, "selected": subtitleId < 0,
+                                        "title": I18n.tr("Off", "subtitle track off entry") }]
+                                   .concat(list.filter(entry => entry.type === "sub"));
+            subtitleTrackCount = subOrdinal;
+            autoSelectSubtitle();
+        }
+
+        function resetSubtitles() {
+            subtitleId = -1;
+            _lastSubTrack = -1;
+            subCues = [];
+            subCuesTrack = -1;
+            subCuesPath = "";
+            _autoSubtitlePending = false;
+        }
+
+        function prepareSubtitlesForNewFile() {
+            resetSubtitles();
+            _autoSubtitlePending = true;
+            refreshTracks();
+        }
+
+        function applySubtitle(id) {
+            subtitleId = id;
+            refreshTracks();
+            updateSubCues();
+        }
+
+        function chooseSubtitle(id) {
+            _autoSubtitlePending = false;
+            applySubtitle(id);
+        }
+
+        function autoSelectSubtitle() {
+            if (!_autoSubtitlePending || subtitleTrackCount < 1)
+                return;
+            _autoSubtitlePending = false;
+            if (SettingsData.autoShowSubtitles)
+                applySubtitle(0);
+        }
+
+        function open(url) {
+            resetSubtitles();
+            mpv.open(url);
+        }
+
+        function togglePause() {
+            mpv.togglePause();
+        }
+
+        function stop() {
+            mpv.stop();
+        }
+
+        function seekRelative(seconds) {
+            mpv.seekRelative(seconds);
+        }
+
+        function seekAbsolute(seconds) {
+            mpv.seekAbsolute(seconds);
+        }
+
+        function seekPercent(percent) {
+            mpv.seekPercent(percent);
+        }
+
+        function setVolume(volume) {
+            mpv.setVolume(Math.max(0, Math.min(100, volume)));
+        }
+
+        function setMuted(muted) {
+            mpv.setMuted(muted);
+        }
+
+        function setPaused(paused) {
+            mpv.setPaused(paused);
+        }
+
+        function setSpeed(speed) {
+            mpv.setSpeed(speed);
+        }
+
+        function setLoop(mode) {
+            mpv.setLoop(mode);
+        }
+
+        function cycleAudio() {
+            const entries = audioTrackEntries;
+            if (entries.length < 1)
+                return;
+            let current = 0;
+            for (let i = 0; i < entries.length; i++) {
+                if (entries[i].id === audioId) {
+                    current = i;
+                    break;
+                }
+            }
+            const next = entries[(current + 1) % entries.length].id;
+            mpv.setAudioId(next);
+            window.showOsd(I18n.tr("Audio: %1", "osd selected audio track").arg(trackTitle("audio", next)));
+        }
+
+        function fileSystemPath(path) {
+            if (!path)
+                return "";
+            return path.startsWith("/") ? path : FilePaths.fromUrl(path);
+        }
+
+        // Subtitles are rendered by the app's overlay, not mpv: mpv is
+        // configured with sid=no, so it neither decodes nor composites them.
+        // Cues come from the daemon's ffmpeg extraction and land in subCues.
+        // Embedded tracks are extracted from the media; external tracks from
+        // their own subtitle file, each by stream order inside that source.
+        function updateSubCues() {
+            if (subtitleId < 0) {
+                subCues = [];
+                subCuesTrack = -1;
+                subCuesPath = "";
+                return;
+            }
+            let subTrack = null;
+            for (const entry of trackList) {
+                if (entry.type === "sub" && entry.id === subtitleId) {
+                    subTrack = entry;
+                    break;
+                }
+            }
+            if (!subTrack)
+                return;
+            const path = mpv.path;
+            const fsPath = fileSystemPath(path);
+            const externalPath = subTrack.external ? fileSystemPath(subTrack.externalPath) : "";
+            if (subTrack.external && externalPath === "") {
+                window.showOsd(I18n.tr("Subtitles unavailable", "osd subtitle extraction failed"));
+                return;
+            }
+            const wantTrack = subtitleId;
+            DuxVideoService.call("subs.cues", {
+                "path": fsPath,
+                "track": subTrack.extractionIndex,
+                "externalPath": externalPath
+            }, data => {
+                if (subtitleId !== wantTrack || mpv.path !== path)
+                    return;
+                if (!data || data.error || !data.cues) {
+                    window.showOsd(I18n.tr("Subtitles unavailable", "osd subtitle extraction failed"));
+                    return;
+                }
+                subCues = data.cues;
+                subCuesTrack = wantTrack;
+                subCuesPath = path;
+            });
+        }
+
+        // mpv-style rotation: track 1, track 2, ..., off, track 1
+        function cycleSubtitle() {
+            const n = subtitleTrackCount;
+            if (n < 1)
+                return;
+            let next = subtitleId + 1;
+            if (next >= n)
+                next = -1;
+            chooseSubtitle(next);
+            window.showOsd(next < 0 ? I18n.tr("Subtitles off", "osd subtitles disabled") : I18n.tr("Subtitles: %1", "osd selected subtitle track").arg(trackTitle("sub", next)));
+        }
+
+        function cycleSubVisibility() {
+            let next;
+            if (subtitleId >= 0) {
+                _lastSubTrack = subtitleId;
+                next = -1;
+            } else {
+                next = _lastSubTrack >= 0 ? _lastSubTrack : 0;
+            }
+            chooseSubtitle(next);
+        }
+
+        function setAudioId(id) {
+            mpv.setAudioId(id);
+        }
+
+        function setSubtitleId(id) {
+            chooseSubtitle(id);
+        }
+
+        // mpv writes the screenshot itself; there is no completion feedback
+        // through the command interface, so the OSD is advisory.
+        function screenshot() {
+            mpv.screenshot();
+            window.showOsd(I18n.tr("Screenshot saved to %1", "osd screenshot result, %1 is the destination folder").arg(Quickshell.env("HOME") + "/Pictures"));
+        }
+
+        function getMpvProperty(name) {
+            return mpv.getMpvProperty(name);
+        }
+
+        function openAppend(url) {
+            mpv.openAppend(url);
+        }
+
+        function playlistNext() {
+            mpv.playlistNext();
+        }
+
+        function playlistPrev() {
+            mpv.playlistPrev();
+        }
+
+        function playlistPlayIndex(index) {
+            mpv.playlistPlayIndex(index);
+        }
+
+        function playlistRemove(index) {
+            mpv.playlistRemove(index);
+        }
+
+        function playlistClear() {
+            mpv.playlistClear();
+        }
+
+        function playlistMove(from, to) {
+            mpv.playlistMove(from, to);
+        }
+
+        function setShuffle(value) {
+            mpv.setShuffle(value);
+        }
+
+        function frameStep() {
+            mpv.frameStep();
+        }
+
+        function frameBackStep() {
+            mpv.frameBackStep();
+        }
+
+        function resizeWindow(w, h) {
+            mpv.resizeWindow(w, h);
+        }
+    }
+
+    Connections {
+        target: I18n
+        function onTranslationsLoadedChanged() { player.refreshTracks(); }
+        function onCommonTranslationsLoadedChanged() { player.refreshTracks(); }
+    }
+
     // ---- daemon commands -----------------------------------------------------
 
     function handleCommand(data) {
@@ -153,54 +523,11 @@ FloatingWindow {
         case "open":
             openUrls(data.urls || [], data.append === true);
             break;
-        case "play":
-            player.setPaused(false);
-            break;
-        case "pause":
-            player.setPaused(true);
-            break;
-        case "toggle":
-            player.togglePause();
-            break;
-        case "stop":
-            player.stop();
-            break;
         case "next":
             player.playlistNext();
             break;
         case "prev":
             player.playlistPrev();
-            break;
-        case "seek":
-            player.seekRelative(data.offset || 0);
-            break;
-        case "seekTo":
-        case "setPosition":
-            player.seekAbsolute(data.position || 0);
-            break;
-        case "seekPercent":
-            player.seekPercent(Math.max(0, Math.min(100, data.percent ?? 0)));
-            break;
-        case "frameStep":
-            player.frameStep();
-            break;
-        case "frameBackStep":
-            player.frameBackStep();
-            break;
-        case "volume":
-            player.setVolume(Math.max(0, Math.min(100, data.value ?? player.volume)));
-            break;
-        case "mute":
-            player.setMuted(data.value === true);
-            break;
-        case "speed":
-            player.setSpeed(data.value || 1);
-            break;
-        case "loop":
-            player.setLoop(data.mode || "no");
-            break;
-        case "shuffle":
-            player.setShuffle(data.value === true);
             break;
         case "playlistPlayIndex":
             if (data.index !== undefined)
@@ -216,6 +543,43 @@ FloatingWindow {
         case "playlistMove":
             if (data.from !== undefined && data.to !== undefined)
                 player.playlistMove(data.from, data.to);
+            break;
+        case "shuffle":
+            player.setShuffle(data.value === true);
+            break;
+        case "play":
+            player.setPaused(false);
+            break;
+        case "pause":
+            player.setPaused(true);
+            break;
+        case "toggle":
+            player.togglePause();
+            break;
+        case "stop":
+            player.stop();
+            break;
+        case "seek":
+            player.seekRelative(data.offset || 0);
+            break;
+        case "seekTo":
+        case "setPosition":
+            player.seekAbsolute(data.position || 0);
+            break;
+        case "seekPercent":
+            player.seekPercent(Math.max(0, Math.min(100, data.percent ?? 0)));
+            break;
+        case "volume":
+            player.setVolume(Math.max(0, Math.min(100, data.value ?? player.volume)));
+            break;
+        case "mute":
+            player.setMuted(data.value === true);
+            break;
+        case "speed":
+            player.setSpeed(data.value || 1);
+            break;
+        case "loop":
+            player.setLoop(data.mode || "no");
             break;
         case "cycleAudio":
             player.cycleAudio();
@@ -237,9 +601,15 @@ FloatingWindow {
         case "screenshot":
             player.screenshot();
             break;
+        case "frameStep":
+            player.frameStep();
+            break;
+        case "frameBackStep":
+            player.frameBackStep();
+            break;
         case "command":
             if (Array.isArray(data.args))
-                player.command(data.args);
+                mpv.command(data.args);
             break;
         case "quit":
             Qt.quit();
@@ -247,27 +617,28 @@ FloatingWindow {
         }
     }
 
+    // Queue mode (explicit append, or the openBehavior setting while
+    // something is playing): new urls join the playlist and playback jumps
+    // to the first of them, so the file the user just opened always plays
+    // but the existing queue survives. Replace mode: first url replaces
+    // the playlist, the rest append after it.
     function openUrls(urls, append) {
         if (urls.length === 0)
             return;
-        if (append) {
+        const queueMode = append || (SettingsData.openBehavior === "append" && !player.idleActive);
+        if (queueMode) {
+            const insertAt = player.playlistCount;
             for (const u of urls)
                 player.openAppend(u);
+            // mpv serializes commands, so the index jump lands after the
+            // appends; when idle, append-play starts playback on its own.
+            if (!player.idleActive)
+                player.playlistPlayIndex(insertAt);
             return;
         }
         player.open(urls[0]);
         for (let i = 1; i < urls.length; i++)
             player.openAppend(urls[i]);
-    }
-
-    function isImagePlayback() {
-        const tracks = player.trackList || [];
-        for (const track of tracks) {
-            if (track.type !== "video" || track.selected !== true)
-                continue;
-            return track.image === true;
-        }
-        return false;
     }
 
     Connections {
@@ -296,12 +667,13 @@ FloatingWindow {
             "mediaTitle": player.mediaTitle,
             "path": player.path,
             "metadata": player.metadata,
-            "playlistPos": player.playlistPos,
-            "playlistCount": player.playlistCount,
             "videoParams": player.videoParams,
             "loopFile": player.loopFile,
             "loopPlaylist": player.loopPlaylist,
             "shuffle": player.shuffle,
+            "playlistPos": player.playlistPos,
+            "playlistCount": player.playlistCount,
+            "playlistPanelOpen": window.playlistOpen,
             "hasVideo": player.hasVideo,
             "seeking": player.seeking,
             "pausedForCache": player.pausedForCache,
@@ -309,13 +681,9 @@ FloatingWindow {
             "audioId": player.audioId,
             "subtitleId": player.subtitleId,
             "subVisibility": player.subVisibility,
-            "hwdecCurrent": player.hwdecCurrent,
-            "hwdecConfigured": player.hwdecConfigured,
             "windowVisible": window.visible,
             "fullscreen": window.fullscreen,
-            "playlistPanelOpen": window.playlistOpen,
             "infoPanelOpen": window.infoOpen,
-            "zoomFactor": window.zoomFactor,
             "aspectMode": aspectModes[aspectModeIndex].value
         };
         if (includeDetails === true) {
@@ -334,14 +702,9 @@ FloatingWindow {
 
     Connections {
         target: player
-        function onReadyChanged() { window.restoreVolume(); }
-        function onPausedChanged() {
-            window.reportNow();
-        }
+        function onPausedChanged() { window.reportNow(); }
         function onPathChanged() { window.reportNow(); }
-        function onIdleActiveChanged() {
-            window.reportNow();
-        }
+        function onIdleActiveChanged() { window.reportNow(); }
         function onSpeedChanged() { window.reportNow(); }
         function onVolumeChanged() {
             SettingsData.lastVolume = player.volume;
@@ -353,15 +716,13 @@ FloatingWindow {
         function onPlaylistChanged() { window.reportNow(true); }
         function onTrackListChanged() { window.reportNow(true); }
         function onVideoParamsChanged() { window.reportNow(); }
-        function onSeekingChanged() { window.reportNow(); }
         function onPausedForCacheChanged() { window.reportNow(); }
         function onCacheBufferingStateChanged() { window.reportNow(); }
         function onAudioIdChanged() { window.reportNow(); }
-        function onSubtitleIdChanged() { window.reportNow(); }
+        function onSubtitleIdChanged() { window.reportNow(true); }
         function onSubVisibilityChanged() { window.reportNow(); }
         function onLoopFileChanged() { window.reportNow(); }
-        function onLoopPlaylistChanged() { window.reportNow(); }
-        function onShuffleChanged() { window.reportNow(); }
+        function onMediaTitleChanged() { window.reportNow(); }
     }
 
     // ---- video ------------------------------------------------------------------
@@ -377,19 +738,29 @@ FloatingWindow {
             color: "black"
         }
 
+        // mpv letterboxes inside the item itself — including the
+        // video-aspect-override modes — so the item is always sized to the
+        // video's native aspect and the engine composes the rest.
         MpvItem {
-            id: player
+            id: mpv
             anchors.centerIn: parent
             width: {
-                if (videoAspect <= 0)
+                if (window.videoAspect <= 0)
                     return stage.width;
-                return Math.min(stage.width, stage.height * videoAspect) * window.zoomFactor;
+                return Math.min(stage.width, stage.height * window.videoAspect);
             }
             height: {
-                if (videoAspect <= 0)
+                if (window.videoAspect <= 0)
                     return stage.height;
-                return Math.min(stage.height, stage.width / videoAspect) * window.zoomFactor;
+                return Math.min(stage.height, stage.width / window.videoAspect);
             }
+        }
+
+        Connections {
+            target: mpv
+            function onTrackListChanged() { player.refreshTracks(); }
+            function onAudioIdChanged() { player.refreshTracks(); }
+            function onFileLoaded() { player.prepareSubtitlesForNewFile(); }
         }
 
         // audio-only placeholder
@@ -435,17 +806,6 @@ FloatingWindow {
             }
         }
 
-        DropArea {
-            anchors.fill: parent
-            onDropped: drop => {
-                if (!drop.hasUrls)
-                    return;
-                const urls = drop.urls.map(u => u.toString());
-                window.openUrls(urls, false);
-                drop.acceptProposedAction();
-            }
-        }
-
         // click surface: reveals controls, toggles fullscreen on double click
         MouseArea {
             anchors.fill: parent
@@ -457,18 +817,44 @@ FloatingWindow {
 
         Keys.onPressed: event => window.handleKey(event)
 
-        // OSD text
-        StyledText {
+        // OSD pill, themed after the controls bar. Bottom position lifts
+        // above the controls area so it never collides with the bar.
+        Rectangle {
             id: osd
-            anchors.top: parent.top
-            anchors.topMargin: 12
             anchors.horizontalCenter: parent.horizontalCenter
-            text: window.osdText
-            color: "white"
-            font.pixelSize: 26
+            anchors.top: SettingsData.osdPosition === "top" ? parent.top : undefined
+            anchors.bottom: SettingsData.osdPosition === "top" ? undefined : parent.bottom
+            anchors.topMargin: header.y + header.height / 2 - height / 2
+            anchors.bottomMargin: {
+                const baseMargin = 96;
+                if (controlsLayer.opacity <= 0)
+                    return baseMargin;
+                const controlsClearance = controlsBar.anchors.bottomMargin + controlsBar.height + Theme.spacingS;
+                return Math.max(baseMargin, controlsClearance);
+            }
+            width: osdTextItem.implicitWidth + 36
+            height: osdTextItem.implicitHeight + 14
+            radius: Theme.cornerRadiusL
+            color: Theme.overlaySurface
+            border.width: 1
+            border.color: Theme.outlineMedium
+            visible: SettingsData.osdEnabled
             opacity: osdTimer.running ? 1 : 0
-            style: Text.Outline
-            styleColor: Qt.rgba(0, 0, 0, 0.8)
+
+            Behavior on anchors.bottomMargin {
+                enabled: osd.opacity > 0
+                NumberAnimation {
+                    duration: Theme.motionMs(150)
+                }
+            }
+
+            StyledText {
+                id: osdTextItem
+                anchors.centerIn: parent
+                text: window.osdText
+                color: Theme.surfaceText
+                font.pixelSize: Theme.fontSizeXLarge
+            }
 
             Behavior on opacity {
                 NumberAnimation { duration: 250 }
@@ -479,6 +865,54 @@ FloatingWindow {
             id: osdTimer
             interval: 1200
         }
+
+        // Subtitle overlay: app-rendered from daemon-extracted cues; mpv is
+        // configured never to render subtitles itself. Themed like the OSD
+        // and wraps long lines.
+        Rectangle {
+            id: subOverlay
+            visible: player.subText !== ""
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: {
+                const baseMargin = SettingsData.subtitleBottomMargin;
+                let requiredMargin = baseMargin;
+                if (controlsLayer.opacity > 0) {
+                    const controlsClearance = controlsBar.anchors.bottomMargin + controlsBar.height + Theme.spacingS;
+                    requiredMargin = Math.max(requiredMargin, controlsClearance);
+                }
+                if (SettingsData.osdPosition === "bottom" && osd.visible && osd.opacity > 0) {
+                    const osdClearance = osd.anchors.bottomMargin + osd.height + Theme.spacingS;
+                    requiredMargin = Math.max(requiredMargin, osdClearance);
+                }
+                return requiredMargin;
+            }
+            width: Math.min(subTextItem.implicitWidth + 32, parent.width * 0.86)
+            height: subTextItem.implicitHeight + 16
+            radius: Theme.cornerRadiusM
+            color: Theme.overlaySurface
+            border.width: 1
+            border.color: Theme.outlineMedium
+
+            Behavior on anchors.bottomMargin {
+                enabled: subOverlay.visible
+                NumberAnimation {
+                    duration: Theme.motionMs(150)
+                }
+            }
+
+            StyledText {
+                id: subTextItem
+                anchors.centerIn: parent
+                width: parent.width - 32
+                text: player.subText
+                color: Theme.surfaceText
+                font.pixelSize: SettingsData.subtitleFontSize
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+            }
+        }
+
     }
 
     Shortcut {
@@ -490,17 +924,25 @@ FloatingWindow {
         window.fullscreen = !window.fullscreen;
     }
 
-    // Display zoom relative to fit-size: 1 = fit (letterboxed), >1 = crop-fill
-    property real zoomFactor: 1
-
     property var aspectModes: [
-        { label: "Original", value: "no" },
-        { label: "16:9", value: "16:9" },
-        { label: "4:3", value: "4:3" },
-        { label: "2.35:1", value: "2.35:1" },
-        { label: "Stretch", value: "-1" }
+        { value: "no" },
+        { value: "16:9" },
+        { value: "4:3" },
+        { value: "2.35:1" },
+        { value: "-1" }
     ]
     property int aspectModeIndex: 0
+
+    function aspectModeLabel(value) {
+        switch (value) {
+        case "no":
+            return I18n.tr("Original", "aspect ratio mode option");
+        case "-1":
+            return I18n.tr("Stretch", "aspect ratio mode option");
+        default:
+            return value;
+        }
+    }
 
     function trimWindowToVideo() {
         if (window.videoAspect <= 0 || window.fullscreen)
@@ -526,65 +968,40 @@ FloatingWindow {
 
     // Size the window to the video aspect once it is known — this covers the
     // file passed on the command line as well as anything opened later. The
-    // params arrive asynchronously after file-loaded, which is why fitting on
-    // the aspect change instead of the load event avoids the race.
+    // size arrives asynchronously after load, which is why fitting on the
+    // aspect change instead of the load event avoids the race.
     onVideoAspectChanged: {
         if (window.videoAspect > 0 && player.hasVideo && SettingsData.autoFitWindow)
             window.trimWindowToVideo();
     }
 
     function fitWindowToVideo() {
-        if (window.videoAspect <= 0)
+        if (!player.hasVideo || window.fullscreen)
             return;
-        if (window.zoomFactor !== 1) {
-            window.zoomFactor = 1;
-            showOsd(I18n.tr("Fit video"));
+        const w = Math.round(mpv.width);
+        const h = Math.round(mpv.height);
+        if (w <= 0 || h <= 0)
             return;
-        }
-        // Floating window: resize trims the bars. Tiled: the compositor ignores
-        // the request, so fitCheck falls back to crop-zoom.
-        trimWindowToVideo();
-        fitCheck.restart();
-        showOsd(I18n.tr("Fit to video"));
-    }
-
-    function zoomBy(factor) {
-        window.zoomFactor = Math.max(0.25, Math.min(4, window.zoomFactor * factor));
-        showOsd(I18n.tr("Zoom") + " " + window.zoomFactor.toFixed(2) + "x");
+        window.implicitWidth = w;
+        window.implicitHeight = h;
+        player.resizeWindow(w, h);
+        showOsd(I18n.tr("Fit to video", "osd after resizing the window to the video"));
     }
 
     function cycleAspect() {
         aspectModeIndex = (aspectModeIndex + 1) % aspectModes.length;
         const mode = aspectModes[aspectModeIndex];
-        player.setMpvProperty("video-aspect-override", mode.value);
-        showOsd(I18n.tr("Aspect") + " " + mode.label);
-    }
-
-    Timer {
-        id: fitCheck
-        interval: 300
-        onTriggered: {
-            if (window.videoAspect <= 0 || stage.height <= 0)
-                return;
-            const stageAspect = stage.width / stage.height;
-            if (Math.abs(stageAspect - window.videoAspect) > 0.02)
-                window.zoomFactor = Math.max(window.videoAspect / stageAspect, stageAspect / window.videoAspect);
-        }
+        mpv.setMpvProperty("video-aspect-override", mode.value);
+        showOsd(I18n.tr("Aspect ratio: %1", "osd selected aspect ratio mode").arg(aspectModeLabel(mode.value)));
     }
 
     function escapePressed() {
-        if (settingsDialog.opened)
-            settingsDialog.opened = false;
-        else if (aboutDialog.opened)
-            aboutDialog.opened = false;
-        else if (window.fullscreen)
+        if (window.fullscreen)
             window.fullscreen = false;
         else if (infoOpen)
             infoOpen = false;
         else if (playlistOpen)
             playlistOpen = false;
-        else if (SettingsData.closeToTray && DuxVideoService.trayActive)
-            window.visible = false;
     }
 
     function handleKey(event) {
@@ -592,21 +1009,13 @@ FloatingWindow {
         case Qt.Key_Space:
         case Qt.Key_K:
             player.togglePause();
-            showOsd(player.paused ? I18n.tr("Pause") : I18n.tr("Play"));
+            showOsd(player.paused ? I18n.tr("Pause", "osd playback state") : I18n.tr("Play", "osd playback state"));
             break;
         case Qt.Key_Left:
-            if (isImagePlayback()) {
-                player.playlistPrev();
-                break;
-            }
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? -1 : -SettingsData.seekStep);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Right:
-            if (isImagePlayback()) {
-                player.playlistNext();
-                break;
-            }
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? 1 : SettingsData.seekStep);
             showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
@@ -618,14 +1027,14 @@ FloatingWindow {
             break;
         case Qt.Key_M:
             player.setMuted(!player.muted);
-            showOsd(player.muted ? I18n.tr("Muted") : I18n.tr("Volume") + " " + Math.round(player.volume) + "%");
+            showOsd(player.muted ? I18n.tr("Muted", "osd muted state") : I18n.tr("Volume %1%", "osd volume level").arg(Math.round(player.volume)));
             break;
         case Qt.Key_F:
             toggleFullscreen();
             break;
         case Qt.Key_L:
             player.setLoop(player.loopFile === "inf" ? "no" : "file");
-            showOsd(player.loopFile === "inf" ? I18n.tr("Loop off") : I18n.tr("Loop file"));
+            showOsd(player.loopFile === "inf" ? I18n.tr("Loop off", "osd loop disabled") : I18n.tr("Loop file", "osd loop enabled"));
             break;
         case Qt.Key_O:
             openDialog.open();
@@ -636,36 +1045,28 @@ FloatingWindow {
         case Qt.Key_A:
             cycleAspect();
             break;
-        case Qt.Key_Plus:
-        case Qt.Key_Equal:
-            zoomBy(1.25);
-            break;
-        case Qt.Key_Minus:
-            zoomBy(0.8);
-            break;
-        case Qt.Key_0:
-            if (window.zoomFactor !== 1) {
-                window.zoomFactor = 1;
-                showOsd(I18n.tr("Zoom") + " 1.00x");
-            }
+        case Qt.Key_NumberSign:
+            player.cycleAudio();
             break;
         case Qt.Key_Period:
             player.frameStep();
             break;
         case Qt.Key_Comma:
-            if (event.modifiers & Qt.ControlModifier) {
-                settingsDialog.opened = true;
-                break;
-            }
             player.frameBackStep();
+            break;
+        case Qt.Key_J:
+            player.cycleSubtitle();
+            break;
+        case Qt.Key_V:
+            player.cycleSubVisibility();
             break;
         case Qt.Key_BracketLeft:
             player.setSpeed(Math.max(0.25, player.speed / 1.1));
-            showOsd(I18n.tr("Speed") + " " + player.speed.toFixed(2) + "x");
+            showOsd(I18n.tr("Speed %1×", "osd playback speed").arg(player.speed.toFixed(2)));
             break;
         case Qt.Key_BracketRight:
             player.setSpeed(Math.min(8, player.speed * 1.1));
-            showOsd(I18n.tr("Speed") + " " + player.speed.toFixed(2) + "x");
+            showOsd(I18n.tr("Speed %1×", "osd playback speed").arg(player.speed.toFixed(2)));
             break;
         case Qt.Key_Q:
             Qt.quit();
@@ -681,13 +1082,9 @@ FloatingWindow {
 
     WheelHandler {
         onWheel: event => {
-            if (event.modifiers & Qt.ControlModifier) {
-                window.zoomBy(event.angleDelta.y > 0 ? 1.1 : 0.9);
-                return;
-            }
             const delta = event.angleDelta.y > 0 ? SettingsData.volumeStep : -SettingsData.volumeStep;
             player.setVolume(Math.max(0, Math.min(100, player.volume + delta)));
-            window.showOsd(I18n.tr("Volume") + " " + Math.round(player.volume) + "%");
+            window.showOsd(I18n.tr("Volume %1%", "osd volume level").arg(Math.round(player.volume)));
         }
     }
 
@@ -716,9 +1113,9 @@ FloatingWindow {
             repeat: true
             running: window.visible && SettingsData.controlsAutoHide && !player.paused && !player.idleActive && controlsLayer.opacity > 0
             onTriggered: {
-                if (window.playlistOpen || window.infoOpen || aboutDialog.opened || settingsDialog.opened || winHover.overBar() || winPress.active)
+                if (window.playlistOpen || window.infoOpen || winHover.overBar() || winPress.active)
                     return;
-                if (Date.now() - controlsLayer.lastActivity >= 3000)
+                if (Date.now() - controlsLayer.lastActivity >= SettingsData.controlsHideDelay * 1000)
                     controlsLayer.opacity = 0;
             }
         }
@@ -738,25 +1135,19 @@ FloatingWindow {
             anchors.right: parent.right
             anchors.margins: 12
             controls: headerControls
-            title: player.mediaTitle
+            title: ""
             titleAlignment: Text.AlignLeft
             actionBackgroundColor: Theme.overlaySurface
             onCloseRequested: window.performClose()
 
             DActionButton {
-                iconName: "settings"
+                iconName: "fit_screen"
+                iconSize: Theme.iconSizeSmall
                 iconColor: Theme.surfaceVariantText
                 backgroundColor: Theme.overlaySurface
-                tooltipText: I18n.tr("Settings", "settings button tooltip")
-                onClicked: settingsDialog.opened = true
-            }
-
-            DActionButton {
-                iconName: "info"
-                iconColor: Theme.surfaceVariantText
-                backgroundColor: Theme.overlaySurface
-                tooltipText: I18n.tr("About Dux Video", "about button tooltip")
-                onClicked: aboutDialog.opened = true
+                tooltipText: I18n.tr("Fit window to video", "window header fit button tooltip")
+                enabled: player.hasVideo
+                onClicked: window.fitWindowToVideo()
             }
         }
 
@@ -767,13 +1158,17 @@ FloatingWindow {
             anchors.bottom: parent.bottom
             anchors.margins: 12
             player: player
-            onPlaylistToggleRequested: window.playlistOpen = !window.playlistOpen
+            infoOpen: window.infoOpen
+            playlistOpen: window.playlistOpen
+            aspectModeText: window.aspectModeLabel(window.aspectModes[window.aspectModeIndex].value)
             onOpenFileRequested: openDialog.open()
             onInfoToggleRequested: window.infoOpen = !window.infoOpen
-            onFitToVideoRequested: window.fitWindowToVideo()
+            onPlaylistToggleRequested: window.playlistOpen = !window.playlistOpen
             onAspectCycleRequested: window.cycleAspect()
-            onZoomInRequested: window.zoomBy(1.25)
-            onZoomOutRequested: window.zoomBy(0.8)
+            onSettingsRequested: {
+                if (window.settingsWindow)
+                    window.settingsWindow.show();
+            }
         }
     }
 
@@ -804,67 +1199,66 @@ FloatingWindow {
         onCloseRequested: window.infoOpen = false
     }
 
-    AboutDialog {
-        id: aboutDialog
+    // whole-window drop target: topmost so neither the click surface nor the
+    // video output can occlude it; plain Item input-transparency keeps clicks
+    // flowing to whatever is underneath.
+    DropArea {
         anchors.fill: parent
         z: 1001
-    }
-
-    SettingsDialog {
-        id: settingsDialog
-        anchors.fill: parent
-        z: 1002
+        onDropped: drop => {
+            if (!drop.hasUrls)
+                return;
+            const urls = drop.urls.map(u => u.toString());
+            window.openUrls(urls);
+            drop.acceptProposedAction();
+        }
     }
 
     // Passive input monitor: fast motion and presses count as activity,
-    // slow sensor drift does not.
-    Item {
-        anchors.fill: parent
-        z: 1000
+    // slow sensor drift does not. Handlers stay directly on the window content:
+    // a covering item above the controls blocks their hover state.
+    HoverHandler {
+        id: winHover
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        property point anchor: Qt.point(-1000, -1000)
 
-        HoverHandler {
-            id: winHover
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-            property point anchor: Qt.point(-1000, -1000)
+        function distanceFromAnchor() {
+            const dx = point.position.x - anchor.x;
+            const dy = point.position.y - anchor.y;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
 
-            function distanceFromAnchor() {
-                const dx = point.position.x - anchor.x;
-                const dy = point.position.y - anchor.y;
-                return Math.sqrt(dx * dx + dy * dy);
-            }
-
-            onPointChanged: {
-                const velocity = point.velocity;
-                const speed = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y);
-                if (speed > 40 && distanceFromAnchor() > 8) {
-                    controlsLayer.reveal();
-                    anchor = point.position;
-                }
-            }
-
-            // controlsLayer's children coordinates match ours (both fill the
-            // window), so the bar hit-tests are plain rect checks.
-            function overBar() {
-                if (!hovered)
-                    return false;
-                const p = point.position;
-                if (p.x < 12 || p.x > controlsLayer.width - 12)
-                    return false;
-                if (p.y >= 12 && p.y <= 12 + header.height)
-                    return true;
-                return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
+        onPointChanged: {
+            const velocity = point.velocity;
+            const speed = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y);
+            if (speed > 40 && distanceFromAnchor() > 8) {
+                controlsLayer.reveal();
+                anchor = point.position;
             }
         }
 
-        PointHandler {
-            id: winPress
-            onActiveChanged: {
-                if (active) {
-                    controlsLayer.reveal();
-                    return;
-                }
-                stage.forceActiveFocus();
+        // controlsLayer's children coordinates match ours (both fill the
+        // window), so the bar hit-tests are plain rect checks.
+        function overBar() {
+            if (!hovered)
+                return false;
+            const p = point.position;
+            if (p.x < 12 || p.x > controlsLayer.width - 12)
+                return false;
+            if (p.y >= 12 && p.y <= 12 + header.height)
+                return true;
+            return p.y >= controlsLayer.height - 12 - controlsBar.height && p.y <= controlsLayer.height - 12;
+        }
+    }
+
+    PointHandler {
+        id: winPress
+        onActiveChanged: {
+            if (active) {
+                controlsLayer.reveal();
+                return;
             }
+            stage.forceActiveFocus();
         }
     }
 }

@@ -26,10 +26,6 @@ const TopicTrackList = "player.trackList"
 // TopicUI carries window actions ({action: "show"|"hide"|"toggle"}).
 const TopicUI = "ui"
 
-// TopicTray reports tray-icon availability ({active: bool}) so the UI knows
-// whether close-to-tray is possible.
-const TopicTray = "tray"
-
 // TopicSystem broadcasts desktop appearance changes
 // ({available, colorScheme, accentColor}) from the xdg portal watch.
 const TopicSystem = "system"

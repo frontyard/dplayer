@@ -243,6 +243,17 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     loadOption("input-default-bindings", "no");
     loadOption("input-vo-keyboard", "no");
     loadOption("osd-level", "0");
+    // Subtitles are rendered by the app's own overlay from daemon-extracted
+    // cues, never by mpv: sid=no keeps mpv from even decoding them, which
+    // also sidesteps libass bitmap-format cost. Subtitle tracks still appear
+    // in track-list regardless of this selection.
+    loadOption("sid", "no");
+    loadOption("sub-visibility", "no");
+    // Screenshots land in ~/Pictures with a dvideo prefix; mpv writes them
+    // asynchronously after the screenshot command.
+    const QByteArray shotDir = qgetenv("HOME") + "/Pictures";
+    loadOption("screenshot-directory", shotDir.constData());
+    loadOption("screenshot-template", "dvideo-%n");
 
     if (mpv_initialize(m_mpv) < 0) {
         qWarning("MpvItem: mpv_initialize failed");

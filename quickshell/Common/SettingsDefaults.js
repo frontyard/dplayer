@@ -16,13 +16,19 @@ var DEFAULTS = {
 // Density-independent defaults. Must match the JsonAdapter initial values in SettingsData.
 var STATIC = {
     themeMode: "auto",
-    windowTitleBars: true,
+    language: "",
     controlsAutoHide: true,
+    controlsHideDelay: 3,
     volumeStep: 5,
     seekStep: 5,
     rememberVolume: true,
     autoFitWindow: true,
-    closeToTray: true
+    openBehavior: "append",
+    osdEnabled: true,
+    osdPosition: "top",
+    autoShowSubtitles: true,
+    subtitleFontSize: 22,
+    subtitleBottomMargin: 50,
 };
 
 var MOTION_STEP_MS = [250, 375, 500, 750, 1000];

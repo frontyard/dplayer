@@ -1,0 +1,587 @@
+{
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 GiB": {
+    "%1 GiB": "%1 GiB"
+  },
+  "%1 Mb/s": {
+    "%1 Mb/s": "%1 Mb/s"
+  },
+  "%1 MiB": {
+    "%1 MiB": "%1 MiB"
+  },
+  "%1 fps": {
+    "%1 fps": "%1 fps"
+  },
+  "%1 kHz": {
+    "%1 kHz": "%1 kHz"
+  },
+  "%1 kb/s": {
+    "%1 kb/s": "%1 kb/s"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1 — %2": {
+    "%1 — %2": "%1 — %2"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1、%2 件の一致"
+  },
+  "%1, 1 match": {
+    "%1, 1 match": "%1、1 件の一致"
+  },
+  "%1×": {
+    "%1×": "%1×"
+  },
+  "3D layout": {
+    "3D layout": "3Dレイアウト"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "バージョン情報"
+  },
+  "Add to playlist": {
+    "Add to playlist": "プレイリストに追加"
+  },
+  "Album": {
+    "Album": "アルバム"
+  },
+  "Amber": {
+    "Amber": "アンバー"
+  },
+  "Appearance": {
+    "Appearance": "外観"
+  },
+  "Artist": {
+    "Artist": "アーティスト"
+  },
+  "Aspect ratio": {
+    "Aspect ratio": "アスペクト比"
+  },
+  "Aspect ratio: %1": {
+    "Aspect ratio: %1": "アスペクト比: %1"
+  },
+  "Audio": {
+    "Audio": "音声"
+  },
+  "Audio %1": {
+    "Audio %1": "音声 %1"
+  },
+  "Audio track": {
+    "Audio track": "音声トラック"
+  },
+  "Audio: %1": {
+    "Audio: %1": "音声: %1"
+  },
+  "Auto-hide controls": {
+    "Auto-hide controls": "コントロールを自動的に隠す"
+  },
+  "Backend": {
+    "Backend": "バックエンド"
+  },
+  "Bitrate": {
+    "Bitrate": "ビットレート"
+  },
+  "Blue": {
+    "Blue": "青"
+  },
+  "Bottom": {
+    "Bottom": "下"
+  },
+  "Channels": {
+    "Channels": "チャンネル"
+  },
+  "Chapters": {
+    "Chapters": "チャプター"
+  },
+  "Chroma location": {
+    "Chroma location": "クロマ位置"
+  },
+  "Clear playlist": {
+    "Clear playlist": "プレイリストをクリア"
+  },
+  "Close": {
+    "Close": "閉じる"
+  },
+  "Codec": {
+    "Codec": "コーデック"
+  },
+  "Color matrix": {
+    "Color matrix": "色マトリックス"
+  },
+  "Color primaries": {
+    "Color primaries": "カラープライマリ"
+  },
+  "Color range": {
+    "Color range": "カラーレンジ"
+  },
+  "Color scheme the player follows.": {
+    "Color scheme the player follows.": "プレーヤーで使用する配色です。"
+  },
+  "Color transfer": {
+    "Color transfer": "伝達関数"
+  },
+  "Comment": {
+    "Comment": "コメント"
+  },
+  "Connected": {
+    "Connected": "接続済み"
+  },
+  "Controls hide delay": {
+    "Controls hide delay": "コントロールを隠すまでの時間"
+  },
+  "Coral": {
+    "Coral": "コーラル"
+  },
+  "Count": {
+    "Count": "数"
+  },
+  "Crop": {
+    "Crop": "クロップ"
+  },
+  "Current": {
+    "Current": "現在"
+  },
+  "Cyan": {
+    "Cyan": "シアン"
+  },
+  "Dark": {
+    "Dark": "ダーク"
+  },
+  "Date": {
+    "Date": "日付"
+  },
+  "Distance from the bottom edge of the window.": {
+    "Distance from the bottom edge of the window.": "ウィンドウ下端からの距離です。"
+  },
+  "Drop a file or open one with dvideo": {
+    "Drop a file or open one with dvideo": "ファイルをドロップするか、dvideoで開いてください"
+  },
+  "Duration": {
+    "Duration": "再生時間"
+  },
+  "Dux Video": {
+    "Dux Video": "Dux Video"
+  },
+  "Dux Video Settings": {
+    "Dux Video Settings": "Dux Video 設定"
+  },
+  "Empty": {
+    "Empty": "空"
+  },
+  "Encoder": {
+    "Encoder": "エンコーダー"
+  },
+  "Exit fullscreen": {
+    "Exit fullscreen": "全画面を終了"
+  },
+  "Fade out the controls during playback. Move the mouse to bring them back.": {
+    "Fade out the controls during playback. Move the mouse to bring them back.": "再生中はコントロールをフェードアウトします。マウスを動かすと再表示されます。"
+  },
+  "File": {
+    "File": "ファイル"
+  },
+  "Fit the window to the video's aspect ratio when playback starts.": {
+    "Fit the window to the video's aspect ratio when playback starts.": "再生開始時に動画のアスペクト比に合わせてウィンドウを調整します。"
+  },
+  "Fit to video": {
+    "Fit to video": "動画に合わせる"
+  },
+  "Fit window to video": {
+    "Fit window to video": "ウィンドウを動画に合わせる"
+  },
+  "Format": {
+    "Format": "形式"
+  },
+  "Framerate": {
+    "Framerate": "フレームレート"
+  },
+  "Fullscreen": {
+    "Fullscreen": "全画面"
+  },
+  "General": {
+    "General": "一般"
+  },
+  "Genre": {
+    "Genre": "ジャンル"
+  },
+  "GitHub": {
+    "GitHub": "GitHub"
+  },
+  "Green": {
+    "Green": "緑"
+  },
+  "HW decode": {
+    "HW decode": "ハードウェアデコード"
+  },
+  "How long the controls stay visible during playback before fading out.": {
+    "How long the controls stay visible during playback before fading out.": "再生中にコントロールがフェードアウトするまで表示される時間です。"
+  },
+  "Info": {
+    "Info": "情報"
+  },
+  "Interface": {
+    "Interface": "インターフェイス"
+  },
+  "Interface and window": {
+    "Interface and window": "インターフェイスとウィンドウ"
+  },
+  "Language": {
+    "Language": "言語"
+  },
+  "Light": {
+    "Light": "ライト"
+  },
+  "Loop file": {
+    "Loop file": "ファイルをループ再生"
+  },
+  "Loop off": {
+    "Loop off": "ループオフ"
+  },
+  "MIT License": {
+    "MIT License": "MITライセンス"
+  },
+  "Media information": {
+    "Media information": "メディア情報"
+  },
+  "Menu": {
+    "Menu": "メニュー"
+  },
+  "Metadata": {
+    "Metadata": "メタデータ"
+  },
+  "Minimize": {
+    "Minimize": "最小化"
+  },
+  "Monochrome": {
+    "Monochrome": "モノクロ"
+  },
+  "Mute": {
+    "Mute": "ミュート"
+  },
+  "Muted": {
+    "Muted": "ミュート中"
+  },
+  "Name": {
+    "Name": "名前"
+  },
+  "Next in playlist": {
+    "Next in playlist": "プレイリストの次の項目"
+  },
+  "No results": {
+    "No results": "結果なし"
+  },
+  "OSD position": {
+    "OSD position": "OSDの位置"
+  },
+  "Off": {
+    "Off": "オフ"
+  },
+  "Offline": {
+    "Offline": "オフライン"
+  },
+  "On-screen display": {
+    "On-screen display": "オンスクリーンディスプレイ"
+  },
+  "Open Media": {
+    "Open Media": "メディアを開く"
+  },
+  "Open file": {
+    "Open file": "ファイルを開く"
+  },
+  "Opening files while playing": {
+    "Opening files while playing": "再生中にファイルを開いた場合"
+  },
+  "Orange": {
+    "Orange": "オレンジ"
+  },
+  "Original": {
+    "Original": "オリジナル"
+  },
+  "Path": {
+    "Path": "パス"
+  },
+  "Pause": {
+    "Pause": "一時停止"
+  },
+  "Pink": {
+    "Pink": "ピンク"
+  },
+  "Pixel aspect ratio": {
+    "Pixel aspect ratio": "ピクセルアスペクト比"
+  },
+  "Pixel format": {
+    "Pixel format": "ピクセルフォーマット"
+  },
+  "Play": {
+    "Play": "再生"
+  },
+  "Playback": {
+    "Playback": "再生"
+  },
+  "Playback options": {
+    "Playback options": "再生オプション"
+  },
+  "Playlist": {
+    "Playlist": "プレイリスト"
+  },
+  "Playlist (%1)": {
+    "Playlist (%1)": "プレイリスト (%1)"
+  },
+  "Position": {
+    "Position": "再生位置"
+  },
+  "Previous in playlist": {
+    "Previous in playlist": "プレイリストの前の項目"
+  },
+  "Profile": {
+    "Profile": "プロファイル"
+  },
+  "Purple": {
+    "Purple": "紫"
+  },
+  "Red": {
+    "Red": "赤"
+  },
+  "Remember volume": {
+    "Remember volume": "音量を記憶"
+  },
+  "Remove from playlist": {
+    "Remove from playlist": "プレイリストから削除"
+  },
+  "Replace playlist": {
+    "Replace playlist": "プレイリストを置き換え"
+  },
+  "Resize window to video": {
+    "Resize window to video": "ウィンドウを動画に合わせてリサイズ"
+  },
+  "Resolution": {
+    "Resolution": "解像度"
+  },
+  "Restore the last volume when the player starts.": {
+    "Restore the last volume when the player starts.": "プレーヤー起動時に前回の音量を復元します。"
+  },
+  "Rotation": {
+    "Rotation": "回転"
+  },
+  "Sample format": {
+    "Sample format": "サンプル形式"
+  },
+  "Sample rate": {
+    "Sample rate": "サンプリングレート"
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "スクリーンショットを %1 に保存しました"
+  },
+  "Search results": {
+    "Search results": "検索結果"
+  },
+  "Search settings": {
+    "Search settings": "設定を検索"
+  },
+  "Seconds to skip with the left and right arrow keys.": {
+    "Seconds to skip with the left and right arrow keys.": "左右の矢印キーでスキップする秒数です。"
+  },
+  "Seek backward": {
+    "Seek backward": "巻き戻し"
+  },
+  "Seek forward": {
+    "Seek forward": "早送り"
+  },
+  "Seek step": {
+    "Seek step": "シーク幅"
+  },
+  "Select the first subtitle track when a file starts playing.": {
+    "Select the first subtitle track when a file starts playing.": "ファイルの再生開始時に最初の字幕トラックを選択します。"
+  },
+  "Settings": {
+    "Settings": "設定"
+  },
+  "Show brief playback feedback messages over the video.": {
+    "Show brief playback feedback messages over the video.": "動画の上に短い再生ステータスメッセージを表示します。"
+  },
+  "Show subtitles automatically": {
+    "Show subtitles automatically": "字幕を自動的に表示"
+  },
+  "Shuffle": {
+    "Shuffle": "シャッフル"
+  },
+  "Size": {
+    "Size": "サイズ"
+  },
+  "Socket": {
+    "Socket": "ソケット"
+  },
+  "Speed": {
+    "Speed": "速度"
+  },
+  "Speed %1×": {
+    "Speed %1×": "速度 %1×"
+  },
+  "Status": {
+    "Status": "状態"
+  },
+  "Stretch": {
+    "Stretch": "引き伸ばし"
+  },
+  "Subtitle %1": {
+    "Subtitle %1": "字幕 %1"
+  },
+  "Subtitle font size": {
+    "Subtitle font size": "字幕のフォントサイズ"
+  },
+  "Subtitle position": {
+    "Subtitle position": "字幕の位置"
+  },
+  "Subtitles": {
+    "Subtitles": "字幕"
+  },
+  "Subtitles off": {
+    "Subtitles off": "字幕オフ"
+  },
+  "Subtitles unavailable": {
+    "Subtitles unavailable": "字幕を利用できません"
+  },
+  "Subtitles: %1": {
+    "Subtitles: %1": "字幕: %1"
+  },
+  "System": {
+    "System": "システム"
+  },
+  "System default": {
+    "System default": "システムに従う"
+  },
+  "Text size and position": {
+    "Text size and position": "テキストサイズと位置"
+  },
+  "Text size of the subtitle overlay.": {
+    "Text size of the subtitle overlay.": "字幕オーバーレイの文字サイズです。"
+  },
+  "Theme": {
+    "Theme": "テーマ"
+  },
+  "Theme and on-screen display": {
+    "Theme and on-screen display": "テーマとオンスクリーンディスプレイ"
+  },
+  "Title": {
+    "Title": "タイトル"
+  },
+  "Top": {
+    "Top": "上"
+  },
+  "Tracks": {
+    "Tracks": "トラック"
+  },
+  "Unmute": {
+    "Unmute": "ミュート解除"
+  },
+  "Version": {
+    "Version": "バージョン"
+  },
+  "Version and links": {
+    "Version and links": "バージョンとリンク"
+  },
+  "Video": {
+    "Video": "動画"
+  },
+  "Video %1": {
+    "Video %1": "動画 %1"
+  },
+  "Volume %1%": {
+    "Volume %1%": "音量 %1%"
+  },
+  "Volume change per scroll step.": {
+    "Volume change per scroll step.": "スクロール1ステップごとの音量変化です。"
+  },
+  "Volume step": {
+    "Volume step": "音量ステップ"
+  },
+  "Volume, seeking, and opening files": {
+    "Volume, seeking, and opening files": "音量、シーク、ファイルを開く動作"
+  },
+  "What happens when you open new files while something is already playing.": {
+    "What happens when you open new files while something is already playing.": "再生中に新しいファイルを開いた場合の動作です。"
+  },
+  "Where on-screen messages appear.": {
+    "Where on-screen messages appear.": "オンスクリーンメッセージを表示する位置です。"
+  },
+  "Window": {
+    "Window": "ウィンドウ"
+  },
+  "aspect ratio fit size dimensions": {
+    "aspect ratio fit size dimensions": "アスペクト比 フィット サイズ 寸法"
+  },
+  "audio level restore startup": {
+    "audio level restore startup": "音声 レベル 復元 起動"
+  },
+  "audio scroll wheel increment percent": {
+    "audio scroll wheel increment percent": "音声 スクロールホイール 増分 パーセント 音量"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "デーモン 接続済み オフライン ソケット"
+  },
+  "daemon path unix": {
+    "daemon path unix": "デーモン パス unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "デーモン プロトコル"
+  },
+  "daemon release build": {
+    "daemon release build": "デーモン リリース ビルド"
+  },
+  "dark light color scheme mode": {
+    "dark light color scheme mode": "ダーク ライト 配色 モード"
+  },
+  "default": {
+    "default": "デフォルト"
+  },
+  "external": {
+    "external": "外部"
+  },
+  "fade interface overlay buttons mouse": {
+    "fade interface overlay buttons mouse": "フェード インターフェイス オーバーレイ ボタン マウス"
+  },
+  "fade timeout seconds overlay disappear autohide": {
+    "fade timeout seconds overlay disappear autohide": "フェード タイムアウト 秒 オーバーレイ 消える 自動非表示"
+  },
+  "forced": {
+    "forced": "強制"
+  },
+  "hearing impaired": {
+    "hearing impaired": "聴覚障害者向け"
+  },
+  "locale translation interface": {
+    "locale translation interface": "ロケール 翻訳 インターフェイス 言語"
+  },
+  "osd overlay messages volume feedback": {
+    "osd overlay messages volume feedback": "osd オーバーレイ メッセージ 音量 フィードバック"
+  },
+  "osd top bottom overlay placement": {
+    "osd top bottom overlay placement": "osd 上 下 オーバーレイ 配置"
+  },
+  "playlist queue append replace double click file manager": {
+    "playlist queue append replace double click file manager": "プレイリスト キュー 追加 置き換え ダブルクリック ファイルマネージャー"
+  },
+  "skip jump arrow keys seconds rewind forward": {
+    "skip jump arrow keys seconds rewind forward": "スキップ ジャンプ 矢印キー 秒 巻き戻し 早送り"
+  },
+  "source code repository issues": {
+    "source code repository issues": "ソースコード リポジトリ 問題"
+  },
+  "subtitles automatic first track captions enable": {
+    "subtitles automatic first track captions enable": "字幕 自動 最初 トラック 有効"
+  },
+  "subtitles bottom margin vertical offset captions": {
+    "subtitles bottom margin vertical offset captions": "字幕 下 余白 垂直 オフセット"
+  },
+  "subtitles text size captions scale": {
+    "subtitles text size captions scale": "字幕 文字サイズ 拡大"
+  },
+  "visually impaired": {
+    "visually impaired": "視覚障害者向け"
+  }
+}

@@ -12,7 +12,7 @@ license=('MIT' 'LGPL-3.0-only' 'LGPL-2.1-only' 'Apache-2.0' 'OFL-1.1' 'BSD-2-Cla
 # runtime's needs (qt6-svg is a dlopen'd plugin: icons/images won't render
 # without it; libunwind backs the vendored cpptrace crash handler; mesa/
 # libglvnd back the dmabuf wayland rendering path)
-depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv'
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'mpv' 'ffmpeg'
          'libxkbcommon' 'wayland' 'libunwind' 'mesa' 'libglvnd' 'glibc')
 makedepends=('go>=1.21' 'git' 'make' 'gcc' 'pkgconf' 'cmake' 'ninja'
              'cli11' 'spirv-tools' 'qt6-shadertools' 'libdrm'

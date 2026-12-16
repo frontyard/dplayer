@@ -48,7 +48,7 @@ Section: video
 Priority: optional
 Architecture: $ARCH
 Maintainer: Dux Labs <noreply@duxlabs.dev>
-Depends: $DEPS
+Depends: $DEPS, ffmpeg
 Recommends: qt6-svg
 Homepage: https://github.com/frontyard/dvideo
 Description: mpv-based media player with a Quickshell UI

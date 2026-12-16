@@ -1,0 +1,1542 @@
+[
+  {
+    "term": " or ",
+    "translation": "",
+    "context": "separator between alternative keyboard shortcuts in accessibility descriptions",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 (%2)",
+    "translation": "",
+    "context": "track label with title then language code",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 GiB",
+    "translation": "",
+    "context": "file size in gibibytes",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 Mb/s",
+    "translation": "",
+    "context": "bitrate in megabits per second",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 MiB",
+    "translation": "",
+    "context": "file size in mebibytes",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 fps",
+    "translation": "",
+    "context": "video framerate",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 kHz",
+    "translation": "",
+    "context": "audio sample rate",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 kb/s",
+    "translation": "",
+    "context": "bitrate in kilobits per second",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 × %2",
+    "translation": "",
+    "context": "video resolution width then height",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 — %2",
+    "translation": "",
+    "context": "track language then numbered track label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1, %2 matches",
+    "translation": "",
+    "context": "accessible description of a settings page while searching, name then count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1, 1 match",
+    "translation": "",
+    "context": "accessible description of a settings page with one search match, name then count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1×",
+    "translation": "",
+    "context": "playback speed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "3D layout",
+    "translation": "",
+    "context": "media information stereo video layout row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "API",
+    "translation": "",
+    "context": "about page daemon api version column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "About",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Add to playlist",
+    "translation": "",
+    "context": "settings open behavior append option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Album",
+    "translation": "",
+    "context": "media information metadata album row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Amber",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Appearance",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Artist",
+    "translation": "",
+    "context": "media information metadata artist row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Aspect ratio",
+    "translation": "",
+    "context": "media information aspect ratio row | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Aspect ratio: %1",
+    "translation": "",
+    "context": "osd selected aspect ratio mode",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Audio",
+    "translation": "",
+    "context": "media information audio section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Audio %1",
+    "translation": "",
+    "context": "numbered audio track label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Audio track",
+    "translation": "",
+    "context": "controls bar tooltip | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Audio: %1",
+    "translation": "",
+    "context": "osd selected audio track",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Auto-hide controls",
+    "translation": "",
+    "context": "settings autohide row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Backend",
+    "translation": "",
+    "context": "about page daemon section header",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Bitrate",
+    "translation": "",
+    "context": "media information bitrate row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Blue",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Bottom",
+    "translation": "",
+    "context": "settings osd position bottom option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Channels",
+    "translation": "",
+    "context": "media information audio channels row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Chapters",
+    "translation": "",
+    "context": "media information chapters section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Chroma location",
+    "translation": "",
+    "context": "media information chroma location row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Clear playlist",
+    "translation": "",
+    "context": "playlist panel clear button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Clear search or close settings",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close",
+    "translation": "",
+    "context": "media information panel close button tooltip | playlist panel close button tooltip | window close button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Codec",
+    "translation": "",
+    "context": "media information codec row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Color matrix",
+    "translation": "",
+    "context": "media information color matrix row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Color primaries",
+    "translation": "",
+    "context": "media information color primaries row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Color range",
+    "translation": "",
+    "context": "media information color range row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Color scheme the player follows.",
+    "translation": "",
+    "context": "settings theme description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Color transfer",
+    "translation": "",
+    "context": "media information color transfer row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Comment",
+    "translation": "",
+    "context": "media information metadata comment row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Connected",
+    "translation": "",
+    "context": "about page daemon status value",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Controls hide delay",
+    "translation": "",
+    "context": "settings hide delay row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Coral",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Count",
+    "translation": "",
+    "context": "media information chapter count row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Crop",
+    "translation": "",
+    "context": "media information crop size row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Current",
+    "translation": "",
+    "context": "media information current chapter row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Cyan",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Cycle aspect ratio",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Cycle audio track",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Cycle subtitle track",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Dark",
+    "translation": "",
+    "context": "settings theme dark option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Date",
+    "translation": "",
+    "context": "media information metadata date row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Decrease playback speed",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Distance from the bottom edge of the window.",
+    "translation": "",
+    "context": "settings subtitle position description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Drop a file or open one with dvideo",
+    "translation": "",
+    "context": "empty state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Duration",
+    "translation": "",
+    "context": "media information duration row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Dux Video",
+    "translation": "",
+    "context": "application name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Dux Video Settings",
+    "translation": "",
+    "context": "settings window title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Empty",
+    "translation": "",
+    "context": "empty playlist",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Encoder",
+    "translation": "",
+    "context": "media information metadata encoder row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Exit fullscreen",
+    "translation": "",
+    "context": "window fullscreen button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fade out the controls during playback. Move the mouse to bring them back.",
+    "translation": "",
+    "context": "settings autohide description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "File",
+    "translation": "",
+    "context": "media information file section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fit the window to the video's aspect ratio when playback starts.",
+    "translation": "",
+    "context": "settings autofit description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fit to video",
+    "translation": "",
+    "context": "osd after resizing the window to the video",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fit window to video",
+    "translation": "",
+    "context": "window header fit button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Format",
+    "translation": "",
+    "context": "media information container format row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Framerate",
+    "translation": "",
+    "context": "media information framerate row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fullscreen",
+    "translation": "",
+    "context": "keyboard shortcut row title | window fullscreen button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "General",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Genre",
+    "translation": "",
+    "context": "media information metadata genre row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "GitHub",
+    "translation": "",
+    "context": "about page resource button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Green",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "HW decode",
+    "translation": "",
+    "context": "media information hardware decoder row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "How long the controls stay visible during playback before fading out.",
+    "translation": "",
+    "context": "settings hide delay description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Increase playback speed",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Info",
+    "translation": "",
+    "context": "media information panel title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface",
+    "translation": "",
+    "context": "settings interface card title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Interface and window",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Keyboard",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Language",
+    "translation": "",
+    "context": "interface language setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Leave fullscreen or close panels",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Light",
+    "translation": "",
+    "context": "settings theme light option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Loop file",
+    "translation": "",
+    "context": "keyboard shortcut row title | osd loop enabled | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Loop off",
+    "translation": "",
+    "context": "osd loop disabled",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "MIT License",
+    "translation": "",
+    "context": "about page license footer link",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Media information",
+    "translation": "",
+    "context": "controls bar tooltip | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Menu",
+    "translation": "",
+    "context": "settings header button that shows the section list on narrow windows",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Metadata",
+    "translation": "",
+    "context": "media information metadata section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Minimize",
+    "translation": "",
+    "context": "window minimize button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Monochrome",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Move to next section",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Move to previous section",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Mute",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Mute or unmute",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Muted",
+    "translation": "",
+    "context": "osd muted state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Name",
+    "translation": "",
+    "context": "media information file name row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next in playlist",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No results",
+    "translation": "",
+    "context": "search results header when nothing matched",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "OSD position",
+    "translation": "",
+    "context": "settings osd position row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Off",
+    "translation": "",
+    "context": "subtitle track off entry",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Offline",
+    "translation": "",
+    "context": "about page daemon status value",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "On-screen display",
+    "translation": "",
+    "context": "settings osd card title | settings osd row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open Media",
+    "translation": "",
+    "context": "file picker window title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open file",
+    "translation": "",
+    "context": "controls bar tooltip | keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open highlighted section",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opening files while playing",
+    "translation": "",
+    "context": "settings open behavior row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Orange",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Original",
+    "translation": "",
+    "context": "aspect ratio mode option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Path",
+    "translation": "",
+    "context": "media information file path row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pause",
+    "translation": "",
+    "context": "controls bar tooltip | osd playback state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pink",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pixel aspect ratio",
+    "translation": "",
+    "context": "media information pixel aspect ratio row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pixel format",
+    "translation": "",
+    "context": "media information pixel format row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Play",
+    "translation": "",
+    "context": "controls bar tooltip | osd playback state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Play or pause",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Playback",
+    "translation": "",
+    "context": "keyboard shortcuts playback section title | media information playback section | settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Playback options",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Playlist",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Playlist (%1)",
+    "translation": "",
+    "context": "playlist panel title with entry count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Position",
+    "translation": "",
+    "context": "media information playback position row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous in playlist",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Profile",
+    "translation": "",
+    "context": "media information codec profile row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Purple",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Quit",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Red",
+    "translation": "",
+    "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Remember volume",
+    "translation": "",
+    "context": "settings remember volume row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Remove from playlist",
+    "translation": "",
+    "context": "playlist entry remove button tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Replace playlist",
+    "translation": "",
+    "context": "settings open behavior replace option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Resize window to video",
+    "translation": "",
+    "context": "settings autofit row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Resolution",
+    "translation": "",
+    "context": "media information resolution row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Restore the last volume when the player starts.",
+    "translation": "",
+    "context": "settings remember volume description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Rotation",
+    "translation": "",
+    "context": "media information rotation row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Sample format",
+    "translation": "",
+    "context": "media information audio sample format row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Sample rate",
+    "translation": "",
+    "context": "media information sample rate row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Screenshot saved to %1",
+    "translation": "",
+    "context": "osd screenshot result, %1 is the destination folder",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Search results",
+    "translation": "",
+    "context": "settings page header while a search query is typed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Search settings",
+    "translation": "",
+    "context": "placeholder in the settings search field",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seconds to skip with the left and right arrow keys.",
+    "translation": "",
+    "context": "settings seek step description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek backward",
+    "translation": "",
+    "context": "controls bar tooltip | keyboard shortcut row title | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek backward one minute",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek backward one second",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek forward",
+    "translation": "",
+    "context": "controls bar tooltip | keyboard shortcut row title | playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek forward one minute",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek forward one second",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Seek step",
+    "translation": "",
+    "context": "settings seek step row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Select the first subtitle track when a file starts playing.",
+    "translation": "",
+    "context": "settings auto subtitles description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Settings",
+    "translation": "",
+    "context": "keyboard shortcuts settings section title | playback options menu item | settings window header title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Shortcut reference",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show brief playback feedback messages over the video.",
+    "translation": "",
+    "context": "settings osd description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show or hide playlist",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show or hide subtitles",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show subtitles automatically",
+    "translation": "",
+    "context": "settings auto subtitles row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Shuffle",
+    "translation": "",
+    "context": "playback options menu item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Size",
+    "translation": "",
+    "context": "media information file size row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Socket",
+    "translation": "",
+    "context": "about page daemon socket row label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Speed",
+    "translation": "",
+    "context": "media information playback speed row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Speed %1×",
+    "translation": "",
+    "context": "osd playback speed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Status",
+    "translation": "",
+    "context": "about page daemon status column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Step backward one frame",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Step forward one frame",
+    "translation": "",
+    "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Stretch",
+    "translation": "",
+    "context": "aspect ratio mode option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitle %1",
+    "translation": "",
+    "context": "numbered subtitle track label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitle font size",
+    "translation": "",
+    "context": "settings subtitle font size row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitle position",
+    "translation": "",
+    "context": "settings subtitle position row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitles",
+    "translation": "",
+    "context": "controls bar tooltip | playback options menu item | settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitles off",
+    "translation": "",
+    "context": "osd subtitles disabled",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitles unavailable",
+    "translation": "",
+    "context": "osd subtitle extraction failed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Subtitles: %1",
+    "translation": "",
+    "context": "osd selected subtitle track",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "System",
+    "translation": "",
+    "context": "settings theme system option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "System default",
+    "translation": "",
+    "context": "language dropdown option that follows the system language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Text size and position",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Text size of the subtitle overlay.",
+    "translation": "",
+    "context": "settings subtitle font size description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Theme",
+    "translation": "",
+    "context": "settings theme card title | settings theme row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Theme and on-screen display",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Title",
+    "translation": "",
+    "context": "media information metadata title row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Top",
+    "translation": "",
+    "context": "settings osd position top option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Tracks",
+    "translation": "",
+    "context": "keyboard shortcuts tracks section title | media information tracks section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Unmute",
+    "translation": "",
+    "context": "controls bar tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Version",
+    "translation": "",
+    "context": "about page daemon version column label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Version and links",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Video",
+    "translation": "",
+    "context": "media information video section",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Video %1",
+    "translation": "",
+    "context": "numbered video track label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Volume %1%",
+    "translation": "",
+    "context": "osd volume level",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Volume change per scroll step.",
+    "translation": "",
+    "context": "settings volume step description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Volume step",
+    "translation": "",
+    "context": "settings volume step row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Volume, seeking, and opening files",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "What happens when you open new files while something is already playing.",
+    "translation": "",
+    "context": "settings open behavior description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Where on-screen messages appear.",
+    "translation": "",
+    "context": "settings osd position description",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Window",
+    "translation": "",
+    "context": "keyboard shortcuts window section title | settings window card title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "aspect ratio fit size dimensions",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "audio level restore startup",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "audio scroll wheel increment percent",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon connected offline socket",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon path unix",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon protocol",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "daemon release build",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "dark light color scheme mode",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "default",
+    "translation": "",
+    "context": "track flag shown in media information",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "external",
+    "translation": "",
+    "context": "track flag shown in media information",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "fade interface overlay buttons mouse",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "fade timeout seconds overlay disappear autohide",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "forced",
+    "translation": "",
+    "context": "track flag shown in media information",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "hearing impaired",
+    "translation": "",
+    "context": "accessibility track flag shown in media information",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "keyboard shortcut hotkey key binding",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "locale translation interface",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "osd overlay messages volume feedback",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "osd top bottom overlay placement",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "playlist queue append replace double click file manager",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "skip jump arrow keys seconds rewind forward",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "source code repository issues",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "subtitles automatic first track captions enable",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "subtitles bottom margin vertical offset captions",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "subtitles text size captions scale",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "visually impaired",
+    "translation": "",
+    "context": "accessibility track flag shown in media information",
+    "reference": "",
+    "comment": ""
+  }
+]

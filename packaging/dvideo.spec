@@ -21,9 +21,13 @@ BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  qt6-qtshadertools-devel spirv-tools cli11-devel libunwind-devel
 BuildRequires:  libdrm-devel libxkbcommon-devel wayland-devel wayland-protocols-devel
 BuildRequires:  mesa-libgbm-devel mesa-libEGL-devel vulkan-headers
+# Subtitle extraction shells out to the ffmpeg CLI. Use the file dependency:
+# Fedora's ffmpeg-free and RPM Fusion's full ffmpeg both provide it.
+Requires:       /usr/bin/ffmpeg
 # SVG icons/images render only with the qt6-svg plugin (dlopen'd at
 # runtime, so shlibdeps can't see it) — weak dep, safe to drop.
 Recommends:     qt6-qtsvg
+
 
 %description
 Dux Video is a lightweight audio/video player built on libmpv with a
@@ -61,7 +65,6 @@ cp -a %{_builddir}/qtbase-root/usr/lib/dvideo/. %{buildroot}%{_prefix}/lib/dvide
 %{_prefix}/lib/dvideo/
 %{_datadir}/applications/dev.duxlabs.video.desktop
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.video.svg
-%{_datadir}/dvideo/icons/systray.svg
 %{_datadir}/metainfo/dev.duxlabs.video.metainfo.xml
 %{_datadir}/dvideo/niri.kdl
 %{_datadir}/kio/servicemenus/dvideo.desktop

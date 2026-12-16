@@ -40,7 +40,6 @@ Singleton {
     property alias focusRingEnabled: adapter.focusRingEnabled
     property alias focusRingWidth: adapter.focusRingWidth
     property alias focusRingColor: adapter.focusRingColor
-    property alias windowTitleBars: adapter.windowTitleBars
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
     property alias floatingWindowForegroundLayers: adapter.floatingWindowForegroundLayers
     property alias floatingWindowForegroundTransparency: adapter.floatingWindowForegroundTransparency
@@ -48,11 +47,17 @@ Singleton {
     property alias language: adapter.language
 
     property alias controlsAutoHide: adapter.controlsAutoHide
+    property alias controlsHideDelay: adapter.controlsHideDelay
     property alias volumeStep: adapter.volumeStep
     property alias seekStep: adapter.seekStep
     property alias rememberVolume: adapter.rememberVolume
     property alias autoFitWindow: adapter.autoFitWindow
-    property alias closeToTray: adapter.closeToTray
+    property alias openBehavior: adapter.openBehavior
+    property alias osdEnabled: adapter.osdEnabled
+    property alias osdPosition: adapter.osdPosition
+    property alias autoShowSubtitles: adapter.autoShowSubtitles
+    property alias subtitleFontSize: adapter.subtitleFontSize
+    property alias subtitleBottomMargin: adapter.subtitleBottomMargin
     // Playback state, not a user-facing setting: restored once at startup when rememberVolume is on.
     property alias lastVolume: adapter.lastVolume
 
@@ -176,7 +181,6 @@ Singleton {
             property bool focusRingEnabled: true
             property real focusRingWidth: 1.5
             property string focusRingColor: "primary"
-            property bool windowTitleBars: true
             property real floatingWindowTransparency: 1.0
             property bool floatingWindowForegroundLayers: true
             property real floatingWindowForegroundTransparency: 1.0
@@ -184,11 +188,17 @@ Singleton {
             property string language: ""
 
             property bool controlsAutoHide: true
+            property int controlsHideDelay: 3
             property int volumeStep: 5
             property int seekStep: 5
             property bool rememberVolume: true
             property bool autoFitWindow: true
-            property bool closeToTray: true
+            property string openBehavior: "append"
+            property bool osdEnabled: true
+            property string osdPosition: "top"
+            property bool autoShowSubtitles: true
+            property int subtitleFontSize: 22
+            property int subtitleBottomMargin: 50
             property real lastVolume: -1
         }
     }
