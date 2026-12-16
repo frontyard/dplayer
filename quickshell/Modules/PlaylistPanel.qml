@@ -111,18 +111,7 @@ Rectangle {
                     anchors.leftMargin: 14
                     anchors.right: removeBtn.left
                     anchors.verticalCenter: parent.verticalCenter
-                    text: {
-                        const f = entry.modelData.filename || "";
-                        if (f) {
-                            let base = f.split("/").pop();
-                            if (f.indexOf("://") !== -1)
-                                base = base.split("?")[0].split("#")[0];
-                            base = decodeURIComponent(base);
-                            if (base)
-                                return base;
-                        }
-                        return entry.modelData.title || "";
-                    }
+                    text: player.playlistEntryTitle(entry.index)
                     color: entry.index === player.playlistPos ? Theme.surfaceText : Theme.surfaceTextMedium
                     font.pixelSize: Theme.fontSizeSmall
                     elide: Text.ElideMiddle

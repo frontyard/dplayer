@@ -19,6 +19,7 @@ var STATIC = {
     language: "",
     controlsAutoHide: true,
     controlsHideDelay: 3,
+    controlsFadeDurationMs: 200,
     volumeStep: 5,
     seekStep: 5,
     rememberVolume: true,
@@ -26,9 +27,13 @@ var STATIC = {
     openBehavior: "append",
     osdEnabled: true,
     osdPosition: "top",
+    osdSlideDurationMs: 150,
+    osdFadeDurationMs: 250,
+    osdVisibleDurationMs: 1200,
     autoShowSubtitles: true,
     subtitleFontSize: 22,
     subtitleBottomMargin: 50,
+    subtitleSlideDurationMs: 150,
 };
 
 var MOTION_STEP_MS = [250, 375, 500, 750, 1000];

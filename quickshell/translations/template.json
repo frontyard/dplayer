@@ -483,13 +483,6 @@
     "comment": ""
   },
   {
-    "term": "Fit to video",
-    "translation": "",
-    "context": "osd after resizing the window to the video",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Fit window to video",
     "translation": "",
     "context": "window header fit button tooltip",
@@ -626,6 +619,13 @@
     "term": "Loop off",
     "translation": "",
     "context": "osd loop disabled",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Loop playlist",
+    "translation": "",
+    "context": "osd playlist loop enabled",
     "reference": "",
     "comment": ""
   },
@@ -1113,6 +1113,20 @@
     "comment": ""
   },
   {
+    "term": "Shuffle off",
+    "translation": "",
+    "context": "osd shuffle disabled",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Shuffle on",
+    "translation": "",
+    "context": "osd shuffle enabled",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Size",
     "translation": "",
     "context": "media information file size row",
@@ -1158,6 +1172,13 @@
     "term": "Step forward one frame",
     "translation": "",
     "context": "keyboard shortcut row title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Stopped",
+    "translation": "",
+    "context": "osd playback stopped",
     "reference": "",
     "comment": ""
   },

@@ -221,7 +221,7 @@ Rectangle {
                 BarButton {
                     iconName: player.muted ? "volume_off" : (player.volume > 50 ? "volume_up" : "volume_down")
                     tooltipText: player.muted ? I18n.tr("Unmute", "controls bar tooltip") : I18n.tr("Mute", "controls bar tooltip")
-                    onClicked: player.setMuted(!player.muted)
+                    onClicked: player.toggleMuted()
                 }
                 DSlider {
                     id: volumeSlider
@@ -239,7 +239,7 @@ Rectangle {
                     }
 
                     onSliderDragFinished: finalValue => player.setVolume(finalValue)
-                    onSliderValueChanged: v => { if (isDragging) player.setVolume(v); }
+                    onSliderValueChanged: v => { if (isDragging) player.setVolume(v, false); }
 
                     Connections {
                         target: player
@@ -441,7 +441,7 @@ Rectangle {
             checked: player.loopFile === "inf"
             onClicked: {
                 playbackMenu.close();
-                player.setLoop(player.loopFile === "inf" ? "no" : "file");
+                player.toggleLoopFile();
             }
         }
         FileMenuDivider {}

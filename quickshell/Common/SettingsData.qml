@@ -48,6 +48,7 @@ Singleton {
 
     property alias controlsAutoHide: adapter.controlsAutoHide
     property alias controlsHideDelay: adapter.controlsHideDelay
+    property alias controlsFadeDurationMs: adapter.controlsFadeDurationMs
     property alias volumeStep: adapter.volumeStep
     property alias seekStep: adapter.seekStep
     property alias rememberVolume: adapter.rememberVolume
@@ -55,9 +56,13 @@ Singleton {
     property alias openBehavior: adapter.openBehavior
     property alias osdEnabled: adapter.osdEnabled
     property alias osdPosition: adapter.osdPosition
+    property alias osdSlideDurationMs: adapter.osdSlideDurationMs
+    property alias osdFadeDurationMs: adapter.osdFadeDurationMs
+    property alias osdVisibleDurationMs: adapter.osdVisibleDurationMs
     property alias autoShowSubtitles: adapter.autoShowSubtitles
     property alias subtitleFontSize: adapter.subtitleFontSize
     property alias subtitleBottomMargin: adapter.subtitleBottomMargin
+    property alias subtitleSlideDurationMs: adapter.subtitleSlideDurationMs
     // Playback state, not a user-facing setting: restored once at startup when rememberVolume is on.
     property alias lastVolume: adapter.lastVolume
 
@@ -189,6 +194,7 @@ Singleton {
 
             property bool controlsAutoHide: true
             property int controlsHideDelay: 3
+            property int controlsFadeDurationMs: 200
             property int volumeStep: 5
             property int seekStep: 5
             property bool rememberVolume: true
@@ -196,9 +202,13 @@ Singleton {
             property string openBehavior: "append"
             property bool osdEnabled: true
             property string osdPosition: "top"
+            property int osdSlideDurationMs: 150
+            property int osdFadeDurationMs: 250
+            property int osdVisibleDurationMs: 1200
             property bool autoShowSubtitles: true
             property int subtitleFontSize: 22
             property int subtitleBottomMargin: 50
+            property int subtitleSlideDurationMs: 150
             property real lastVolume: -1
         }
     }

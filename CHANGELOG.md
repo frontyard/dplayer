@@ -65,6 +65,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Opening files while playing" setting like other batch opens
 - New "Controls hide delay" setting (1-10 seconds) for how long the
   controls stay visible during playback before fading out
+- Advanced interface timing overrides in `ui-settings.json`:
+  `controlsFadeDurationMs`, `osdSlideDurationMs`, `osdFadeDurationMs`,
+  `osdVisibleDurationMs`, and `subtitleSlideDurationMs`. These are real
+  millisecond values independent of the global motion-duration scale
 - Playlist navigation and control through IPC (`player.next`,
   `player.previous`, `player.playlistPlayIndex`, `player.playlistRemove`,
   `player.playlistMove`, `player.playlistClear`, `player.playlist` query)
@@ -93,6 +97,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   using the keyboard no longer leaves a lingering focus tint that read as a
   phantom "on" state, and space always toggles pause instead of re-clicking
   the last-clicked button
+- Playback actions now show consistent OSD feedback whether triggered by
+  keyboard, controls, menus, IPC, or MPRIS. This covers transport, seeking,
+  volume/mute, speed, looping, shuffle, track/subtitle selection, frame
+  stepping, and playlist navigation; fitting the window to the video no
+  longer shows an OSD
 - Playlist previous/next buttons now use the same tonal circular styling as
   the seek backward/forward buttons, and the transport buttons are evenly
   spaced
@@ -124,6 +133,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Playback OSD values now reflect the action just performed instead of stale
+  pre-action UI state, fixing inverted play/pause and mute feedback
 - `dvideo status -w` and other subscribers now receive the cached playback,
   playlist, and track-list state immediately after subscribing instead of
   waiting for the next player report
@@ -134,7 +145,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   buttons
 - Subtitles now move above a bottom-positioned OSD or the visible bottom
   control panel only when their resting position would overlap it, with a
-  quick transition matching the interface motion settings
+  quick configurable transition
 - The bottom-positioned OSD now clears the visible bottom control panel
   instead of overlapping it
 - Button tooltips now appear correctly: the passive input monitor no longer

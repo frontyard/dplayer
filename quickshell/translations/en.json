@@ -8,7 +8,7 @@
   {
     "term": "%1 (%2)",
     "context": "%1 (%2)",
-    "reference": "Modules/InfoPanel.qml:140, Modules/PlayerWindow.qml:201",
+    "reference": "Modules/InfoPanel.qml:140, Modules/PlayerWindow.qml:299",
     "comment": "track label with title then language code"
   },
   {
@@ -56,7 +56,7 @@
   {
     "term": "%1 — %2",
     "context": "%1 — %2",
-    "reference": "Modules/PlayerWindow.qml:218",
+    "reference": "Modules/PlayerWindow.qml:316",
     "comment": "track language then numbered track label"
   },
   {
@@ -134,7 +134,7 @@
   {
     "term": "Aspect ratio: %1",
     "context": "Aspect ratio: %1",
-    "reference": "Modules/PlayerWindow.qml:995",
+    "reference": "Modules/PlayerWindow.qml:1190",
     "comment": "osd selected aspect ratio mode"
   },
   {
@@ -146,7 +146,7 @@
   {
     "term": "Audio %1",
     "context": "Audio %1",
-    "reference": "Modules/InfoPanel.qml:117, Modules/PlayerWindow.qml:208",
+    "reference": "Modules/InfoPanel.qml:117, Modules/PlayerWindow.qml:306",
     "comment": "numbered audio track label"
   },
   {
@@ -158,7 +158,7 @@
   {
     "term": "Audio: %1",
     "context": "Audio: %1",
-    "reference": "Modules/PlayerWindow.qml:371",
+    "reference": "Modules/PlayerWindow.qml:626",
     "comment": "osd selected audio track"
   },
   {
@@ -356,7 +356,7 @@
   {
     "term": "Drop a file or open one with dvideo",
     "context": "Drop a file or open one with dvideo",
-    "reference": "Modules/PlayerWindow.qml:802",
+    "reference": "Modules/PlayerWindow.qml:998",
     "comment": "empty state"
   },
   {
@@ -380,7 +380,7 @@
   {
     "term": "Empty",
     "context": "Empty",
-    "reference": "Modules/PlaylistPanel.qml:154",
+    "reference": "Modules/PlaylistPanel.qml:143",
     "comment": "empty playlist"
   },
   {
@@ -414,15 +414,9 @@
     "comment": "settings autofit description"
   },
   {
-    "term": "Fit to video",
-    "context": "Fit to video",
-    "reference": "Modules/PlayerWindow.qml:988",
-    "comment": "osd after resizing the window to the video"
-  },
-  {
     "term": "Fit window to video",
     "context": "Fit window to video",
-    "reference": "Modules/PlayerWindow.qml:1148",
+    "reference": "Modules/PlayerWindow.qml:1335",
     "comment": "window header fit button tooltip"
   },
   {
@@ -530,14 +524,20 @@
   {
     "term": "Loop file",
     "context": "Loop file",
-    "reference": "Modules/ControlsBar.qml:440, Modules/PlayerWindow.qml:1037, Modules/SettingsKeyboardPage.qml:72",
+    "reference": "Modules/ControlsBar.qml:440, Modules/PlayerWindow.qml:513, Modules/SettingsKeyboardPage.qml:72",
     "comment": "keyboard shortcut row title | osd loop enabled | playback options menu item"
   },
   {
     "term": "Loop off",
     "context": "Loop off",
-    "reference": "Modules/PlayerWindow.qml:1037",
+    "reference": "Modules/PlayerWindow.qml:519",
     "comment": "osd loop disabled"
+  },
+  {
+    "term": "Loop playlist",
+    "context": "Loop playlist",
+    "reference": "Modules/PlayerWindow.qml:516",
+    "comment": "osd playlist loop enabled"
   },
   {
     "term": "MIT License",
@@ -602,7 +602,7 @@
   {
     "term": "Muted",
     "context": "Muted",
-    "reference": "Modules/PlayerWindow.qml:1030",
+    "reference": "Modules/PlayerWindow.qml:474",
     "comment": "osd muted state"
   },
   {
@@ -632,7 +632,7 @@
   {
     "term": "Off",
     "context": "Off",
-    "reference": "Modules/PlayerWindow.qml:273",
+    "reference": "Modules/PlayerWindow.qml:371",
     "comment": "subtitle track off entry"
   },
   {
@@ -680,7 +680,7 @@
   {
     "term": "Original",
     "context": "Original",
-    "reference": "Modules/PlayerWindow.qml:939",
+    "reference": "Modules/PlayerWindow.qml:1135",
     "comment": "aspect ratio mode option"
   },
   {
@@ -692,7 +692,7 @@
   {
     "term": "Pause",
     "context": "Pause",
-    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:1012",
+    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:248",
     "comment": "controls bar tooltip | osd playback state"
   },
   {
@@ -716,7 +716,7 @@
   {
     "term": "Play",
     "context": "Play",
-    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:1012",
+    "reference": "Modules/ControlsBar.qml:312, Modules/PlayerWindow.qml:248",
     "comment": "controls bar tooltip | osd playback state"
   },
   {
@@ -794,7 +794,7 @@
   {
     "term": "Remove from playlist",
     "context": "Remove from playlist",
-    "reference": "Modules/PlaylistPanel.qml:135",
+    "reference": "Modules/PlaylistPanel.qml:124",
     "comment": "playlist entry remove button tooltip"
   },
   {
@@ -842,7 +842,7 @@
   {
     "term": "Screenshot saved to %1",
     "context": "Screenshot saved to %1",
-    "reference": "Modules/PlayerWindow.qml:461",
+    "reference": "Modules/PlayerWindow.qml:637",
     "comment": "osd screenshot result, %1 is the destination folder"
   },
   {
@@ -954,6 +954,18 @@
     "comment": "playback options menu item"
   },
   {
+    "term": "Shuffle off",
+    "context": "Shuffle off",
+    "reference": "Modules/PlayerWindow.qml:687",
+    "comment": "osd shuffle disabled"
+  },
+  {
+    "term": "Shuffle on",
+    "context": "Shuffle on",
+    "reference": "Modules/PlayerWindow.qml:687",
+    "comment": "osd shuffle enabled"
+  },
+  {
     "term": "Size",
     "context": "Size",
     "reference": "Modules/InfoPanel.qml:265",
@@ -974,7 +986,7 @@
   {
     "term": "Speed %1×",
     "context": "Speed %1×",
-    "reference": "Modules/PlayerWindow.qml:1065, Modules/PlayerWindow.qml:1069",
+    "reference": "Modules/PlayerWindow.qml:503",
     "comment": "osd playback speed"
   },
   {
@@ -996,15 +1008,21 @@
     "comment": "keyboard shortcut row title"
   },
   {
+    "term": "Stopped",
+    "context": "Stopped",
+    "reference": "Modules/PlayerWindow.qml:431",
+    "comment": "osd playback stopped"
+  },
+  {
     "term": "Stretch",
     "context": "Stretch",
-    "reference": "Modules/PlayerWindow.qml:941",
+    "reference": "Modules/PlayerWindow.qml:1137",
     "comment": "aspect ratio mode option"
   },
   {
     "term": "Subtitle %1",
     "context": "Subtitle %1",
-    "reference": "Modules/InfoPanel.qml:119, Modules/PlayerWindow.qml:211",
+    "reference": "Modules/InfoPanel.qml:119, Modules/PlayerWindow.qml:309",
     "comment": "numbered subtitle track label"
   },
   {
@@ -1028,19 +1046,19 @@
   {
     "term": "Subtitles off",
     "context": "Subtitles off",
-    "reference": "Modules/PlayerWindow.qml:435",
+    "reference": "Modules/PlayerWindow.qml:253",
     "comment": "osd subtitles disabled"
   },
   {
     "term": "Subtitles unavailable",
     "context": "Subtitles unavailable",
-    "reference": "Modules/PlayerWindow.qml:405, Modules/PlayerWindow.qml:417",
+    "reference": "Modules/PlayerWindow.qml:576, Modules/PlayerWindow.qml:588",
     "comment": "osd subtitle extraction failed"
   },
   {
     "term": "Subtitles: %1",
     "context": "Subtitles: %1",
-    "reference": "Modules/PlayerWindow.qml:435",
+    "reference": "Modules/PlayerWindow.qml:258",
     "comment": "osd selected subtitle track"
   },
   {
@@ -1124,13 +1142,13 @@
   {
     "term": "Video %1",
     "context": "Video %1",
-    "reference": "Modules/InfoPanel.qml:121, Modules/PlayerWindow.qml:214",
+    "reference": "Modules/InfoPanel.qml:121, Modules/PlayerWindow.qml:312",
     "comment": "numbered video track label"
   },
   {
     "term": "Volume %1%",
     "context": "Volume %1%",
-    "reference": "Modules/PlayerWindow.qml:1030, Modules/PlayerWindow.qml:1087",
+    "reference": "Modules/PlayerWindow.qml:244",
     "comment": "osd volume level"
   },
   {

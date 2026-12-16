@@ -57,7 +57,7 @@ FloatingWindow {
         if (!SettingsData.controlsAutoHide)
             controlsLayer.reveal();
         if (SettingsData.rememberVolume && SettingsData.lastVolume >= 0)
-            player.setVolume(SettingsData.lastVolume);
+            player.setVolume(SettingsData.lastVolume, false);
         if (DuxVideoService.connected)
             reportNow(true);
     }
@@ -110,6 +110,12 @@ FloatingWindow {
     function showOsd(text) {
         osdText = text;
         osdTimer.restart();
+    }
+
+    function configuredMotionMs(durationMs) {
+        if (Theme.reduceMotion)
+            return 0;
+        return Math.max(0, Math.round(durationMs));
     }
 
     function fmtTime(seconds) {
@@ -192,6 +198,104 @@ FloatingWindow {
         property int subtitleTrackCount: 0
         property int _lastSubTrack: -1
         property bool _autoSubtitlePending: false
+
+        // Observed properties reach QML later, so feedback reads mpv directly or uses the requested target.
+        function mpvNumber(name, fallback) {
+            const value = mpv.getMpvProperty(name);
+            return typeof value === "number" && isFinite(value) ? value : fallback;
+        }
+
+        function mpvText(name) {
+            const value = mpv.getMpvProperty(name);
+            return value === undefined || value === null ? "" : value.toString();
+        }
+
+        function feedbackEnabled(feedback) {
+            return feedback !== false;
+        }
+
+        function playbackActive() {
+            const idle = mpv.getMpvProperty("idle-active");
+            return typeof idle === "boolean" ? !idle : !idleActive;
+        }
+
+        function showPositionOsd(pos, total) {
+            if (typeof pos !== "number" || !isFinite(pos))
+                pos = mpvNumber("time-pos", position);
+            if (typeof total !== "number" || !isFinite(total))
+                total = mpvNumber("duration", duration);
+            window.showOsd(window.fmtTime(pos) + " / " + window.fmtTime(total));
+        }
+
+        function clampedSeekTarget(value, total) {
+            if (!isFinite(value) || value < 0)
+                return 0;
+            if (isFinite(total) && total > 0 && value > total)
+                return total;
+            return value;
+        }
+
+        function frameStepTarget(direction) {
+            const total = mpvNumber("duration", duration);
+            let fps = mpvNumber("estimated-vf-fps", 0);
+            if (fps <= 0)
+                fps = mpvNumber("container-fps", 0);
+            const frameDuration = fps > 0 ? 1 / fps : 0;
+            return clampedSeekTarget(mpvNumber("time-pos", position) + direction * frameDuration, total);
+        }
+
+        function showVolumeOsd(level) {
+            if (typeof level !== "number" || !isFinite(level))
+                level = mpvNumber("ao-volume", volume);
+            window.showOsd(I18n.tr("Volume %1%", "osd volume level").arg(Math.round(level)));
+        }
+
+        function showPauseOsd(paused) {
+            window.showOsd(paused ? I18n.tr("Pause", "osd playback state") : I18n.tr("Play", "osd playback state"));
+        }
+
+        function showSubtitleOsd(id) {
+            if (id < 0) {
+                window.showOsd(I18n.tr("Subtitles off", "osd subtitles disabled"));
+                return;
+            }
+            const title = trackTitle("sub", id);
+            if (title !== "")
+                window.showOsd(I18n.tr("Subtitles: %1", "osd selected subtitle track").arg(title));
+        }
+
+        function decodeFileComponent(component) {
+            try {
+                return decodeURIComponent(component);
+            } catch (e) {
+                return component;
+            }
+        }
+
+        function playlistEntryTitle(index) {
+            if (index < 0 || index >= playlist.length)
+                return "";
+            const entry = playlist[index];
+            if (!entry)
+                return "";
+            const filename = entry.filename || "";
+            if (filename !== "") {
+                let base = filename.split("/").pop();
+                if (filename.indexOf("://") !== -1) {
+                    base = base.split("?")[0].split("#")[0];
+                    base = decodeFileComponent(base);
+                }
+                if (base !== "")
+                    return base;
+            }
+            return entry.title || "";
+        }
+
+        function showPlaylistEntryOsd(index) {
+            const title = playlistEntryTitle(index);
+            if (title !== "")
+                window.showOsd(title);
+        }
 
         // mpv track entries carry title and lang (ISO 639 code) natively.
         function trackLabel(track, type, ordinal) {
@@ -297,9 +401,13 @@ FloatingWindow {
             updateSubCues();
         }
 
-        function chooseSubtitle(id) {
+        function chooseSubtitle(id, feedback) {
+            if (id < -1 || id >= subtitleTrackCount)
+                return;
             _autoSubtitlePending = false;
             applySubtitle(id);
+            if (feedbackEnabled(feedback))
+                showSubtitleOsd(id);
         }
 
         function autoSelectSubtitle() {
@@ -315,60 +423,129 @@ FloatingWindow {
             mpv.open(url);
         }
 
-        function togglePause() {
+        function togglePause(feedback) {
             mpv.togglePause();
+            const paused = mpv.getMpvProperty("pause") === true;
+            if (feedbackEnabled(feedback))
+                showPauseOsd(paused);
+            return paused;
         }
 
-        function stop() {
+        function stop(feedback) {
             mpv.stop();
+            if (feedbackEnabled(feedback))
+                window.showOsd(I18n.tr("Stopped", "osd playback stopped"));
         }
 
-        function seekRelative(seconds) {
+        function seekRelative(seconds, feedback) {
+            const total = mpvNumber("duration", duration);
+            const target = clampedSeekTarget(mpvNumber("time-pos", position) + seconds, total);
             mpv.seekRelative(seconds);
+            if (feedbackEnabled(feedback) && playbackActive())
+                showPositionOsd(target, total);
         }
 
-        function seekAbsolute(seconds) {
+        function seekAbsolute(seconds, feedback) {
+            const total = mpvNumber("duration", duration);
+            const target = clampedSeekTarget(seconds < 0 ? total + seconds : seconds, total);
             mpv.seekAbsolute(seconds);
+            if (feedbackEnabled(feedback) && playbackActive())
+                showPositionOsd(target, total);
         }
 
-        function seekPercent(percent) {
+        function seekPercent(percent, feedback) {
+            const total = mpvNumber("duration", duration);
+            const target = clampedSeekTarget(total * percent / 100, total);
             mpv.seekPercent(percent);
+            if (feedbackEnabled(feedback) && playbackActive())
+                showPositionOsd(target, total);
         }
 
-        function setVolume(volume) {
-            mpv.setVolume(Math.max(0, Math.min(100, volume)));
+        function currentVolume() {
+            return mpvNumber("ao-volume", volume);
         }
 
-        function setMuted(muted) {
+        function setVolume(volume, feedback) {
+            const clamped = Math.max(0, Math.min(100, volume));
+            mpv.setVolume(clamped);
+            if (feedbackEnabled(feedback))
+                showVolumeOsd(clamped);
+        }
+
+        function setMuted(muted, feedback) {
             mpv.setMuted(muted);
+            const actual = mpv.getMpvProperty("mute") === true;
+            if (feedbackEnabled(feedback)) {
+                if (actual)
+                    window.showOsd(I18n.tr("Muted", "osd muted state"));
+                else
+                    showVolumeOsd();
+            }
+            return actual;
         }
 
-        function setPaused(paused) {
+        function toggleMuted(feedback) {
+            const muted = mpv.getMpvProperty("mute") === true;
+            return setMuted(!muted, feedback);
+        }
+
+        function setPaused(paused, feedback) {
             mpv.setPaused(paused);
+            const actual = mpv.getMpvProperty("pause") === true;
+            if (feedbackEnabled(feedback))
+                showPauseOsd(actual);
+            return actual;
         }
 
-        function setSpeed(speed) {
+        function currentSpeed() {
+            return mpvNumber("speed", speed);
+        }
+
+        function setSpeed(speed, feedback) {
             mpv.setSpeed(speed);
+            if (!feedbackEnabled(feedback))
+                return;
+            const actual = mpvNumber("speed", speed);
+            window.showOsd(I18n.tr("Speed %1×", "osd playback speed").arg(actual.toFixed(2)));
         }
 
-        function setLoop(mode) {
-            mpv.setLoop(mode);
+        function setLoop(mode, feedback) {
+            const normalized = mode === "file" || mode === "playlist" ? mode : "no";
+            mpv.setLoop(normalized);
+            if (!feedbackEnabled(feedback))
+                return;
+            switch (normalized) {
+            case "file":
+                window.showOsd(I18n.tr("Loop file", "osd loop enabled"));
+                break;
+            case "playlist":
+                window.showOsd(I18n.tr("Loop playlist", "osd playlist loop enabled"));
+                break;
+            default:
+                window.showOsd(I18n.tr("Loop off", "osd loop disabled"));
+                break;
+            }
         }
 
-        function cycleAudio() {
+        function toggleLoopFile(feedback) {
+            const looping = mpvText("loop-file") === "inf";
+            setLoop(looping ? "no" : "file", feedback);
+        }
+
+        function cycleAudio(feedback) {
             const entries = audioTrackEntries;
             if (entries.length < 1)
                 return;
+            const currentId = mpvNumber("aid", audioId);
             let current = 0;
             for (let i = 0; i < entries.length; i++) {
-                if (entries[i].id === audioId) {
+                if (entries[i].id === currentId) {
                     current = i;
                     break;
                 }
             }
             const next = entries[(current + 1) % entries.length].id;
-            mpv.setAudioId(next);
-            window.showOsd(I18n.tr("Audio: %1", "osd selected audio track").arg(trackTitle("audio", next)));
+            setAudioId(next, feedback);
         }
 
         function fileSystemPath(path) {
@@ -432,7 +609,6 @@ FloatingWindow {
             if (next >= n)
                 next = -1;
             chooseSubtitle(next);
-            window.showOsd(next < 0 ? I18n.tr("Subtitles off", "osd subtitles disabled") : I18n.tr("Subtitles: %1", "osd selected subtitle track").arg(trackTitle("sub", next)));
         }
 
         function cycleSubVisibility() {
@@ -446,12 +622,18 @@ FloatingWindow {
             chooseSubtitle(next);
         }
 
-        function setAudioId(id) {
+        function setAudioId(id, feedback) {
             mpv.setAudioId(id);
+            if (!feedbackEnabled(feedback))
+                return;
+            const actual = mpvNumber("aid", id);
+            const title = trackTitle("audio", actual);
+            if (title !== "")
+                window.showOsd(I18n.tr("Audio: %1", "osd selected audio track").arg(title));
         }
 
-        function setSubtitleId(id) {
-            chooseSubtitle(id);
+        function setSubtitleId(id, feedback) {
+            chooseSubtitle(id, feedback);
         }
 
         // mpv writes the screenshot itself; there is no completion feedback
@@ -469,16 +651,28 @@ FloatingWindow {
             mpv.openAppend(url);
         }
 
-        function playlistNext() {
+        function playlistNext(feedback) {
+            const before = mpvNumber("playlist-pos", playlistPos);
             mpv.playlistNext();
+            const after = mpvNumber("playlist-pos", before);
+            if (feedbackEnabled(feedback) && after !== before)
+                showPlaylistEntryOsd(after);
         }
 
-        function playlistPrev() {
+        function playlistPrev(feedback) {
+            const before = mpvNumber("playlist-pos", playlistPos);
             mpv.playlistPrev();
+            const after = mpvNumber("playlist-pos", before);
+            if (feedbackEnabled(feedback) && after !== before)
+                showPlaylistEntryOsd(after);
         }
 
-        function playlistPlayIndex(index) {
+        function playlistPlayIndex(index, feedback) {
+            const before = mpvNumber("playlist-pos", playlistPos);
             mpv.playlistPlayIndex(index);
+            const after = mpvNumber("playlist-pos", before);
+            if (feedbackEnabled(feedback) && after !== before)
+                showPlaylistEntryOsd(after);
         }
 
         function playlistRemove(index) {
@@ -493,16 +687,24 @@ FloatingWindow {
             mpv.playlistMove(from, to);
         }
 
-        function setShuffle(value) {
+        function setShuffle(value, feedback) {
             mpv.setShuffle(value);
+            if (feedbackEnabled(feedback))
+                window.showOsd(value ? I18n.tr("Shuffle on", "osd shuffle enabled") : I18n.tr("Shuffle off", "osd shuffle disabled"));
         }
 
-        function frameStep() {
+        function frameStep(feedback) {
+            const target = frameStepTarget(1);
             mpv.frameStep();
+            if (feedbackEnabled(feedback) && hasVideo)
+                showPositionOsd(target, mpvNumber("duration", duration));
         }
 
-        function frameBackStep() {
+        function frameBackStep(feedback) {
+            const target = frameStepTarget(-1);
             mpv.frameBackStep();
+            if (feedbackEnabled(feedback) && hasVideo)
+                showPositionOsd(target, mpvNumber("duration", duration));
         }
 
         function resizeWindow(w, h) {
@@ -633,7 +835,7 @@ FloatingWindow {
             // mpv serializes commands, so the index jump lands after the
             // appends; when idle, append-play starts playback on its own.
             if (!player.idleActive)
-                player.playlistPlayIndex(insertAt);
+                player.playlistPlayIndex(insertAt, false);
             return;
         }
         player.open(urls[0]);
@@ -844,7 +1046,7 @@ FloatingWindow {
             Behavior on anchors.bottomMargin {
                 enabled: osd.opacity > 0
                 NumberAnimation {
-                    duration: Theme.motionMs(150)
+                    duration: window.configuredMotionMs(SettingsData.osdSlideDurationMs)
                 }
             }
 
@@ -857,13 +1059,13 @@ FloatingWindow {
             }
 
             Behavior on opacity {
-                NumberAnimation { duration: 250 }
+                NumberAnimation { duration: window.configuredMotionMs(SettingsData.osdFadeDurationMs) }
             }
         }
 
         Timer {
             id: osdTimer
-            interval: 1200
+            interval: Math.max(1, Math.round(SettingsData.osdVisibleDurationMs))
         }
 
         // Subtitle overlay: app-rendered from daemon-extracted cues; mpv is
@@ -897,7 +1099,7 @@ FloatingWindow {
             Behavior on anchors.bottomMargin {
                 enabled: subOverlay.visible
                 NumberAnimation {
-                    duration: Theme.motionMs(150)
+                    duration: window.configuredMotionMs(SettingsData.subtitleSlideDurationMs)
                 }
             }
 
@@ -985,7 +1187,6 @@ FloatingWindow {
         window.implicitWidth = w;
         window.implicitHeight = h;
         player.resizeWindow(w, h);
-        showOsd(I18n.tr("Fit to video", "osd after resizing the window to the video"));
     }
 
     function cycleAspect() {
@@ -1009,15 +1210,12 @@ FloatingWindow {
         case Qt.Key_Space:
         case Qt.Key_K:
             player.togglePause();
-            showOsd(player.paused ? I18n.tr("Pause", "osd playback state") : I18n.tr("Play", "osd playback state"));
             break;
         case Qt.Key_Left:
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? -1 : -SettingsData.seekStep);
-            showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Right:
             player.seekRelative(event.modifiers & Qt.ShiftModifier ? 1 : SettingsData.seekStep);
-            showOsd(fmtTime(player.position) + " / " + fmtTime(player.duration));
             break;
         case Qt.Key_Down:
             player.seekRelative(-60);
@@ -1026,15 +1224,13 @@ FloatingWindow {
             player.seekRelative(60);
             break;
         case Qt.Key_M:
-            player.setMuted(!player.muted);
-            showOsd(player.muted ? I18n.tr("Muted", "osd muted state") : I18n.tr("Volume %1%", "osd volume level").arg(Math.round(player.volume)));
+            player.toggleMuted();
             break;
         case Qt.Key_F:
             toggleFullscreen();
             break;
         case Qt.Key_L:
-            player.setLoop(player.loopFile === "inf" ? "no" : "file");
-            showOsd(player.loopFile === "inf" ? I18n.tr("Loop off", "osd loop disabled") : I18n.tr("Loop file", "osd loop enabled"));
+            player.toggleLoopFile();
             break;
         case Qt.Key_O:
             openDialog.open();
@@ -1061,12 +1257,10 @@ FloatingWindow {
             player.cycleSubVisibility();
             break;
         case Qt.Key_BracketLeft:
-            player.setSpeed(Math.max(0.25, player.speed / 1.1));
-            showOsd(I18n.tr("Speed %1×", "osd playback speed").arg(player.speed.toFixed(2)));
+            player.setSpeed(Math.max(0.25, player.currentSpeed() / 1.1));
             break;
         case Qt.Key_BracketRight:
-            player.setSpeed(Math.min(8, player.speed * 1.1));
-            showOsd(I18n.tr("Speed %1×", "osd playback speed").arg(player.speed.toFixed(2)));
+            player.setSpeed(Math.min(8, player.currentSpeed() * 1.1));
             break;
         case Qt.Key_Q:
             Qt.quit();
@@ -1083,8 +1277,7 @@ FloatingWindow {
     WheelHandler {
         onWheel: event => {
             const delta = event.angleDelta.y > 0 ? SettingsData.volumeStep : -SettingsData.volumeStep;
-            player.setVolume(Math.max(0, Math.min(100, player.volume + delta)));
-            window.showOsd(I18n.tr("Volume %1%", "osd volume level").arg(Math.round(player.volume)));
+            player.setVolume(Math.max(0, Math.min(100, player.currentVolume() + delta)));
         }
     }
 
@@ -1122,7 +1315,7 @@ FloatingWindow {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: Theme.motionMs(200)
+                duration: window.configuredMotionMs(SettingsData.controlsFadeDurationMs)
             }
         }
 
