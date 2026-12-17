@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the UI exits before connecting, the CLI prints the captured QML error and
   the path to the bounded `ui-crash.log` report; a startup timeout is also
   recorded there instead of disappearing with the daemon's stderr
+- Files opened in "Add to playlist" mode no longer interrupt the current
+  playback; they are queued behind it as the setting describes. They still
+  start automatically when the player is idle
 
 ## [0.7.0] - 2026-12-16
 

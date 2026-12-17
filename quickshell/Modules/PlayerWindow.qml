@@ -820,22 +820,16 @@ FloatingWindow {
     }
 
     // Queue mode (explicit append, or the openBehavior setting while
-    // something is playing): new urls join the playlist and playback jumps
-    // to the first of them, so the file the user just opened always plays
-    // but the existing queue survives. Replace mode: first url replaces
-    // the playlist, the rest append after it.
+    // something is playing): append-play leaves the current file alone and
+    // starts the first appended file only when the player is idle.
+    // Replace mode: first url replaces the playlist, the rest append after it.
     function openUrls(urls, append) {
         if (urls.length === 0)
             return;
         const queueMode = append || (SettingsData.openBehavior === "append" && !player.idleActive);
         if (queueMode) {
-            const insertAt = player.playlistCount;
             for (const u of urls)
                 player.openAppend(u);
-            // mpv serializes commands, so the index jump lands after the
-            // appends; when idle, append-play starts playback on its own.
-            if (!player.idleActive)
-                player.playlistPlayIndex(insertAt, false);
             return;
         }
         player.open(urls[0]);
