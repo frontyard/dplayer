@@ -1,6 +1,7 @@
 package ipc
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
 	"net"
@@ -247,5 +248,76 @@ func TestSubsCuesUsesExternalPath(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("timed out waiting for subs.cues response")
+	}
+}
+
+func routeRoundTrip(t *testing.T, deps *Deps, method string) map[string]any {
+	t.Helper()
+	client, serverConn := net.Pipe()
+	defer client.Close()
+	defer serverConn.Close()
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		route(context.Background(), dankipc.NewConnWriter(serverConn), Request{ID: 1, Method: method}, deps)
+	}()
+
+	_ = client.SetReadDeadline(time.Now().Add(2 * time.Second))
+	line, err := bufio.NewReader(client).ReadBytes('\n')
+	if err != nil {
+		t.Fatalf("read %s response: %v", method, err)
+	}
+	<-done
+
+	var resp map[string]any
+	if err := json.Unmarshal(line, &resp); err != nil {
+		t.Fatalf("decode %s response: %v", method, err)
+	}
+	return resp
+}
+
+func TestUIReadyRequiresStartedShellAndSubscriptions(t *testing.T) {
+	deps := &Deps{Store: state.New(), Bus: dankipc.NewEventBus()}
+
+	readyResult := func() bool {
+		t.Helper()
+		resp := routeRoundTrip(t, deps, "ui.ready")
+		if errText, ok := resp["error"].(string); ok {
+			t.Fatalf("ui.ready error: %s", errText)
+		}
+		result, ok := resp["result"].(map[string]any)
+		if !ok {
+			t.Fatalf("ui.ready missing result: %v", resp)
+		}
+		ready, _ := result["ready"].(bool)
+		return ready
+	}
+
+	if readyResult() {
+		t.Fatal("ui.ready is true before the shell subscribes")
+	}
+
+	subClient, subServer := net.Pipe()
+	defer subClient.Close()
+	defer subServer.Close()
+	subscriber := deps.Bus.NewSubscriber(context.Background(), dankipc.NewConnWriter(subServer))
+	defer subscriber.Close()
+
+	subscriber.Subscribe(TopicCmd)
+	if readyResult() {
+		t.Fatal("ui.ready is true with only the command subscription")
+	}
+	subscriber.Subscribe(TopicUI)
+	if readyResult() {
+		t.Fatal("ui.ready is true before the shell startup notification")
+	}
+
+	resp := routeRoundTrip(t, deps, "ui.started")
+	if errText, ok := resp["error"].(string); ok {
+		t.Fatalf("ui.started error: %s", errText)
+	}
+	if !readyResult() {
+		t.Fatal("ui.ready is false after startup notification and subscriptions")
 	}
 }

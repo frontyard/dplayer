@@ -11,10 +11,12 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/duxlabs-dev/dux-go/ipc"
+	"github.com/frontyard/dvideo/core/internal/uistartup"
 )
 
 const ipcHelp = `
@@ -57,6 +59,8 @@ Tracks and subtitles:
 
 Window, state, and meta:
   ui.show, ui.hide, ui.toggle
+  ui.started                internal shell startup notification
+  ui.ready                  internal startup readiness probe
   app.quit
   player.status             compact playback/window snapshot
   player.trackList          cached audio/subtitle/video tracks
@@ -106,11 +110,14 @@ Examples:
 ` + ipcHelp,
 	Args:                  cobra.ArbitraryArgs,
 	DisableFlagsInUseLine: true,
-	RunE: func(_ *cobra.Command, args []string) error {
+	RunE: func(cmd *cobra.Command, args []string) error {
+		var err error
 		if len(args) == 0 {
-			return callOrLaunch("ui.show", nil)
+			err = callOrLaunch("ui.show", nil)
+		} else {
+			err = callOrLaunch("player.open", map[string]any{"urls": expandArgs(args)})
 		}
-		return callOrLaunch("player.open", map[string]any{"urls": expandArgs(args)})
+		return silenceRuntimeError(cmd, err)
 	},
 }
 
@@ -120,7 +127,8 @@ var openCmd = &cobra.Command{
 	Args:  cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		append, _ := cmd.Flags().GetBool("append")
-		return callOrLaunch("player.open", map[string]any{"urls": expandArgs(args), "append": append})
+		err := callOrLaunch("player.open", map[string]any{"urls": expandArgs(args), "append": append})
+		return silenceRuntimeError(cmd, err)
 	},
 }
 
@@ -208,6 +216,20 @@ func init() {
 	rootCmd.AddCommand(shellApp.Commands()...)
 }
 
+const (
+	uiReadyTimeout = 15 * time.Second
+	uiReadyPoll    = 200 * time.Millisecond
+)
+
+func silenceRuntimeError(cmd *cobra.Command, err error) error {
+	if err == nil {
+		return nil
+	}
+	cmd.SilenceUsage = true
+	cmd.SilenceErrors = true
+	return err
+}
+
 // callOrLaunch resolves the UI config before CallOrLaunch so a cold start
 // with unresolvable config (dev build without -c/DVIDEO_SHELL_DIR) fails
 // here with the real error — the spawned daemon-child would otherwise exit
@@ -216,7 +238,104 @@ func callOrLaunch(method string, params map[string]any) error {
 	if err := shellApp.ResolveConfig(nil, nil); err != nil {
 		return err
 	}
-	return shellApp.CallOrLaunch(method, params)
+	startedAt := time.Now()
+	if err := shellApp.CallOrLaunch(method, params); err != nil {
+		return withStartupReport(err, startedAt)
+	}
+	return waitForUIReady(startedAt)
+}
+
+func waitForUIReady(since time.Time) error {
+	deadline := time.Now().Add(uiReadyTimeout)
+	for {
+		if report, ok := freshStartupReport(since); ok {
+			return errors.New(startupReportMessage(report))
+		}
+		ready, err := queryUIReady()
+		switch {
+		case err == nil && ready:
+			return nil
+		case time.Now().After(deadline):
+			return errors.New("timed out waiting for dvideo UI to start; run `dvideo run` in the foreground for live UI output")
+		default:
+			time.Sleep(uiReadyPoll)
+		}
+	}
+}
+
+func queryUIReady() (bool, error) {
+	socketPath, err := ipc.FindRunningSocketAny("dvideo")
+	if err != nil {
+		return false, err
+	}
+	conn, err := net.DialTimeout("unix", socketPath, 500*time.Millisecond)
+	if err != nil {
+		return false, err
+	}
+	defer conn.Close()
+	if err := conn.SetDeadline(time.Now().Add(time.Second)); err != nil {
+		return false, err
+	}
+
+	r := bufio.NewReader(conn)
+	if _, err := r.ReadBytes('\n'); err != nil {
+		return false, err
+	}
+	req, err := json.Marshal(ipc.Request{ID: 1, Method: "ui.ready"})
+	if err != nil {
+		return false, err
+	}
+	if _, err := conn.Write(append(req, '\n')); err != nil {
+		return false, err
+	}
+	line, err := r.ReadBytes('\n')
+	if err != nil {
+		return false, err
+	}
+
+	var resp ipc.Response[any]
+	if err := json.Unmarshal(line, &resp); err != nil {
+		return false, err
+	}
+	if resp.Error != "" {
+		if strings.HasPrefix(resp.Error, "unknown method:") {
+			return true, nil
+		}
+		return false, errors.New(resp.Error)
+	}
+	if resp.Result == nil {
+		return false, errors.New("ui.ready returned no result")
+	}
+	result, ok := (*resp.Result).(map[string]any)
+	if !ok {
+		return false, fmt.Errorf("unexpected ui.ready result type %T", *resp.Result)
+	}
+	ready, _ := result["ready"].(bool)
+	return ready, nil
+}
+
+func freshStartupReport(since time.Time) (uistartup.Report, bool) {
+	report, err := uistartup.Read()
+	if err != nil || !report.Fresh(since) {
+		return uistartup.Report{}, false
+	}
+	return report, true
+}
+
+func withStartupReport(err error, since time.Time) error {
+	report, ok := freshStartupReport(since)
+	if !ok {
+		return err
+	}
+	return fmt.Errorf("%w\n\n%s", err, startupReportMessage(report))
+}
+
+func startupReportMessage(report uistartup.Report) string {
+	details := report.Excerpt(1600)
+	if details == "" {
+		details = "No diagnostic output was captured."
+	}
+	return fmt.Sprintf("ui failed during startup:\n\n%s\n\nfull UI crash report: %s", details, report.Path)
 }
 
 func toURL(arg string) string {

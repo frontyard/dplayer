@@ -4,6 +4,7 @@ package ipc
 
 import (
 	"sync"
+	"sync/atomic"
 
 	duxfiles "github.com/duxlabs-dev/dux-go/files"
 	"github.com/duxlabs-dev/dux-go/ipc"
@@ -45,6 +46,15 @@ type Deps struct {
 
 	mu      sync.Mutex
 	pending []ipc.Event
+	uiReady atomic.Bool
+}
+
+func (d *Deps) markUIReady() {
+	d.uiReady.Store(true)
+}
+
+func (d *Deps) ShellReady() bool {
+	return d.uiReady.Load() && d.Bus != nil && d.Bus.HasSubscriber(TopicCmd) && d.Bus.HasSubscriber(TopicUI)
 }
 
 // Publish emits an event now, or queues it for delivery once the first

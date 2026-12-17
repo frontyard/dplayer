@@ -497,7 +497,7 @@ Rectangle {
         FileMenuItem {
             iconName: "aspect_ratio"
             text: I18n.tr("Aspect ratio", "playback options menu item")
-            hintText: bar.aspectModeText
+            shortcutText: bar.aspectModeText
             enabled: player.hasVideo
             onClicked: {
                 playbackMenu.close();

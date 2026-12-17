@@ -41,6 +41,12 @@ DEPS=$(cd "$CTRL" && dpkg-shlibdeps -O \
     "$ROOTDIR/usr/bin/dvideo" | sed 's/^shlibs:Depends=//')
 DEPS=${DEPS:-libmpv2}
 
+# dpkg-shlibdeps only sees linked libraries. The Qt wayland platform plugin,
+# the QML module plugins and the image-format/SVG plugins are dlopen'd at
+# runtime, so they must be named by hand: without qt6-wayland no window can be
+# created at all, and without the qml6-module packages the UI fails to load.
+DLOPEN_DEPS="qt6-wayland, qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-layouts, qml6-module-qtquick-controls, qml6-module-qtquick-templates, qml6-module-qtquick-effects, qml6-module-qtquick-shapes, qml6-module-qtcore, qml6-module-qt-labs-folderlistmodel"
+
 mkdir -p "$ROOT/DEBIAN"
 cat > "$ROOT/DEBIAN/control" <<EOF
 Package: $PKG
@@ -49,14 +55,13 @@ Section: video
 Priority: optional
 Architecture: $ARCH
 Maintainer: Dux Labs <noreply@duxlabs.dev>
-Depends: $DEPS, ffmpeg
-Recommends: qt6-svg
+Depends: $DEPS, ffmpeg, $DLOPEN_DEPS
+Recommends: qt6-svg-plugins, qt6-image-formats-plugins
 Homepage: https://github.com/frontyard/dvideo
 Description: mpv-based media player with a Quickshell UI
  Dux Video is a lightweight audio/video player built on libmpv with a
  Quickshell/QML interface in the DMS design language, with MPRIS support.
- The Quickshell runtime is bundled — no external qs needed. qt6-svg is
- recommended so SVG icons render.
+ The Quickshell runtime is bundled — no external qs needed.
 EOF
 
 dpkg-deb --build --root-owner-group "$ROOT" "$OUT/${PKG}_${PKGVER}-1_${ARCH}.deb"

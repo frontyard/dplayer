@@ -107,6 +107,11 @@ func route(ctx context.Context, w *ConnWriter, req Request, deps *Deps) {
 		action := req.Method[len("ui."):]
 		deps.Publish(TopicUI, map[string]any{"action": action})
 		w.Respond(req.ID, map[string]any{"ok": true})
+	case "ui.started":
+		deps.markUIReady()
+		w.Respond(req.ID, map[string]any{"ok": true})
+	case "ui.ready":
+		w.Respond(req.ID, map[string]any{"ready": deps.ShellReady()})
 	case "system.colorScheme.get":
 		w.Respond(req.ID, readAppearance())
 	case "app.quit":
@@ -133,7 +138,7 @@ var methods = []string{
 	"player.playlistPlayIndex", "player.playlistRemove", "player.playlistMove",
 	"player.playlistClear", "player.shuffle",
 	"subs.cues",
-	"ui.show", "ui.hide", "ui.toggle", "app.quit", "system.colorScheme.get",
+	"ui.show", "ui.hide", "ui.toggle", "ui.started", "ui.ready", "app.quit", "system.colorScheme.get",
 	"files.list", "files.watch", "files.unwatch", "files.stat",
 	"files.count", "files.thumbnail", "files.icon", "files.userDirs",
 	"files.size", "files.sizeCancel", "files.mkdir", "files.rename",

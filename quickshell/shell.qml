@@ -33,6 +33,12 @@ ShellRoot {
         DC.Host.cache = CacheData;
         if (Quickshell.env("DVIDEO_START_HIDDEN") !== "1")
             playerWindow.visible = true;
+        root.reportStarted();
+    }
+
+    function reportStarted() {
+        if (DuxVideoService.connected)
+            DuxVideoService.call("ui.started", null);
     }
 
     function showWindow() {
@@ -47,6 +53,10 @@ ShellRoot {
 
     Connections {
         target: DuxVideoService
+        function onConnectedChanged() {
+            if (DuxVideoService.connected)
+                root.reportStarted();
+        }
         function onWindowActionRequested(action) {
             switch (action) {
             case "show":

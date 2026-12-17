@@ -4,21 +4,39 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"time"
 
+	"github.com/duxlabs-dev/dux-go/log"
 	"github.com/duxlabs-dev/dux-go/shellapp"
 	"github.com/frontyard/dvideo/core/internal/app"
 	"github.com/frontyard/dvideo/core/internal/shellembed"
+	"github.com/frontyard/dvideo/core/internal/uistartup"
 )
 
-var shellApp = shellapp.New(shellapp.Config{
-	ID:         "dvideo",
-	QSAppID:    "dev.duxlabs.video",
-	Version:    Version,
-	Embedded:   embeddedShell{},
-	Boot:       bootBackend,
-	ExtraEnv:   uiEnv,
-	ShowMethod: "ui.show",
-})
+var shellApp = newShellApp()
+
+func newShellApp() *shellapp.App {
+	var app *shellapp.App
+	app = shellapp.New(shellapp.Config{
+		ID:         "dvideo",
+		QSAppID:    "dev.duxlabs.video",
+		Version:    Version,
+		Embedded:   embeddedShell{},
+		Boot:       bootBackend,
+		ExtraEnv:   uiEnv,
+		ShowMethod: "ui.show",
+		OnUIExit: func(exitCode int, uptime time.Duration, stderrTail string) {
+			configPath := ""
+			if app != nil {
+				configPath = app.ConfigPath()
+			}
+			if err := uistartup.WriteExit(exitCode, uptime, stderrTail, configPath); err != nil {
+				log.Warnf("failed to write UI crash report: %v", err)
+			}
+		},
+	})
+	return app
+}
 
 func bootBackend(ctx context.Context) (shellapp.Backend, error) {
 	return app.Boot(ctx, Version)

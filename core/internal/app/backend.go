@@ -11,6 +11,7 @@ import (
 	dankipc "github.com/frontyard/dvideo/core/internal/ipc"
 	"github.com/frontyard/dvideo/core/internal/mpris"
 	"github.com/frontyard/dvideo/core/internal/state"
+	"github.com/frontyard/dvideo/core/internal/uistartup"
 )
 
 type Backend struct {
@@ -72,10 +73,9 @@ func (b *Backend) SocketPath() string { return b.srv.SocketPath() }
 // fails fatally — here that means the UI never came up.
 func (b *Backend) Done() <-chan error { return b.done }
 
-// watchShellReady fails the daemon when the UI child does not subscribe to
-// the command topic in time. Only the shell ever subscribes to player.cmd,
-// so its arrival is a reliable ready signal; without it the daemon would
-// keep serving IPC while no window can ever appear.
+// watchShellReady fails the daemon when the UI child does not finish its
+// startup handshake in time; without it the daemon would keep serving IPC
+// while no window can ever appear.
 func (b *Backend) watchShellReady(ctx context.Context) {
 	deadline := time.NewTimer(shellReadyDeadline)
 	defer deadline.Stop()
@@ -87,12 +87,15 @@ func (b *Backend) watchShellReady(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-tick.C:
-			if b.deps.Bus.HasSubscriber(dankipc.TopicCmd) {
+			if b.deps.ShellReady() {
 				return
 			}
 		case <-deadline.C:
-			err := fmt.Errorf("ui did not connect within %s, shutting down instead of running windowless", shellReadyDeadline)
+			err := fmt.Errorf("ui did not become ready within %s, shutting down instead of running windowless", shellReadyDeadline)
 			log.Errorf("%v", err)
+			if reportErr := uistartup.WriteFailure(err.Error()); reportErr != nil {
+				log.Warnf("failed to write UI startup report: %v", reportErr)
+			}
 			b.done <- err
 			b.cancel()
 			return

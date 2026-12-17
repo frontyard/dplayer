@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Debian package dependencies: the Qt wayland platform plugin and the QML
+  module packages are dlopen'd at runtime and invisible to dpkg-shlibdeps,
+  so they are now listed explicitly — without them the player could not
+  create a window or load its UI on a minimal system. The SVG/image-format
+  plugin recommends now name real Debian packages (qt6-svg-plugins,
+  qt6-image-formats-plugins); the previous qt6-svg entry did not exist
+- The aspect-ratio playback-menu action now uses the `shortcutText` API
+  available in the pinned dux-qml-common revision. The 0.7.0 embedded UI
+  referenced the newer `hintText` name instead, so the shell exited while
+  loading and the player never appeared
+- Cold-starting the player with bare `dvideo` or `dvideo open` now waits for
+  the shell startup handshake instead of reporting success immediately. If
+  the UI exits before connecting, the CLI prints the captured QML error and
+  the path to the bounded `ui-crash.log` report; a startup timeout is also
+  recorded there instead of disappearing with the daemon's stderr
+
 ## [0.7.0] - 2026-12-16
 
 ### Added
