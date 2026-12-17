@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Auto-fit window sizing now responds reliably when replacing or advancing
+  between videos with different resolutions or display aspect ratios. Stale
+  dimensions are cleared during file transitions, and sizing waits for the
+  complete video parameters instead of missing same-size square-pixel
+  transitions or ignoring resolution-only changes
+
 ## [0.7.1] - 2026-12-17
 
 ### Fixed

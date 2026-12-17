@@ -32,6 +32,14 @@ FloatingWindow {
             return params.w / params.h;
         return 0;
     }
+    readonly property string videoSizeKey: {
+        if (!player.hasVideo)
+            return "";
+        const params = player.videoParams;
+        if (!params || !(params.w > 0) || !(params.h > 0) || !(params.aspect > 0))
+            return "";
+        return params.w + "x" + params.h + "@" + videoAspect;
+    }
     property string osdText: ""
     property bool infoOpen: false
     property bool playlistOpen: false
@@ -1162,12 +1170,12 @@ FloatingWindow {
         player.resizeWindow(w, h);
     }
 
-    // Size the window to the video aspect once it is known — this covers the
-    // file passed on the command line as well as anything opened later. The
-    // size arrives asynchronously after load, which is why fitting on the
-    // aspect change instead of the load event avoids the race.
-    onVideoAspectChanged: {
-        if (window.videoAspect > 0 && player.hasVideo && SettingsData.autoFitWindow)
+    // Size the window once both the video track and its dimensions are known.
+    // Keying off width+height+aspect covers resolution-only changes too, and
+    // folding hasVideo into the key retries automatically when mpv reports the
+    // dimensions before the selected video track.
+    onVideoSizeKeyChanged: {
+        if (window.videoSizeKey !== "" && SettingsData.autoFitWindow)
             window.trimWindowToVideo();
     }
 

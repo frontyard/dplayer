@@ -423,6 +423,12 @@ void MpvItem::handlePropertyChange(const mpv_event_property *prop) {
         return;
     const QString name = QString::fromUtf8(prop->name);
 
+    if (prop->format == MPV_FORMAT_NONE) {
+        if (name == QLatin1String("video-params"))
+            updateMember(m_videoParams, QVariantMap(), this, &MpvItem::videoParamsChanged);
+        return;
+    }
+
     if (prop->format == MPV_FORMAT_NODE && prop->data) {
         const QVariant value = nodeToVariant(static_cast<const mpv_node *>(prop->data));
         if (name == QLatin1String("playlist")) {
