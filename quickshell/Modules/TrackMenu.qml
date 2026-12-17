@@ -2,11 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Common
-import qs.DCommon.FileBrowser
+import qs.DCommon.Common
+import qs.DCommon.Widgets
 
 // Generic track picker popup shared by the audio and subtitle buttons.
 // Entries: [{ "id": int, "title": string, "selected": bool }]
-FileMenu {
+DMenu {
     id: root
 
     property var entries: []
@@ -15,7 +16,7 @@ FileMenu {
     function openAbove(anchor) {
         parent = anchor;
         const anchorX = anchor.mapToItem(null, 0, 0).x;
-        const fitsRight = anchorX + width + FileBrowserMetrics.menuMargin <= anchor.Window.width;
+        const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
         x = fitsRight ? 0 : anchor.width - width;
         y = Qt.binding(() => -height - 8);
         open();
@@ -24,7 +25,7 @@ FileMenu {
     Repeater {
         model: root.entries
 
-        FileMenuItem {
+        DMenuItem {
             required property var modelData
             text: modelData.title
             checked: modelData.selected

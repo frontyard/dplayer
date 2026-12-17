@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.DCommon.Common
-import qs.DCommon.FileBrowser
 import qs.DCommon.Widgets
 
 Rectangle {
@@ -414,19 +413,19 @@ Rectangle {
         }
     }
 
-    FileMenu {
+    DMenu {
         id: playbackMenu
 
         function openAbove(anchor) {
             parent = anchor;
             const anchorX = anchor.mapToItem(null, 0, 0).x;
-            const fitsRight = anchorX + width + FileBrowserMetrics.menuMargin <= anchor.Window.width;
+            const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
             x = fitsRight ? 0 : anchor.width - width;
             y = Qt.binding(() => -height - 8);
             open();
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "shuffle"
             text: I18n.tr("Shuffle", "playback options menu item")
             checked: player.shuffle
@@ -435,7 +434,7 @@ Rectangle {
                 player.setShuffle(!player.shuffle);
             }
         }
-        FileMenuItem {
+        DMenuItem {
             iconName: "repeat_one"
             text: I18n.tr("Loop file", "playback options menu item")
             checked: player.loopFile === "inf"
@@ -444,8 +443,8 @@ Rectangle {
                 player.toggleLoopFile();
             }
         }
-        FileMenuDivider {}
-        FileMenuItem {
+        DMenuDivider {}
+        DMenuItem {
             id: overflowAudioRow
             visible: bar.small
             iconName: "audiotrack"
@@ -454,7 +453,7 @@ Rectangle {
             submenu: true
             onClicked: playbackMenu.openSubmenu(audioMenu, overflowAudioRow)
         }
-        FileMenuItem {
+        DMenuItem {
             visible: bar.micro
             iconName: bar.seekIcon(true)
             text: I18n.tr("Seek backward", "playback options menu item")
@@ -464,7 +463,7 @@ Rectangle {
                 player.seekRelative(-SettingsData.seekStep);
             }
         }
-        FileMenuItem {
+        DMenuItem {
             visible: bar.micro
             iconName: bar.seekIcon(false)
             text: I18n.tr("Seek forward", "playback options menu item")
@@ -474,7 +473,7 @@ Rectangle {
                 player.seekRelative(SettingsData.seekStep);
             }
         }
-        FileMenuItem {
+        DMenuItem {
             id: overflowSubtitleRow
             visible: bar.tight
             iconName: "subtitles"
@@ -483,7 +482,7 @@ Rectangle {
             submenu: true
             onClicked: playbackMenu.openSubmenu(subtitleMenu, overflowSubtitleRow)
         }
-        FileMenuItem {
+        DMenuItem {
             visible: bar.tight
             iconName: "info"
             text: I18n.tr("Media information", "playback options menu item")
@@ -493,8 +492,8 @@ Rectangle {
                 bar.infoToggleRequested();
             }
         }
-        FileMenuDivider {}
-        FileMenuItem {
+        DMenuDivider {}
+        DMenuItem {
             iconName: "aspect_ratio"
             text: I18n.tr("Aspect ratio", "playback options menu item")
             shortcutText: bar.aspectModeText
@@ -504,8 +503,8 @@ Rectangle {
                 bar.aspectCycleRequested();
             }
         }
-        FileMenuDivider {}
-        FileMenuItem {
+        DMenuDivider {}
+        DMenuItem {
             iconName: "settings"
             text: I18n.tr("Settings", "playback options menu item")
             onClicked: {

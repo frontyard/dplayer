@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Updated the player UI for the current dux-qml-common menu API, restoring
+  startup after the shared library bump; the file picker sidebar width is
+  now persisted through the shared cache backend
 - Auto-fit window sizing now responds reliably when replacing or advancing
   between videos with different resolutions or display aspect ratios. Stale
   dimensions are cleared during file transitions, and sizing waits for the

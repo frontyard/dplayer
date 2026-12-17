@@ -6,11 +6,12 @@ import Quickshell
 import qs.Common
 
 // Volatile cache state shared with DCommon through Host.cache. Persisted
-// under the cache directory; losing it only resets picker view preferences.
+// under the cache directory; losing it only resets picker state.
 Singleton {
     id: root
 
     property var fileBrowserSettings: ({})
+    property var sidebarWidths: ({})
 
     function saveCache() {
         store.save();
@@ -20,12 +21,15 @@ Singleton {
         path: Paths.strip(Paths.cache) + "/cache.json"
         name: "cache"
         serialize: () => JSON.stringify({
-                    "fileBrowserSettings": root.fileBrowserSettings
+                    "fileBrowserSettings": root.fileBrowserSettings,
+                    "sidebarWidths": root.sidebarWidths
                 })
         parse: text => {
             const data = store.objectFrom(text);
             if (data?.fileBrowserSettings)
                 root.fileBrowserSettings = data.fileBrowserSettings;
+            if (data?.sidebarWidths)
+                root.sidebarWidths = data.sidebarWidths;
         }
     }
 }
