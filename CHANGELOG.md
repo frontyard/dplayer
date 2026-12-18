@@ -13,6 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   enabled in Settings → Window. The setting controls automatic fitting and the
   header fit button, and explains that it cannot resize tiled windows
   controlled by the window manager
+- The bundled Quickshell runtime is now `libdux-qt-runtime.so.0`, built from
+  `dux-qt-runtime` v0.4.85 (the renamed `dux-qt-base` project). The upgrade
+  picks up render-control fixes for stray-item startup crashes, hidden-window
+  buffer trimming, damage clipping and first-frame presentation, plus
+  xdg-activation in `execDetached`, icon lookup fixes and a Qt 6.8 environment
+  fix. The dux-go pin moves to the DMS 2.2 revision, which also hardens
+  embedded-UI extraction (directories owned by another user are refused and
+  extraction is lock-serialized) and speeds up file listing on network
+  mounts for the file picker
+
+### Removed
+
+- The upstream-quickshell fallback: the fork runtime is now required.
+  `dvideo run --qs-child` and `DVIDEO_QS_CHILD` no longer exist — packaged
+  builds ship the runtime and dev builds stage it with `make shell-runtime`
 
 ## [0.7.2] - 2026-12-17
 

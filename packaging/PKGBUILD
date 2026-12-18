@@ -24,9 +24,9 @@ build() {
   cd "dvideo-$pkgver"
   export GOTOOLCHAIN=auto
   make release plugin VERSION="$pkgver"
-  # bundled Quickshell runtime — clones+builds dux-qt-base
-  QTBASE_WORKDIR="$srcdir/qtbase-work" \
-    packaging/build-qtbase.sh "$srcdir/qtbase-root"
+  # bundled Quickshell runtime — clones+builds dux-qt-runtime
+  QTRUNTIME_WORKDIR="$srcdir/qtruntime-work" \
+    packaging/build-qtruntime.sh "$srcdir/qtruntime-root"
 }
 
 package() {
@@ -36,7 +36,7 @@ package() {
   install -Dm644 THIRD_PARTY_LICENSES.md "$pkgdir/usr/share/licenses/dvideo/THIRD_PARTY_LICENSES.md"
   install -dm755 "$pkgdir/usr/share/licenses/dvideo/licenses"
   install -m644 licenses/*.txt "$pkgdir/usr/share/licenses/dvideo/licenses/"
-  # qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dvideo
+  # qtruntime locator probes <exe>/../lib/<exe> literally — /usr/lib/dvideo
   mkdir -p "$pkgdir"/usr/lib/dvideo
-  cp -a "$srcdir/qtbase-root/usr/lib/dvideo/." "$pkgdir"/usr/lib/dvideo/
+  cp -a "$srcdir/qtruntime-root/usr/lib/dvideo/." "$pkgdir"/usr/lib/dvideo/
 }

@@ -16,8 +16,8 @@ mkdir -p "$ROOT" "$OUT"
 
 make release plugin VERSION="$PKGVER"
 make install DESTDIR="$PWD/$ROOT" PREFIX=/usr
-# bundled Quickshell runtime — libdux-qt-base.so.0 under /usr/lib/dvideo
-"$PWD/packaging/build-qtbase.sh" "$PWD/$ROOT"
+# bundled Quickshell runtime — libdux-qt-runtime.so.0 under /usr/lib/dvideo
+"$PWD/packaging/build-qtruntime.sh" "$PWD/$ROOT"
 
 # dpkg-shlibdeps wants a debian/control in cwd for package context
 ROOTDIR=$PWD/$ROOT
@@ -37,7 +37,7 @@ mkdir -p "$CTRL/debian"
 printf 'Source: %s\nPackage: %s\nArchitecture: any\n' "$PKG" "$PKG" > "$CTRL/debian/control"
 DEPS=$(cd "$CTRL" && dpkg-shlibdeps -O \
     "$ROOTDIR/usr/lib/dvideo/qml/DuxVideo/libdvideo.so" \
-    "$ROOTDIR/usr/lib/dvideo/libdux-qt-base.so.0" \
+    "$ROOTDIR/usr/lib/dvideo/libdux-qt-runtime.so.0" \
     "$ROOTDIR/usr/bin/dvideo" | sed 's/^shlibs:Depends=//')
 DEPS=${DEPS:-libmpv2}
 

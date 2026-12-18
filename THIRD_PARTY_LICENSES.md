@@ -14,23 +14,23 @@ build-time inputs are pinned by the corresponding build scripts.
 
 ## Bundled runtime components
 
-Packaged builds compile and ship `libdux-qt-base.so.0`, the Dux/Quickshell
-runtime. The application does not use an external `qs` binary in that
-configuration.
+Packaged builds compile and ship `libdux-qt-runtime.so.0`, the
+Dux/Quickshell runtime. The application does not use an external `qs`
+binary.
 
 | Component | License | Copyright / notice | Use |
 |---|---|---|---|
-| [dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) | [LGPL-3.0-only](licenses/LGPL-3.0-only.txt) | Quickshell/Dux runtime authors | QML runtime shipped as `libdux-qt-base.so.0` |
-| [Quickshell](https://github.com/quickshell-mirror/quickshell) | [LGPL-3.0-only](licenses/LGPL-3.0-only.txt) | Quickshell authors | upstream project from which dux-qt-base is forked |
-| [cpptrace](https://github.com/jeremy-rifkin/cpptrace) | [MIT](licenses/MIT.txt) | Copyright (c) 2023-2025 Jeremy Rifkin | crash/stack-trace support vendored into the dux-qt-base build |
+| [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) | [LGPL-3.0-only](licenses/LGPL-3.0-only.txt) | Quickshell/Dux runtime authors | QML runtime shipped as `libdux-qt-runtime.so.0` |
+| [Quickshell](https://github.com/quickshell-mirror/quickshell) | [LGPL-3.0-only](licenses/LGPL-3.0-only.txt) | Quickshell authors | upstream project from which dux-qt-runtime is forked |
+| [cpptrace](https://github.com/jeremy-rifkin/cpptrace) | [MIT](licenses/MIT.txt) | Copyright (c) 2023-2025 Jeremy Rifkin | crash/stack-trace support vendored into the dux-qt-runtime build |
 | [libdwarf](https://github.com/davea42/libdwarf-code) | [LGPL-2.1-only](licenses/LGPL-2.1-only.txt), with some BSD/public-domain files upstream | Silicon Graphics, Inc. and libdwarf contributors | DWARF symbol resolution fetched and statically built by cpptrace |
 | [zstd](https://github.com/facebook/zstd) | [BSD-3-Clause](licenses/BSD-3-Clause.txt) or [GPL-2.0-only](licenses/GPL-2.0-only.txt); the BSD terms are used here | Copyright (c) Meta Platforms, Inc. and affiliates | compression support fetched and statically built through cpptrace/libdwarf |
-| [CLI11](https://github.com/CLIUtils/CLI11) | [BSD-3-Clause](licenses/BSD-3-Clause.txt) | Copyright (c) 2017-2026 University of Cincinnati, developed by Henry Schreiner, and CLI11 contributors | command-line parser compiled into dux-qt-base |
-| Hyprland Wayland protocol XML | [BSD-3-Clause](licenses/BSD-3-Clause.txt) | Copyright notices by outfoxxed, Vaxry and WhySoBad in the XML files | compositor protocol definitions compiled into dux-qt-base |
-| wlr-screencopy Wayland protocol XML | [MIT](licenses/MIT.txt) | Copyright © 2018 Simon Ser; Copyright © 2019 Andri Yngvason | screencopy protocol definition compiled into dux-qt-base |
-| wlr layer-shell/foreign-toplevel Wayland protocol XML | [HPND-sell-variant](licenses/HPND-sell-variant.txt) | Copyright © 2017 Drew DeVault; Copyright © 2018 Ilia Bozhinov | window/layer-shell protocol definitions compiled into dux-qt-base |
+| [CLI11](https://github.com/CLIUtils/CLI11) | [BSD-3-Clause](licenses/BSD-3-Clause.txt) | Copyright (c) 2017-2026 University of Cincinnati, developed by Henry Schreiner, and CLI11 contributors | command-line parser compiled into dux-qt-runtime |
+| Hyprland Wayland protocol XML | [BSD-3-Clause](licenses/BSD-3-Clause.txt) | Copyright notices by outfoxxed, Vaxry and WhySoBad in the XML files | compositor protocol definitions compiled into dux-qt-runtime |
+| wlr-screencopy Wayland protocol XML | [MIT](licenses/MIT.txt) | Copyright © 2018 Simon Ser; Copyright © 2019 Andri Yngvason | screencopy protocol definition compiled into dux-qt-runtime |
+| wlr layer-shell/foreign-toplevel Wayland protocol XML | [HPND-sell-variant](licenses/HPND-sell-variant.txt) | Copyright © 2017 Drew DeVault; Copyright © 2018 Ilia Bozhinov | window/layer-shell protocol definitions compiled into dux-qt-runtime |
 
-The dux-qt-base license documentation states that applications distributing a
+The dux-qt-runtime license documentation states that applications distributing a
 linked copy should include both the LGPLv3 text and the GPLv3 text referenced
 by it. Local copies are at [`licenses/LGPL-3.0-only.txt`](licenses/LGPL-3.0-only.txt)
 and [`licenses/GPL-3.0-only.txt`](licenses/GPL-3.0-only.txt).

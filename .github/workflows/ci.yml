@@ -57,7 +57,7 @@ jobs:
       # this git describe/rev-parse fail and the package loses version metadata
       - run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install build deps
-        # dux-qt-base's wayland background_effect needs ext-background-effect-v1
+        # dux-qt-runtime's wayland background_effect needs ext-background-effect-v1
         # (wayland-protocols >= 1.45); trixie ships 1.44, backports has 1.47
         run: |
           printf 'Types: deb\nURIs: http://deb.debian.org/debian\nSuites: trixie-backports\nComponents: main\n' \

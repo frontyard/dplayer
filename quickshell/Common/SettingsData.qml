@@ -20,6 +20,12 @@ Singleton {
     property real blurLayerOutlineOpacity: 0
     property string blurBorderColor: "outline"
     property string blurBorderCustomColor: "#ffffff"
+    property bool scrollShadowsEnabled: true
+    property real sectionDividerOpacity: 0.1
+    property bool switchStateIcons: false
+    property bool showExtensions: true
+    property string dateFormat: "locale"
+    property int fileNameSize: 0
 
     property alias themeMode: adapter.themeMode
     property alias colorSource: adapter.colorSource

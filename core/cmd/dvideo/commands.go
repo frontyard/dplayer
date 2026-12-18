@@ -86,7 +86,6 @@ Environment overrides:
   DVIDEO_SOCKET=PATH            daemon socket override for dvideo ipc
   DVIDEO_SHELL_DIR=DIR          UI config directory (same as --config)
   DVIDEO_QML_DIR=DIR            preferred DuxVideo QML plugin directory
-  DVIDEO_QS_CHILD=1             use upstream qs instead of the bundled runtime
   DVIDEO_ENABLE_HOTRELOAD=1     hot-reload QML while developing
   DVIDEO_START_HIDDEN=1         start hidden (normally set by run --hidden)
   DVIDEO_HWDEC=MODE             mpv hardware decoding override (default auto)

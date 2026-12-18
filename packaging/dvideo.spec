@@ -14,7 +14,7 @@ Source0:        dvideo-%{dvideo_version}.tar.gz
 BuildRequires:  golang >= 1.21
 BuildRequires:  gcc-c++ make git pkgconf-pkg-config
 BuildRequires:  qt6-qtbase-devel qt6-qtdeclarative-devel mpv-devel
-# libdux-qt-base (bundled Quickshell runtime) build deps
+# libdux-qt-runtime (bundled Quickshell runtime) build deps
 BuildRequires:  cmake ninja-build
 BuildRequires:  qt6-qtbase-private-devel qt6-qtdeclarative-private-devel
 BuildRequires:  qt6-qtwayland-devel
@@ -40,8 +40,8 @@ The Quickshell runtime is bundled — no external qs needed.
 %build
 export GOTOOLCHAIN=auto
 make %{?_smp_mflags} release plugin VERSION=%{dvideo_version}
-# bundled Quickshell runtime — clones+builds dux-qt-base (network needed)
-packaging/build-qtbase.sh %{_builddir}/qtbase-root
+# bundled Quickshell runtime — clones+builds dux-qt-runtime (network needed)
+packaging/build-qtruntime.sh %{_builddir}/qtruntime-root
 
 %install
 make install DESTDIR=%{buildroot} PREFIX=%{_prefix} LIBDIR=%{_libdir}/dvideo VERSION=%{dvideo_version}
@@ -49,10 +49,10 @@ install -Dm644 LICENSE %{buildroot}%{_licensedir}/dvideo/LICENSE
 install -Dm644 THIRD_PARTY_LICENSES.md %{buildroot}%{_licensedir}/dvideo/THIRD_PARTY_LICENSES.md
 install -dm755 %{buildroot}%{_licensedir}/dvideo/licenses
 install -m644 licenses/*.txt %{buildroot}%{_licensedir}/dvideo/licenses/
-# qtbase locator probes <exe>/../lib/<exe> literally — /usr/lib/dvideo on
-# every distro, NOT %{_libdir}
+# qtruntime locator probes <exe>/../lib/<exe> literally — /usr/lib/dvideo
+# on every distro, NOT %{_libdir}
 mkdir -p %{buildroot}%{_prefix}/lib/dvideo
-cp -a %{_builddir}/qtbase-root/usr/lib/dvideo/. %{buildroot}%{_prefix}/lib/dvideo/
+cp -a %{_builddir}/qtruntime-root/usr/lib/dvideo/. %{buildroot}%{_prefix}/lib/dvideo/
 
 %files
 %dir %{_licensedir}/dvideo

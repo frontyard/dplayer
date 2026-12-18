@@ -410,16 +410,25 @@ Singleton {
     readonly property real cornerRadiusLarge: cornerRadiusL
     readonly property real windowRadius: cornerRadiusL
 
+    readonly property bool classicStyle: false
+    readonly property bool shapeMorph: !classicStyle
+    readonly property bool pillControls: !classicStyle
+    readonly property bool buttonPressExpand: true
+
     function scaledRadius(radius, limit) {
-        return Shape.scaledRadius(radius, limit, shapeScale);
+        return Shape.scaledRadius(radius, limit, shapeScale, fixedRadius);
+    }
+
+    function innerRadius(token) {
+        return Shape.innerRadius(token, shapeScale, fixedRadius);
     }
 
     function fullRadius(width, height) {
-        return Shape.fullRadius(width, height, shapeScale);
+        return Shape.fullRadius(width, height, shapeScale, fixedRadius);
     }
 
     function buttonRadius(width, height, sizeHeight, pressed, round) {
-        return Shape.buttonRadius(width, height, sizeHeight, pressed, round, shapeScale);
+        return Shape.buttonRadius(width, height, sizeHeight, pressed, round, shapeScale, fixedRadius, shapeMorph, pillControls);
     }
 
     readonly property int densityLevel: {
@@ -438,7 +447,7 @@ Singleton {
     readonly property real densityStepM: densityLevel * spacingS
     readonly property real densityStepXS: densityLevel * spacingXXS
     readonly property real groupedListGap: spacingXXS
-    readonly property real groupedListInnerRadius: cornerRadiusXS
+    readonly property real groupedListInnerRadius: innerRadius("xs")
     readonly property real groupedListOuterRadius: cornerRadiusL
     readonly property int smallBreakpoint: 480
     readonly property int mediumBreakpoint: 768
@@ -538,6 +547,7 @@ Singleton {
     readonly property real textEditHeight: Math.round(fontSizeMedium * 8)
     readonly property real tooltipMaxWidth: 300
     readonly property int tooltipDelay: 400
+    readonly property real tooltipEnterScale: 0.8
     readonly property real scrollbarThickness: 6
     readonly property real scrollbarGap: spacingXS
     readonly property int scrollbarHideDelay: 1200

@@ -54,17 +54,16 @@ vet:
 fmt:
 	cd core && gofmt -s -w .
 
-# Dev runs use the fork runtime when libdux-qt-base.so.0 sits next to the
-# binary (qtbase locator probes <exe>/../lib/dvideo); without it they fall
-# back to upstream qs, where fork-only APIs like spring animations are dead.
+# Dev runs need the fork runtime next to the binary (qtruntime locator
+# probes <exe>/../lib/dvideo); without it `dvideo run` cannot start the UI.
 # Re-run after system Qt upgrades — the lib links private Qt APIs.
 shell-runtime:
-	@if [ ! -f build/qtbase/usr/lib/dvideo/libdux-qt-base.so.0 ]; then \
-		echo "shell-runtime: building dux-qt-base (slow; needs qt6 dev headers)"; \
-		sh packaging/build-qtbase.sh build/qtbase; \
+	@if [ ! -f build/qtruntime/usr/lib/dvideo/libdux-qt-runtime.so.0 ]; then \
+		echo "shell-runtime: building dux-qt-runtime (slow; needs qt6 dev headers)"; \
+		sh packaging/build-qtruntime.sh build/qtruntime; \
 	fi
 	mkdir -p core/lib/dvideo
-	cp build/qtbase/usr/lib/dvideo/libdux-qt-base.so.0 core/lib/dvideo/libdux-qt-base.so.0
+	cp build/qtruntime/usr/lib/dvideo/libdux-qt-runtime.so.0 core/lib/dvideo/libdux-qt-runtime.so.0
 
 # Regenerates quickshell/translations/en.json (and template.json) from the I18n.tr() calls.
 i18n-extract:

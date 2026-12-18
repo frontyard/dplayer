@@ -53,9 +53,10 @@ interface, so it works with Dux Modular Shell as well as any Linux desktop.
 - **`core/`** — Go daemon (`dvideo`). Supervises the `qs` UI process, serves
   a JSON-lines IPC socket in `$XDG_RUNTIME_DIR`, owns the MPRIS name, and
   relays commands (`player.cmd` events to the UI) and state
-  (`player.report`/`player` topic back). The UI runs on the bundled
-  `libdux-qt-base` Quickshell runtime when present (packaged builds), or on
-  a system `qs` from PATH as fallback (`--qs-child` forces the fallback).
+  (`player.report`/`player` topic back). The UI always runs on the
+  `libdux-qt-runtime` Quickshell runtime (the `dvideo` binary re-execs
+  itself and dlopens it) — packaged builds ship it under
+  `/usr/lib/dvideo`, dev builds stage it with `make shell-runtime`.
 - **`quickshell/`** — the QML UI. Uses `dux-qml-common` (DCommon widgets,
   `DCommon -> ../dux-qml-common/DCommon` symlink) plus a trimmed copy of the
   dux-files `Common/` theme layer, which auto-loads
@@ -114,7 +115,7 @@ make package-arch    # .pkg.tar.zst (needs makepkg, on Arch)
 These Docker commands need no development packages on the host. They mount
 the checkout, install dependencies inside a container matching the target
 distro, and fix ownership of generated files. Network access is required
-for distro packages, the Go toolchain and the `dux-qt-base` source.
+for distro packages, the Go toolchain and the `dux-qt-runtime` source.
 
 Debian `.deb`:
 
@@ -201,9 +202,9 @@ docker run --rm \
 ```
 
 Artifacts land in `build/`. Each builds `dvideo`, the QML plugin and a
-bundled copy of `libdux-qt-base.so.0` (the Quickshell runtime compiled as a
-shared library, from `packaging/build-qtbase.sh`, pinned via
-`QTBASE_VERSION`), and installs to `/usr`. Fedora additionally uses
+bundled copy of `libdux-qt-runtime.so.0` (the Quickshell runtime compiled
+as a shared library, from `packaging/build-qtruntime.sh`, pinned via
+`QTRUNTIME_VERSION`), and installs to `/usr`. Fedora additionally uses
 `%{_libdir}` for the plugin (`/usr/lib64/dvideo/qml`); the runtime always
 lands in `/usr/lib/dvideo/` because the daemon's locator probes
 `<exe>/../lib/<exe>` literally.
@@ -212,9 +213,9 @@ Since the runtime is bundled, **installed packages need no quickshell
 binary** — Qt6, mpv, and the ffmpeg executable are the main distro deps.
 Building the runtime pulls private Qt headers and must match the target's Qt
 release, which is why each package build compiles it inside its own distro
-container. Dev builds can stage the same runtime with `make shell-runtime`;
-without it they fall back to `qs` from PATH (`DVIDEO_QS_CHILD=1` forces the
-fallback).
+container. Dev builds need the same runtime staged with `make shell-runtime`
+— it lands in `core/lib/dvideo` where the loader probes, and `dvideo run`
+fails without it.
 
 CI (`.github/workflows/ci.yml`) runs gofmt/test/vet/build on every branch
 push and PR, and builds all three packages in matching containers on `v*`
@@ -325,7 +326,7 @@ texts under [licenses/](licenses/).
 
 Bundled and embedded components keep their own licenses. Notably,
 `dux-qml-common` is MIT-licensed, packaged builds bundle the LGPLv3-licensed
-`dux-qt-base` runtime, and that runtime's vendored crash-reporting code also
+`dux-qt-runtime` runtime, and that runtime's vendored crash-reporting code also
 statically includes LGPLv2.1-licensed libdwarf. The embedded QML assets
 include Apache-2.0, OFL-1.1 and BSD-3-Clause material. System-provided Qt,
 mpv, and ffmpeg remain covered by their respective licenses. The Go binary
