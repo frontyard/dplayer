@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-18
+
 ### Changed
 
 - App volume is now mpv's internal softvol (`volume`) instead of the
@@ -482,7 +484,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   builds on tag pushes and manual runs; manual release workflow
   (bump → CHANGELOG → tag → build → GitHub release)
 
-[Unreleased]: https://github.com/frontyard/dvideo/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/frontyard/dvideo/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/frontyard/dvideo/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/frontyard/dvideo/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/frontyard/dvideo/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/frontyard/dvideo/compare/v0.7.0...v0.7.1
