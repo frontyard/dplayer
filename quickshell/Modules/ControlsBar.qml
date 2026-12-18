@@ -45,14 +45,20 @@ Rectangle {
         return horizontalPadding + centerWidth + Math.max(leftSpace, rightSpace);
     }
 
-    readonly property real leftFullWidth: itemsWidth(4, volumeSliderWidth, 3)
-    readonly property real leftCompactWidth: itemsWidth(4, volumeSliderWidth, 3)
-    readonly property real leftTightWidth: itemsWidth(3, 0, 3)
-    readonly property real leftSmallWidth: itemsWidth(2, 0, 2)
-    readonly property real rightFullWidth: itemsWidth(5, speedWidth, 4)
-    readonly property real rightCompactWidth: itemsWidth(4, 0, 4)
+    // track pickers only exist when there is a choice to make
+    readonly property bool audioPickable: player.audioTrackCount > 1
+    readonly property bool subsPickable: player.subtitleTrackCount > 0
+    readonly property int audioItems: audioPickable ? 1 : 0
+    readonly property int subsItems: subsPickable ? 1 : 0
+
+    readonly property real leftFullWidth: itemsWidth(3, volumeSliderWidth, 2)
+    readonly property real leftCompactWidth: leftFullWidth
+    readonly property real leftTightWidth: itemsWidth(2, 0, 2)
+    readonly property real leftSmallWidth: leftTightWidth
+    readonly property real rightFullWidth: itemsWidth(4 + audioItems + subsItems, speedWidth, 3 + audioItems + subsItems)
+    readonly property real rightCompactWidth: itemsWidth(3 + audioItems + subsItems, 0, 3 + audioItems + subsItems)
     readonly property real rightTightWidth: itemsWidth(2, 0, 2)
-    readonly property real rightSmallWidth: itemsWidth(2, 0, 2)
+    readonly property real rightSmallWidth: rightTightWidth
 
     readonly property real microTransportWidth: transportWidth - (Style.buttonHeightXS + controlSpacing) * 2
     readonly property real fullRequirement: requirement(leftFullWidth, rightFullWidth, fullTimeWidth, transportWidth)
@@ -97,6 +103,8 @@ Rectangle {
     onTightChanged: queueControlsLayout()
     onSmallChanged: queueControlsLayout()
     onMicroChanged: queueControlsLayout()
+    onAudioPickableChanged: queueControlsLayout()
+    onSubsPickableChanged: queueControlsLayout()
     onActionWidthChanged: queueControlsLayout()
     onTransportWidthChanged: queueControlsLayout()
     onFullTimeWidthChanged: queueControlsLayout()
@@ -245,35 +253,6 @@ Rectangle {
                         function onVolumeChanged() { volumeSlider.sync(); }
                     }
                 }
-                BarButton {
-                    id: audioTrackButton
-                    iconName: "audiotrack"
-                    tooltipText: I18n.tr("Audio track", "controls bar tooltip")
-                    enabled: player.audioTrackCount > 1
-                    visible: !bar.small
-                    onClicked: audioMenu.openAbove(audioTrackButton)
-
-                    // track count badge, only interesting when there is a choice
-                    Rectangle {
-                        visible: player.audioTrackCount > 1
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.rightMargin: -2
-                        anchors.topMargin: -2
-                        width: 15
-                        height: 15
-                        radius: 8
-                        color: Theme.primary
-
-                        StyledText {
-                            anchors.centerIn: parent
-                            text: player.audioTrackCount
-                            color: Theme.primaryText
-                            font.pixelSize: 9
-                            font.weight: Font.Bold
-                        }
-                    }
-                }
             }
 
             Row {
@@ -362,11 +341,37 @@ Rectangle {
                     y: Math.round((parent.height - height) / 2)
                 }
                 BarButton {
+                    id: audioTrackButton
+                    iconName: "audiotrack"
+                    tooltipText: I18n.tr("Audio track", "controls bar tooltip")
+                    visible: !bar.tight && bar.audioPickable
+                    onClicked: audioMenu.openAbove(audioTrackButton)
+
+                    // track count badge
+                    Rectangle {
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.rightMargin: -2
+                        anchors.topMargin: -2
+                        width: 15
+                        height: 15
+                        radius: 8
+                        color: Theme.primary
+
+                        StyledText {
+                            anchors.centerIn: parent
+                            text: player.audioTrackCount
+                            color: Theme.primaryText
+                            font.pixelSize: 9
+                            font.weight: Font.Bold
+                        }
+                    }
+                }
+                BarButton {
                     id: subtitleButton
                     iconName: "subtitles"
                     tooltipText: I18n.tr("Subtitles", "controls bar tooltip")
-                    enabled: player.subtitleTrackCount > 0
-                    visible: !bar.tight
+                    visible: !bar.tight && bar.subsPickable
                     onClicked: subtitleMenu.openAbove(subtitleButton)
 
                     Rectangle {
@@ -445,15 +450,6 @@ Rectangle {
         }
         DMenuDivider {}
         DMenuItem {
-            id: overflowAudioRow
-            visible: bar.small
-            iconName: "audiotrack"
-            text: I18n.tr("Audio track", "playback options menu item")
-            enabled: player.audioTrackCount > 1
-            submenu: true
-            onClicked: playbackMenu.openSubmenu(audioMenu, overflowAudioRow)
-        }
-        DMenuItem {
             visible: bar.micro
             iconName: bar.seekIcon(true)
             text: I18n.tr("Seek backward", "playback options menu item")
@@ -474,11 +470,18 @@ Rectangle {
             }
         }
         DMenuItem {
+            id: overflowAudioRow
+            visible: bar.tight && bar.audioPickable
+            iconName: "audiotrack"
+            text: I18n.tr("Audio track", "playback options menu item")
+            submenu: true
+            onClicked: playbackMenu.openSubmenu(audioMenu, overflowAudioRow)
+        }
+        DMenuItem {
             id: overflowSubtitleRow
-            visible: bar.tight
+            visible: bar.tight && bar.subsPickable
             iconName: "subtitles"
             text: I18n.tr("Subtitles", "playback options menu item")
-            enabled: player.subtitleTrackCount > 0
             submenu: true
             onClicked: playbackMenu.openSubmenu(subtitleMenu, overflowSubtitleRow)
         }

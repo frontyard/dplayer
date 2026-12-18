@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The audio track and subtitle buttons are now hidden instead of disabled
+  when they have no use: the audio button only appears with more than one
+  audio track, the subtitle button only when subtitles exist. Their
+  overflow-menu rows follow the same rule, and the control bar no longer
+  reserves their space in its responsive width tiers
+- The audio track button moved from the left end of the control bar to the
+  right end, sitting directly left of the subtitle button; the pair now
+  hides together at the tight width tier and sits side by side in the
+  overflow menu
+
+### Fixed
+
+- The seek bar no longer sits away from zero when the player opens without
+  a video: the DCommon slider default value is now 0 instead of 50, so the
+  imperatively-driven scrubber starts at the track start even before the
+  first position/duration update arrives
+
 ## [0.8.0] - 2026-12-18
 
 ### Changed
