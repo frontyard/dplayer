@@ -194,6 +194,10 @@ Rectangle {
                     value = player.duration > 0 ? Math.round(player.position / player.duration * 1000) : 0;
             }
 
+            // position/duration never change in the idle player, so without an
+            // initial sync the slider would sit at the DSlider default
+            Component.onCompleted: sync()
+
             onSliderDragFinished: finalValue => {
                 player.seekPercent(finalValue / 10);
             }

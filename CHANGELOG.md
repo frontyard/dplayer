@@ -22,9 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The seek bar no longer sits away from zero when the player opens without
-  a video: the DCommon slider default value is now 0 instead of 50, so the
-  imperatively-driven scrubber starts at the track start even before the
-  first position/duration update arrives
+  a video: it now syncs once at startup instead of waiting for the first
+  position/duration change, which never arrives in the idle player
 
 ## [0.8.0] - 2026-12-18
 

@@ -136,6 +136,9 @@ anything new.
   protocol. When changing one, be mindful of the consequences for the other.
 - Use the D* widgets in DCommon/ (DListView, DFlickable, and so on) instead
   of raw ListView/Flickable/ScrollView.
+- Never edit files inside the dux-qml-common submodule: it is an upstream
+  dependency, not part of this project. Work around its behavior in local
+  code instead.
 - All user-facing text goes through `I18n.tr()` with translator context as
   the second argument. Prefer reusing existing terms in
   `quickshell/translations/en.json`. Never edit translation catalogs by
