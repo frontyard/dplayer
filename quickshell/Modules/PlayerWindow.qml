@@ -942,18 +942,21 @@ FloatingWindow {
             color: "black"
         }
 
-        // mpv letterboxes inside the item itself — including the
-        // video-aspect-override modes — so the item is always sized to the
-        // video's native aspect and the engine composes the rest.
+        // video-params.aspect follows mpv's aspect override. Stretch is the
+        // exception: keepaspect=no scales to the item, so fill the stage.
         MpvItem {
             id: mpv
             anchors.centerIn: parent
             width: {
+                if (window.aspectStretch)
+                    return stage.width;
                 if (window.videoAspect <= 0)
                     return stage.width;
                 return Math.min(stage.width, stage.height * window.videoAspect);
             }
             height: {
+                if (window.aspectStretch)
+                    return stage.height;
                 if (window.videoAspect <= 0)
                     return stage.height;
                 return Math.min(stage.height, stage.width / window.videoAspect);
@@ -1133,15 +1136,21 @@ FloatingWindow {
         { value: "16:9" },
         { value: "4:3" },
         { value: "2.35:1" },
-        { value: "-1" }
+        { value: "stretch" }
     ]
     property int aspectModeIndex: 0
+    readonly property bool aspectStretch: aspectModes[aspectModeIndex].value === "stretch"
+    readonly property var aspectEntries: aspectModes.map((mode, index) => ({
+        value: mode.value,
+        title: aspectModeLabel(mode.value),
+        selected: index === aspectModeIndex
+    }))
 
     function aspectModeLabel(value) {
         switch (value) {
         case "no":
             return I18n.tr("Original", "aspect ratio mode option");
-        case "-1":
+        case "stretch":
             return I18n.tr("Stretch", "aspect ratio mode option");
         default:
             return value;
@@ -1175,15 +1184,15 @@ FloatingWindow {
     // folding hasVideo into the key retries automatically when mpv reports the
     // dimensions before the selected video track.
     onVideoSizeKeyChanged: {
-        if (window.videoSizeKey !== "" && SettingsData.resizeWindowToVideo)
+        if (window.videoSizeKey !== "" && SettingsData.resizeWindowToVideo && !window.aspectStretch)
             window.trimWindowToVideo();
     }
 
     function fitWindowToVideo() {
-        if (!player.hasVideo || window.fullscreen || !SettingsData.resizeWindowToVideo)
+        if (!player.hasVideo || window.fullscreen || !SettingsData.resizeWindowToVideo || window.videoAspect <= 0)
             return;
-        const w = Math.round(mpv.width);
-        const h = Math.round(mpv.height);
+        const w = Math.round(Math.min(stage.width, stage.height * window.videoAspect));
+        const h = Math.round(Math.min(stage.height, stage.width / window.videoAspect));
         if (w <= 0 || h <= 0)
             return;
         window.implicitWidth = w;
@@ -1191,11 +1200,27 @@ FloatingWindow {
         player.resizeWindow(w, h);
     }
 
-    function cycleAspect() {
-        aspectModeIndex = (aspectModeIndex + 1) % aspectModes.length;
+    function applyAspectMode() {
         const mode = aspectModes[aspectModeIndex];
-        mpv.setMpvProperty("video-aspect-override", mode.value);
+        const stretch = mode.value === "stretch";
+        mpv.setMpvProperty("video-aspect-override", stretch ? "no" : mode.value);
+        mpv.setMpvProperty("keepaspect", !stretch);
         showOsd(I18n.tr("Aspect ratio: %1", "osd selected aspect ratio mode").arg(aspectModeLabel(mode.value)));
+    }
+
+    function selectAspectMode(value) {
+        for (let i = 0; i < aspectModes.length; i++) {
+            if (aspectModes[i].value !== value)
+                continue;
+            aspectModeIndex = i;
+            applyAspectMode();
+            return;
+        }
+    }
+
+    function cycleAspect() {
+        const next = (aspectModeIndex + 1) % aspectModes.length;
+        selectAspectMode(aspectModes[next].value);
     }
 
     function escapePressed() {
@@ -1380,10 +1405,11 @@ FloatingWindow {
             infoOpen: window.infoOpen
             playlistOpen: window.playlistOpen
             aspectModeText: window.aspectModeLabel(window.aspectModes[window.aspectModeIndex].value)
+            aspectEntries: window.aspectEntries
             onOpenFileRequested: openDialog.open()
             onInfoToggleRequested: window.infoOpen = !window.infoOpen
             onPlaylistToggleRequested: window.playlistOpen = !window.playlistOpen
-            onAspectCycleRequested: window.cycleAspect()
+            onAspectModeRequested: value => window.selectAspectMode(value)
             onSettingsRequested: {
                 if (window.settingsWindow)
                     window.settingsWindow.show();

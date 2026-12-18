@@ -13,10 +13,11 @@ Rectangle {
     property bool infoOpen: false
     property bool playlistOpen: false
     property string aspectModeText: ""
+    property var aspectEntries: []
     signal playlistToggleRequested
     signal infoToggleRequested
     signal openFileRequested
-    signal aspectCycleRequested
+    signal aspectModeRequested(string value)
     signal settingsRequested
 
     readonly property real horizontalPadding: Theme.spacingM * 2
@@ -440,6 +441,7 @@ Rectangle {
         }
 
         DMenuItem {
+            visible: bar.playlistNavigable
             iconName: "shuffle"
             text: I18n.tr("Shuffle", "playback options menu item")
             checked: player.shuffle
@@ -506,14 +508,13 @@ Rectangle {
         }
         DMenuDivider {}
         DMenuItem {
+            id: aspectRow
             iconName: "aspect_ratio"
             text: I18n.tr("Aspect ratio", "playback options menu item")
             shortcutText: bar.aspectModeText
             enabled: player.hasVideo
-            onClicked: {
-                playbackMenu.close();
-                bar.aspectCycleRequested();
-            }
+            submenu: true
+            onClicked: playbackMenu.openSubmenu(aspectMenu, aspectRow)
         }
         DMenuDivider {}
         DMenuItem {
@@ -522,6 +523,24 @@ Rectangle {
             onClicked: {
                 playbackMenu.close();
                 bar.settingsRequested();
+            }
+        }
+    }
+
+    DMenu {
+        id: aspectMenu
+
+        Repeater {
+            model: bar.aspectEntries
+
+            DMenuItem {
+                required property var modelData
+                text: modelData.title
+                checked: modelData.selected
+                onClicked: {
+                    aspectMenu.close();
+                    bar.aspectModeRequested(modelData.value);
+                }
             }
         }
     }

@@ -69,9 +69,10 @@ mpv specifics learned the hard way:
 - mpv must never render subtitles itself (`sid=no`, `sub-visibility=no` set
   at init): subtitle text is extracted by the daemon (core/internal/subs)
   and composited in a themed QML overlay
-- Embedded subtitles live inside the single video output; mpv letterboxes
-  aspect overrides internally, so the item is always sized to the native
-  video aspect and `video-aspect-override` does the rest
+- Embedded subtitles live inside the single video output; mpv reports aspect
+  overrides through `video-params`, so the item follows the display aspect.
+  Stretch is the exception: the item fills the stage and mpv uses
+  `keepaspect=no`
 
 The Makefile picks up Qt6 headers/libs from pkg-config (qt6-declarative-dev
 or equivalent). Without them it falls back to an extracted dev tree pointed

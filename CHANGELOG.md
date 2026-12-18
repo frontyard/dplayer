@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The aspect-ratio playback-menu action now opens a submenu with every mode
+  for direct selection instead of cycling one mode per click
+- The Shuffle playback-menu row now appears only when the playlist contains
+  more than one entry
 - Playlist previous/next buttons now appear only when the playlist contains
   more than one entry; the control bar no longer reserves their space in its
   responsive width tiers for a single-entry or empty playlist
@@ -24,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Stretch aspect-ratio mode now actually stretches the video to the window:
+  mpv's legacy `-1` aspect value only prefers the container aspect, so the
+  player now uses mpv's real no-keepaspect scaling mode instead
 - Playlist previous/next navigation now skips entries mpv reports as having
   no playable audio or video data; stepping backward onto such an entry no
   longer immediately ejects playback forward again
