@@ -79,6 +79,8 @@ Rectangle {
     height: layout.implicitHeight + 14
     radius: Theme.cornerRadiusL
     color: Theme.overlaySurface
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
     border.width: 1
     border.color: Theme.outlineMedium
     clip: true
@@ -174,11 +176,12 @@ Rectangle {
         anchors.bottomMargin: 8
         spacing: 0
 
-        // seek slider across the top edge
+        // seek slider across the top edge; media playback direction stays LTR in RTL
         DSlider {
             id: seekSlider
             Layout.fillWidth: true
             Layout.bottomMargin: 6
+            LayoutMirroring.enabled: false
             minimum: 0
             maximum: 1000
             step: 1
@@ -265,6 +268,8 @@ Rectangle {
 
             Row {
                 id: centerControls
+                LayoutMirroring.enabled: false
+                LayoutMirroring.childrenInherit: true
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
                 width: implicitWidth
@@ -326,6 +331,7 @@ Rectangle {
 
             StyledText {
                 id: timeText
+                LayoutMirroring.enabled: false
                 anchors.left: centerControls.right
                 anchors.leftMargin: bar.timeSpacing
                 anchors.verticalCenter: parent.verticalCenter
@@ -434,8 +440,13 @@ Rectangle {
         function openAbove(anchor) {
             parent = anchor;
             const anchorX = anchor.mapToItem(null, 0, 0).x;
-            const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
-            x = fitsRight ? 0 : anchor.width - width;
+            if (I18n.isRtl) {
+                const fitsLeft = anchorX + anchor.width - width >= Style.menuScreenMargin;
+                x = fitsLeft ? anchor.width - width : 0;
+            } else {
+                const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
+                x = fitsRight ? 0 : anchor.width - width;
+            }
             y = Qt.binding(() => -height - 8);
             open();
         }
@@ -486,6 +497,7 @@ Rectangle {
             iconName: "audiotrack"
             text: I18n.tr("Audio track", "playback options menu item")
             submenu: true
+            trailingIconName: I18n.isRtl ? "chevron_left" : "chevron_right"
             onClicked: playbackMenu.openSubmenu(audioMenu, overflowAudioRow)
         }
         DMenuItem {
@@ -494,6 +506,7 @@ Rectangle {
             iconName: "subtitles"
             text: I18n.tr("Subtitles", "playback options menu item")
             submenu: true
+            trailingIconName: I18n.isRtl ? "chevron_left" : "chevron_right"
             onClicked: playbackMenu.openSubmenu(subtitleMenu, overflowSubtitleRow)
         }
         DMenuItem {
@@ -514,6 +527,7 @@ Rectangle {
             shortcutText: bar.aspectModeText
             enabled: player.hasVideo
             submenu: true
+            trailingIconName: I18n.isRtl ? "chevron_left" : "chevron_right"
             onClicked: playbackMenu.openSubmenu(aspectMenu, aspectRow)
         }
         DMenuDivider {}

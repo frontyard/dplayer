@@ -455,13 +455,6 @@
     "comment": ""
   },
   {
-    "term": "Enable window resizing in Settings",
-    "translation": "",
-    "context": "window header fit button disabled tooltip",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Encoder",
     "translation": "",
     "context": "media information metadata encoder row",

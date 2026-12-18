@@ -8,49 +8,49 @@
   {
     "term": "%1 (%2)",
     "context": "%1 (%2)",
-    "reference": "Modules/InfoPanel.qml:140, Modules/PlayerWindow.qml:313",
+    "reference": "Modules/InfoPanel.qml:142, Modules/PlayerWindow.qml:313",
     "comment": "track label with title then language code"
   },
   {
     "term": "%1 GiB",
     "context": "%1 GiB",
-    "reference": "Modules/InfoPanel.qml:32",
+    "reference": "Modules/InfoPanel.qml:34",
     "comment": "file size in gibibytes"
   },
   {
     "term": "%1 Mb/s",
     "context": "%1 Mb/s",
-    "reference": "Modules/InfoPanel.qml:40",
+    "reference": "Modules/InfoPanel.qml:42",
     "comment": "bitrate in megabits per second"
   },
   {
     "term": "%1 MiB",
     "context": "%1 MiB",
-    "reference": "Modules/InfoPanel.qml:33",
+    "reference": "Modules/InfoPanel.qml:35",
     "comment": "file size in mebibytes"
   },
   {
     "term": "%1 fps",
     "context": "%1 fps",
-    "reference": "Modules/InfoPanel.qml:71",
+    "reference": "Modules/InfoPanel.qml:73",
     "comment": "video framerate"
   },
   {
     "term": "%1 kHz",
     "context": "%1 kHz",
-    "reference": "Modules/InfoPanel.qml:78",
+    "reference": "Modules/InfoPanel.qml:80",
     "comment": "audio sample rate"
   },
   {
     "term": "%1 kb/s",
     "context": "%1 kb/s",
-    "reference": "Modules/InfoPanel.qml:41",
+    "reference": "Modules/InfoPanel.qml:43",
     "comment": "bitrate in kilobits per second"
   },
   {
     "term": "%1 × %2",
     "context": "%1 × %2",
-    "reference": "Modules/InfoPanel.qml:148, Modules/InfoPanel.qml:277, Modules/InfoPanel.qml:299",
+    "reference": "Modules/InfoPanel.qml:150, Modules/InfoPanel.qml:279, Modules/InfoPanel.qml:301",
     "comment": "video resolution width then height"
   },
   {
@@ -74,13 +74,13 @@
   {
     "term": "%1×",
     "context": "%1×",
-    "reference": "Modules/ControlsBar.qml:29, Modules/InfoPanel.qml:336",
+    "reference": "Modules/ControlsBar.qml:30, Modules/InfoPanel.qml:338",
     "comment": "playback speed"
   },
   {
     "term": "3D layout",
     "context": "3D layout",
-    "reference": "Modules/InfoPanel.qml:305",
+    "reference": "Modules/InfoPanel.qml:307",
     "comment": "media information stereo video layout row"
   },
   {
@@ -104,7 +104,7 @@
   {
     "term": "Album",
     "context": "Album",
-    "reference": "Modules/InfoPanel.qml:182",
+    "reference": "Modules/InfoPanel.qml:184",
     "comment": "media information metadata album row"
   },
   {
@@ -122,37 +122,37 @@
   {
     "term": "Artist",
     "context": "Artist",
-    "reference": "Modules/InfoPanel.qml:181",
+    "reference": "Modules/InfoPanel.qml:183",
     "comment": "media information metadata artist row"
   },
   {
     "term": "Aspect ratio",
     "context": "Aspect ratio",
-    "reference": "Modules/ControlsBar.qml:498, Modules/InfoPanel.qml:281",
+    "reference": "Modules/ControlsBar.qml:526, Modules/InfoPanel.qml:283",
     "comment": "media information aspect ratio row | playback options menu item"
   },
   {
     "term": "Aspect ratio: %1",
     "context": "Aspect ratio: %1",
-    "reference": "Modules/PlayerWindow.qml:1198",
+    "reference": "Modules/PlayerWindow.qml:1208",
     "comment": "osd selected aspect ratio mode"
   },
   {
     "term": "Audio",
     "context": "Audio",
-    "reference": "Modules/InfoPanel.qml:317",
+    "reference": "Modules/InfoPanel.qml:319",
     "comment": "media information audio section"
   },
   {
     "term": "Audio %1",
     "context": "Audio %1",
-    "reference": "Modules/InfoPanel.qml:117, Modules/PlayerWindow.qml:320",
+    "reference": "Modules/InfoPanel.qml:119, Modules/PlayerWindow.qml:320",
     "comment": "numbered audio track label"
   },
   {
     "term": "Audio track",
     "context": "Audio track",
-    "reference": "Modules/ControlsBar.qml:251, Modules/ControlsBar.qml:451",
+    "reference": "Modules/ControlsBar.qml:362, Modules/ControlsBar.qml:498",
     "comment": "controls bar tooltip | playback options menu item"
   },
   {
@@ -182,7 +182,7 @@
   {
     "term": "Bitrate",
     "context": "Bitrate",
-    "reference": "Modules/InfoPanel.qml:308, Modules/InfoPanel.qml:327",
+    "reference": "Modules/InfoPanel.qml:310, Modules/InfoPanel.qml:329",
     "comment": "media information bitrate row"
   },
   {
@@ -200,25 +200,25 @@
   {
     "term": "Channels",
     "context": "Channels",
-    "reference": "Modules/InfoPanel.qml:321",
+    "reference": "Modules/InfoPanel.qml:323",
     "comment": "media information audio channels row"
   },
   {
     "term": "Chapters",
     "context": "Chapters",
-    "reference": "Modules/InfoPanel.qml:213",
+    "reference": "Modules/InfoPanel.qml:215",
     "comment": "media information chapters section"
   },
   {
     "term": "Chroma location",
     "context": "Chroma location",
-    "reference": "Modules/InfoPanel.qml:294",
+    "reference": "Modules/InfoPanel.qml:296",
     "comment": "media information chroma location row"
   },
   {
     "term": "Clear playlist",
     "context": "Clear playlist",
-    "reference": "Modules/PlaylistPanel.qml:45",
+    "reference": "Modules/PlaylistPanel.qml:47",
     "comment": "playlist panel clear button tooltip"
   },
   {
@@ -230,31 +230,31 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/InfoPanel.qml:376, Modules/PlaylistPanel.qml:57, Modules/SettingsWindow.qml:95, Modules/WindowHeader.qml:128, Modules/WindowHeader.qml:129",
+    "reference": "Modules/InfoPanel.qml:378, Modules/PlaylistPanel.qml:59, Modules/SettingsWindow.qml:95, Modules/WindowHeader.qml:140, Modules/WindowHeader.qml:141",
     "comment": "media information panel close button tooltip | playlist panel close button tooltip | window close button tooltip"
   },
   {
     "term": "Codec",
     "context": "Codec",
-    "reference": "Modules/InfoPanel.qml:274, Modules/InfoPanel.qml:318",
+    "reference": "Modules/InfoPanel.qml:276, Modules/InfoPanel.qml:320",
     "comment": "media information codec row"
   },
   {
     "term": "Color matrix",
     "context": "Color matrix",
-    "reference": "Modules/InfoPanel.qml:290",
+    "reference": "Modules/InfoPanel.qml:292",
     "comment": "media information color matrix row"
   },
   {
     "term": "Color primaries",
     "context": "Color primaries",
-    "reference": "Modules/InfoPanel.qml:291",
+    "reference": "Modules/InfoPanel.qml:293",
     "comment": "media information color primaries row"
   },
   {
     "term": "Color range",
     "context": "Color range",
-    "reference": "Modules/InfoPanel.qml:293",
+    "reference": "Modules/InfoPanel.qml:295",
     "comment": "media information color range row"
   },
   {
@@ -266,13 +266,13 @@
   {
     "term": "Color transfer",
     "context": "Color transfer",
-    "reference": "Modules/InfoPanel.qml:292",
+    "reference": "Modules/InfoPanel.qml:294",
     "comment": "media information color transfer row"
   },
   {
     "term": "Comment",
     "context": "Comment",
-    "reference": "Modules/InfoPanel.qml:185",
+    "reference": "Modules/InfoPanel.qml:187",
     "comment": "media information metadata comment row"
   },
   {
@@ -296,19 +296,19 @@
   {
     "term": "Count",
     "context": "Count",
-    "reference": "Modules/InfoPanel.qml:217",
+    "reference": "Modules/InfoPanel.qml:219",
     "comment": "media information chapter count row"
   },
   {
     "term": "Crop",
     "context": "Crop",
-    "reference": "Modules/InfoPanel.qml:299",
+    "reference": "Modules/InfoPanel.qml:301",
     "comment": "media information crop size row"
   },
   {
     "term": "Current",
     "context": "Current",
-    "reference": "Modules/InfoPanel.qml:226",
+    "reference": "Modules/InfoPanel.qml:228",
     "comment": "media information current chapter row"
   },
   {
@@ -344,7 +344,7 @@
   {
     "term": "Date",
     "context": "Date",
-    "reference": "Modules/InfoPanel.qml:183",
+    "reference": "Modules/InfoPanel.qml:185",
     "comment": "media information metadata date row"
   },
   {
@@ -362,13 +362,13 @@
   {
     "term": "Drop a file or open one with dvideo",
     "context": "Drop a file or open one with dvideo",
-    "reference": "Modules/PlayerWindow.qml:1006",
+    "reference": "Modules/PlayerWindow.qml:1009",
     "comment": "empty state"
   },
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/InfoPanel.qml:266",
+    "reference": "Modules/InfoPanel.qml:268",
     "comment": "media information duration row"
   },
   {
@@ -386,25 +386,19 @@
   {
     "term": "Empty",
     "context": "Empty",
-    "reference": "Modules/PlaylistPanel.qml:143",
+    "reference": "Modules/PlaylistPanel.qml:145",
     "comment": "empty playlist"
-  },
-  {
-    "term": "Enable window resizing in Settings",
-    "context": "Enable window resizing in Settings",
-    "reference": "Modules/PlayerWindow.qml:1340",
-    "comment": "window header fit button disabled tooltip"
   },
   {
     "term": "Encoder",
     "context": "Encoder",
-    "reference": "Modules/InfoPanel.qml:186",
+    "reference": "Modules/InfoPanel.qml:188",
     "comment": "media information metadata encoder row"
   },
   {
     "term": "Exit fullscreen",
     "context": "Exit fullscreen",
-    "reference": "Modules/WindowHeader.qml:115, Modules/WindowHeader.qml:116",
+    "reference": "Modules/WindowHeader.qml:127, Modules/WindowHeader.qml:128",
     "comment": "window fullscreen button tooltip"
   },
   {
@@ -416,31 +410,31 @@
   {
     "term": "File",
     "context": "File",
-    "reference": "Modules/InfoPanel.qml:259",
+    "reference": "Modules/InfoPanel.qml:261",
     "comment": "media information file section"
   },
   {
     "term": "Fit window to video",
     "context": "Fit window to video",
-    "reference": "Modules/PlayerWindow.qml:1351",
+    "reference": "Modules/PlayerWindow.qml:1376",
     "comment": "window header fit button tooltip"
   },
   {
     "term": "Format",
     "context": "Format",
-    "reference": "Modules/InfoPanel.qml:263",
+    "reference": "Modules/InfoPanel.qml:265",
     "comment": "media information container format row"
   },
   {
     "term": "Framerate",
     "context": "Framerate",
-    "reference": "Modules/InfoPanel.qml:284",
+    "reference": "Modules/InfoPanel.qml:286",
     "comment": "media information framerate row"
   },
   {
     "term": "Fullscreen",
     "context": "Fullscreen",
-    "reference": "Modules/SettingsKeyboardPage.qml:100, Modules/WindowHeader.qml:115, Modules/WindowHeader.qml:116",
+    "reference": "Modules/SettingsKeyboardPage.qml:100, Modules/WindowHeader.qml:127, Modules/WindowHeader.qml:128",
     "comment": "keyboard shortcut row title | window fullscreen button tooltip"
   },
   {
@@ -452,7 +446,7 @@
   {
     "term": "Genre",
     "context": "Genre",
-    "reference": "Modules/InfoPanel.qml:184",
+    "reference": "Modules/InfoPanel.qml:186",
     "comment": "media information metadata genre row"
   },
   {
@@ -470,7 +464,7 @@
   {
     "term": "HW decode",
     "context": "HW decode",
-    "reference": "Modules/InfoPanel.qml:311",
+    "reference": "Modules/InfoPanel.qml:313",
     "comment": "media information hardware decoder row"
   },
   {
@@ -488,7 +482,7 @@
   {
     "term": "Info",
     "context": "Info",
-    "reference": "Modules/InfoPanel.qml:370",
+    "reference": "Modules/InfoPanel.qml:372",
     "comment": "media information panel title"
   },
   {
@@ -530,7 +524,7 @@
   {
     "term": "Loop file",
     "context": "Loop file",
-    "reference": "Modules/ControlsBar.qml:439, Modules/PlayerWindow.qml:527, Modules/SettingsKeyboardPage.qml:72",
+    "reference": "Modules/ControlsBar.qml:466, Modules/PlayerWindow.qml:527, Modules/SettingsKeyboardPage.qml:72",
     "comment": "keyboard shortcut row title | osd loop enabled | playback options menu item"
   },
   {
@@ -554,7 +548,7 @@
   {
     "term": "Media information",
     "context": "Media information",
-    "reference": "Modules/ControlsBar.qml:394, Modules/ControlsBar.qml:488",
+    "reference": "Modules/ControlsBar.qml:415, Modules/ControlsBar.qml:515",
     "comment": "controls bar tooltip | playback options menu item"
   },
   {
@@ -566,13 +560,13 @@
   {
     "term": "Metadata",
     "context": "Metadata",
-    "reference": "Modules/InfoPanel.qml:189",
+    "reference": "Modules/InfoPanel.qml:191",
     "comment": "media information metadata section"
   },
   {
     "term": "Minimize",
     "context": "Minimize",
-    "reference": "Modules/WindowHeader.qml:99, Modules/WindowHeader.qml:100",
+    "reference": "Modules/WindowHeader.qml:109, Modules/WindowHeader.qml:110",
     "comment": "window minimize button tooltip"
   },
   {
@@ -596,7 +590,7 @@
   {
     "term": "Mute",
     "context": "Mute",
-    "reference": "Modules/ControlsBar.qml:222",
+    "reference": "Modules/ControlsBar.qml:241",
     "comment": "controls bar tooltip"
   },
   {
@@ -614,13 +608,13 @@
   {
     "term": "Name",
     "context": "Name",
-    "reference": "Modules/InfoPanel.qml:260",
+    "reference": "Modules/InfoPanel.qml:262",
     "comment": "media information file name row"
   },
   {
     "term": "Next in playlist",
     "context": "Next in playlist",
-    "reference": "Modules/ControlsBar.qml:328",
+    "reference": "Modules/ControlsBar.qml:321",
     "comment": "controls bar tooltip"
   },
   {
@@ -662,7 +656,7 @@
   {
     "term": "Open file",
     "context": "Open file",
-    "reference": "Modules/ControlsBar.qml:403, Modules/SettingsKeyboardPage.qml:115",
+    "reference": "Modules/ControlsBar.qml:424, Modules/SettingsKeyboardPage.qml:115",
     "comment": "controls bar tooltip | keyboard shortcut row title"
   },
   {
@@ -686,19 +680,19 @@
   {
     "term": "Original",
     "context": "Original",
-    "reference": "Modules/PlayerWindow.qml:1143",
+    "reference": "Modules/PlayerWindow.qml:1152",
     "comment": "aspect ratio mode option"
   },
   {
     "term": "Path",
     "context": "Path",
-    "reference": "Modules/InfoPanel.qml:267",
+    "reference": "Modules/InfoPanel.qml:269",
     "comment": "media information file path row"
   },
   {
     "term": "Pause",
     "context": "Pause",
-    "reference": "Modules/ControlsBar.qml:311, Modules/PlayerWindow.qml:262",
+    "reference": "Modules/ControlsBar.qml:304, Modules/PlayerWindow.qml:262",
     "comment": "controls bar tooltip | osd playback state"
   },
   {
@@ -710,19 +704,19 @@
   {
     "term": "Pixel aspect ratio",
     "context": "Pixel aspect ratio",
-    "reference": "Modules/InfoPanel.qml:297",
+    "reference": "Modules/InfoPanel.qml:299",
     "comment": "media information pixel aspect ratio row"
   },
   {
     "term": "Pixel format",
     "context": "Pixel format",
-    "reference": "Modules/InfoPanel.qml:289",
+    "reference": "Modules/InfoPanel.qml:291",
     "comment": "media information pixel format row"
   },
   {
     "term": "Play",
     "context": "Play",
-    "reference": "Modules/ControlsBar.qml:311, Modules/PlayerWindow.qml:262",
+    "reference": "Modules/ControlsBar.qml:304, Modules/PlayerWindow.qml:262",
     "comment": "controls bar tooltip | osd playback state"
   },
   {
@@ -734,43 +728,43 @@
   {
     "term": "Playback",
     "context": "Playback",
-    "reference": "Modules/InfoPanel.qml:333, Modules/SettingsContent.qml:20, Modules/SettingsKeyboardPage.qml:9, Modules/SettingsSidebar.qml:62",
+    "reference": "Modules/InfoPanel.qml:335, Modules/SettingsContent.qml:20, Modules/SettingsKeyboardPage.qml:9, Modules/SettingsSidebar.qml:62",
     "comment": "keyboard shortcuts playback section title | media information playback section | settings sidebar tab label"
   },
   {
     "term": "Playback options",
     "context": "Playback options",
-    "reference": "Modules/ControlsBar.qml:409",
+    "reference": "Modules/ControlsBar.qml:430",
     "comment": "controls bar tooltip"
   },
   {
     "term": "Playlist",
     "context": "Playlist",
-    "reference": "Modules/ControlsBar.qml:215",
+    "reference": "Modules/ControlsBar.qml:234",
     "comment": "controls bar tooltip"
   },
   {
     "term": "Playlist (%1)",
     "context": "Playlist (%1)",
-    "reference": "Modules/PlaylistPanel.qml:39",
+    "reference": "Modules/PlaylistPanel.qml:41",
     "comment": "playlist panel title with entry count"
   },
   {
     "term": "Position",
     "context": "Position",
-    "reference": "Modules/InfoPanel.qml:334",
+    "reference": "Modules/InfoPanel.qml:336",
     "comment": "media information playback position row"
   },
   {
     "term": "Previous in playlist",
     "context": "Previous in playlist",
-    "reference": "Modules/ControlsBar.qml:289",
+    "reference": "Modules/ControlsBar.qml:281",
     "comment": "controls bar tooltip"
   },
   {
     "term": "Profile",
     "context": "Profile",
-    "reference": "Modules/InfoPanel.qml:276, Modules/InfoPanel.qml:320",
+    "reference": "Modules/InfoPanel.qml:278, Modules/InfoPanel.qml:322",
     "comment": "media information codec profile row"
   },
   {
@@ -800,7 +794,7 @@
   {
     "term": "Remove from playlist",
     "context": "Remove from playlist",
-    "reference": "Modules/PlaylistPanel.qml:124",
+    "reference": "Modules/PlaylistPanel.qml:126",
     "comment": "playlist entry remove button tooltip"
   },
   {
@@ -818,7 +812,7 @@
   {
     "term": "Resolution",
     "context": "Resolution",
-    "reference": "Modules/InfoPanel.qml:277",
+    "reference": "Modules/InfoPanel.qml:279",
     "comment": "media information resolution row"
   },
   {
@@ -830,19 +824,19 @@
   {
     "term": "Rotation",
     "context": "Rotation",
-    "reference": "Modules/InfoPanel.qml:302",
+    "reference": "Modules/InfoPanel.qml:304",
     "comment": "media information rotation row"
   },
   {
     "term": "Sample format",
     "context": "Sample format",
-    "reference": "Modules/InfoPanel.qml:324",
+    "reference": "Modules/InfoPanel.qml:326",
     "comment": "media information audio sample format row"
   },
   {
     "term": "Sample rate",
     "context": "Sample rate",
-    "reference": "Modules/InfoPanel.qml:323",
+    "reference": "Modules/InfoPanel.qml:325",
     "comment": "media information sample rate row"
   },
   {
@@ -872,7 +866,7 @@
   {
     "term": "Seek backward",
     "context": "Seek backward",
-    "reference": "Modules/ControlsBar.qml:299, Modules/ControlsBar.qml:459, Modules/SettingsKeyboardPage.qml:17",
+    "reference": "Modules/ControlsBar.qml:292, Modules/ControlsBar.qml:477, Modules/SettingsKeyboardPage.qml:17",
     "comment": "controls bar tooltip | keyboard shortcut row title | playback options menu item"
   },
   {
@@ -890,7 +884,7 @@
   {
     "term": "Seek forward",
     "context": "Seek forward",
-    "reference": "Modules/ControlsBar.qml:317, Modules/ControlsBar.qml:469, Modules/SettingsKeyboardPage.qml:22",
+    "reference": "Modules/ControlsBar.qml:310, Modules/ControlsBar.qml:487, Modules/SettingsKeyboardPage.qml:22",
     "comment": "controls bar tooltip | keyboard shortcut row title | playback options menu item"
   },
   {
@@ -920,7 +914,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Modules/ControlsBar.qml:509, Modules/SettingsKeyboardPage.qml:131, Modules/SettingsWindow.qml:94",
+    "reference": "Modules/ControlsBar.qml:536, Modules/SettingsKeyboardPage.qml:131, Modules/SettingsWindow.qml:94",
     "comment": "keyboard shortcuts settings section title | playback options menu item | settings window header title"
   },
   {
@@ -956,7 +950,7 @@
   {
     "term": "Shuffle",
     "context": "Shuffle",
-    "reference": "Modules/ControlsBar.qml:430",
+    "reference": "Modules/ControlsBar.qml:457",
     "comment": "playback options menu item"
   },
   {
@@ -974,7 +968,7 @@
   {
     "term": "Size",
     "context": "Size",
-    "reference": "Modules/InfoPanel.qml:265",
+    "reference": "Modules/InfoPanel.qml:267",
     "comment": "media information file size row"
   },
   {
@@ -986,7 +980,7 @@
   {
     "term": "Speed",
     "context": "Speed",
-    "reference": "Modules/InfoPanel.qml:336",
+    "reference": "Modules/InfoPanel.qml:338",
     "comment": "media information playback speed row"
   },
   {
@@ -1022,13 +1016,13 @@
   {
     "term": "Stretch",
     "context": "Stretch",
-    "reference": "Modules/PlayerWindow.qml:1145",
+    "reference": "Modules/PlayerWindow.qml:1154",
     "comment": "aspect ratio mode option"
   },
   {
     "term": "Subtitle %1",
     "context": "Subtitle %1",
-    "reference": "Modules/InfoPanel.qml:119, Modules/PlayerWindow.qml:323",
+    "reference": "Modules/InfoPanel.qml:121, Modules/PlayerWindow.qml:323",
     "comment": "numbered subtitle track label"
   },
   {
@@ -1046,7 +1040,7 @@
   {
     "term": "Subtitles",
     "context": "Subtitles",
-    "reference": "Modules/ControlsBar.qml:367, Modules/ControlsBar.qml:480, Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:83",
+    "reference": "Modules/ControlsBar.qml:389, Modules/ControlsBar.qml:507, Modules/SettingsContent.qml:20, Modules/SettingsSidebar.qml:83",
     "comment": "controls bar tooltip | playback options menu item | settings sidebar tab label"
   },
   {
@@ -1106,7 +1100,7 @@
   {
     "term": "Title",
     "context": "Title",
-    "reference": "Modules/InfoPanel.qml:180",
+    "reference": "Modules/InfoPanel.qml:182",
     "comment": "media information metadata title row"
   },
   {
@@ -1118,13 +1112,13 @@
   {
     "term": "Tracks",
     "context": "Tracks",
-    "reference": "Modules/InfoPanel.qml:197, Modules/SettingsKeyboardPage.qml:78",
+    "reference": "Modules/InfoPanel.qml:199, Modules/SettingsKeyboardPage.qml:78",
     "comment": "keyboard shortcuts tracks section title | media information tracks section"
   },
   {
     "term": "Unmute",
     "context": "Unmute",
-    "reference": "Modules/ControlsBar.qml:222",
+    "reference": "Modules/ControlsBar.qml:241",
     "comment": "controls bar tooltip"
   },
   {
@@ -1142,13 +1136,13 @@
   {
     "term": "Video",
     "context": "Video",
-    "reference": "Modules/InfoPanel.qml:273",
+    "reference": "Modules/InfoPanel.qml:275",
     "comment": "media information video section"
   },
   {
     "term": "Video %1",
     "context": "Video %1",
-    "reference": "Modules/InfoPanel.qml:121, Modules/PlayerWindow.qml:326",
+    "reference": "Modules/InfoPanel.qml:123, Modules/PlayerWindow.qml:326",
     "comment": "numbered video track label"
   },
   {
@@ -1244,13 +1238,13 @@
   {
     "term": "default",
     "context": "default",
-    "reference": "Modules/InfoPanel.qml:159",
+    "reference": "Modules/InfoPanel.qml:161",
     "comment": "track flag shown in media information"
   },
   {
     "term": "external",
     "context": "external",
-    "reference": "Modules/InfoPanel.qml:163",
+    "reference": "Modules/InfoPanel.qml:165",
     "comment": "track flag shown in media information"
   },
   {
@@ -1268,13 +1262,13 @@
   {
     "term": "forced",
     "context": "forced",
-    "reference": "Modules/InfoPanel.qml:161",
+    "reference": "Modules/InfoPanel.qml:163",
     "comment": "track flag shown in media information"
   },
   {
     "term": "hearing impaired",
     "context": "hearing impaired",
-    "reference": "Modules/InfoPanel.qml:165",
+    "reference": "Modules/InfoPanel.qml:167",
     "comment": "accessibility track flag shown in media information"
   },
   {
@@ -1340,7 +1334,7 @@
   {
     "term": "visually impaired",
     "context": "visually impaired",
-    "reference": "Modules/InfoPanel.qml:167",
+    "reference": "Modules/InfoPanel.qml:169",
     "comment": "accessibility track flag shown in media information"
   }
 ]

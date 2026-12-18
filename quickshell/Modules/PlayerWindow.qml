@@ -1358,11 +1358,11 @@ FloatingWindow {
             title: ""
             titleAlignment: Text.AlignLeft
             actionBackgroundColor: Theme.overlaySurface
+            showExtraActions: SettingsData.resizeWindowToVideo
             onCloseRequested: window.performClose()
 
             Item {
                 id: fitButtonContainer
-                readonly property string enableResizeTooltip: I18n.tr("Enable window resizing in Settings", "window header fit button disabled tooltip")
                 width: fitButton.implicitWidth
                 height: fitButton.implicitHeight
 
@@ -1373,24 +1373,9 @@ FloatingWindow {
                     iconSize: Theme.iconSizeSmall
                     iconColor: Theme.surfaceVariantText
                     backgroundColor: Theme.overlaySurface
-                    tooltipText: SettingsData.resizeWindowToVideo ? I18n.tr("Fit window to video", "window header fit button tooltip") : fitButtonContainer.enableResizeTooltip
-                    enabled: player.hasVideo && SettingsData.resizeWindowToVideo
+                    tooltipText: I18n.tr("Fit window to video", "window header fit button tooltip")
+                    enabled: player.hasVideo
                     onClicked: window.fitWindowToVideo()
-                }
-
-                MouseArea {
-                    id: fitDisabledHover
-                    anchors.fill: parent
-                    enabled: !SettingsData.resizeWindowToVideo
-                    hoverEnabled: enabled
-                    acceptedButtons: Qt.NoButton
-                }
-
-                DTooltipHost {
-                    text: fitButtonContainer.enableResizeTooltip
-                    target: fitButton
-                    hoverArea: fitDisabledHover
-                    enabled: !SettingsData.resizeWindowToVideo
                 }
             }
         }

@@ -14,6 +14,8 @@ Rectangle {
     signal closeRequested
 
     visible: open
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
     onOpenChanged: {
         if (open)
             Qt.callLater(() => list.revealIndex(player.playlistPos));

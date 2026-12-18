@@ -7,12 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Arabic interface translation with right-to-left layout mirroring across
+  the player chrome; the seek timeline and media transport order stay
+  left-to-right following media-player convention
+
 ### Changed
 
 - The aspect-ratio playback-menu action now opens a submenu with every mode
   for direct selection instead of cycling one mode per click
 - The Shuffle playback-menu row now appears only when the playlist contains
   more than one entry
+- The fit-window header button now appears only when window resizing is
+  enabled instead of staying visible with a disabled-state hint
 - Playlist previous/next buttons now appear only when the playlist contains
   more than one entry; the control bar no longer reserves their space in its
   responsive width tiers for a single-entry or empty playlist

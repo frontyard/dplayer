@@ -14,6 +14,8 @@ Rectangle {
     signal closeRequested
 
     visible: open
+    LayoutMirroring.enabled: I18n.isRtl
+    LayoutMirroring.childrenInherit: true
     width: 360
     color: Theme.overlaySurface
     radius: Theme.cornerRadiusL

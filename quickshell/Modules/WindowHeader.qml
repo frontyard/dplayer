@@ -19,10 +19,11 @@ Item {
     property bool closeEnabled: true
     property string closeTooltipText: ""
     property color actionBackgroundColor: "transparent"
+    property bool showExtraActions: true
     default property alias actions: extraActions.data
 
     readonly property bool compositorDecorated: controls !== null && !Host.ownWindowDecorations
-    readonly property bool hasActions: extraActions.implicitWidth > 0
+    readonly property bool hasActions: showExtraActions && extraActions.implicitWidth > 0
     readonly property bool collapsed: compositorDecorated && !hasActions
     readonly property bool centered: titleAlignment === Text.AlignHCenter
     readonly property real edgeInset: horizontalPadding >= 0 ? horizontalPadding : Style.windowInset
@@ -30,6 +31,15 @@ Item {
     readonly property real buttonsReserve: buttons.width + edgeInset + titleGap
 
     signal closeRequested
+
+    function relayoutActions() {
+        extraActions.forceLayout();
+        buttons.forceLayout();
+    }
+
+    function queueActionsLayout() {
+        Qt.callLater(relayoutActions);
+    }
 
     implicitHeight: collapsed ? verticalPadding : Math.max(buttons.implicitHeight, titleColumn.implicitHeight) + verticalPadding * 2
     height: implicitHeight
@@ -105,6 +115,8 @@ Item {
             id: extraActions
             anchors.verticalCenter: parent.verticalCenter
             spacing: Style.windowInset
+            visible: root.showExtraActions
+            onVisibleChanged: root.queueActionsLayout()
         }
 
         WindowButton {

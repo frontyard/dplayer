@@ -1,0 +1,671 @@
+{
+  " or ": {
+    " or ": " أو "
+  },
+  "%1 (%2)": {
+    "%1 (%2)": "%1 (%2)"
+  },
+  "%1 GiB": {
+    "%1 GiB": "%1 GiB"
+  },
+  "%1 Mb/s": {
+    "%1 Mb/s": "%1 Mb/s"
+  },
+  "%1 MiB": {
+    "%1 MiB": "%1 MiB"
+  },
+  "%1 fps": {
+    "%1 fps": "%1 إطار/ث"
+  },
+  "%1 kHz": {
+    "%1 kHz": "%1 kHz"
+  },
+  "%1 kb/s": {
+    "%1 kb/s": "%1 kb/s"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1 — %2": {
+    "%1 — %2": "%2 — %1"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1، عدد المطابقات: %2"
+  },
+  "%1, 1 match": {
+    "%1, 1 match": "%1، مطابقة واحدة"
+  },
+  "%1×": {
+    "%1×": "%1×"
+  },
+  "3D layout": {
+    "3D layout": "التخطيط ثلاثي الأبعاد"
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "حول"
+  },
+  "Add to playlist": {
+    "Add to playlist": "إضافة إلى قائمة التشغيل"
+  },
+  "Album": {
+    "Album": "الألبوم"
+  },
+  "Amber": {
+    "Amber": "كهرماني"
+  },
+  "Appearance": {
+    "Appearance": "المظهر"
+  },
+  "Artist": {
+    "Artist": "الفنان"
+  },
+  "Aspect ratio": {
+    "Aspect ratio": "نسبة العرض إلى الارتفاع"
+  },
+  "Aspect ratio: %1": {
+    "Aspect ratio: %1": "نسبة العرض إلى الارتفاع: %1"
+  },
+  "Audio": {
+    "Audio": "الصوت"
+  },
+  "Audio %1": {
+    "Audio %1": "المسار الصوتي %1"
+  },
+  "Audio track": {
+    "Audio track": "المسار الصوتي"
+  },
+  "Audio: %1": {
+    "Audio: %1": "الصوت: %1"
+  },
+  "Auto-hide controls": {
+    "Auto-hide controls": "إخفاء عناصر التحكم تلقائيًا"
+  },
+  "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": {
+    "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": "ملاءمة النافذة تلقائيًا لنسبة أبعاد الفيديو عند بدء التشغيل وتفعيل زر الملاءمة. يعمل هذا فقط عندما تكون نافذة dvideo عائمة؛ أما النوافذ المتجانبة فيحدد مدير النوافذ حجمها."
+  },
+  "Backend": {
+    "Backend": "الخدمة الخلفية"
+  },
+  "Bitrate": {
+    "Bitrate": "معدل البت"
+  },
+  "Blue": {
+    "Blue": "أزرق"
+  },
+  "Bottom": {
+    "Bottom": "أسفل"
+  },
+  "Channels": {
+    "Channels": "القنوات"
+  },
+  "Chapters": {
+    "Chapters": "الفصول"
+  },
+  "Chroma location": {
+    "Chroma location": "موضع الكروما"
+  },
+  "Clear playlist": {
+    "Clear playlist": "مسح قائمة التشغيل"
+  },
+  "Clear search or close settings": {
+    "Clear search or close settings": "مسح البحث أو إغلاق الإعدادات"
+  },
+  "Close": {
+    "Close": "إغلاق"
+  },
+  "Codec": {
+    "Codec": "الكودك"
+  },
+  "Color matrix": {
+    "Color matrix": "مصفوفة الألوان"
+  },
+  "Color primaries": {
+    "Color primaries": "الألوان الأولية"
+  },
+  "Color range": {
+    "Color range": "نطاق الألوان"
+  },
+  "Color scheme the player follows.": {
+    "Color scheme the player follows.": "نظام الألوان الذي يتبعه المشغل."
+  },
+  "Color transfer": {
+    "Color transfer": "دالة النقل اللوني"
+  },
+  "Comment": {
+    "Comment": "التعليق"
+  },
+  "Connected": {
+    "Connected": "متصل"
+  },
+  "Controls hide delay": {
+    "Controls hide delay": "تأخير إخفاء عناصر التحكم"
+  },
+  "Coral": {
+    "Coral": "مرجاني"
+  },
+  "Count": {
+    "Count": "العدد"
+  },
+  "Crop": {
+    "Crop": "الاقتصاص"
+  },
+  "Current": {
+    "Current": "الحالي"
+  },
+  "Cyan": {
+    "Cyan": "سماوي"
+  },
+  "Cycle aspect ratio": {
+    "Cycle aspect ratio": "تبديل نسبة العرض إلى الارتفاع"
+  },
+  "Cycle audio track": {
+    "Cycle audio track": "تبديل المسار الصوتي"
+  },
+  "Cycle subtitle track": {
+    "Cycle subtitle track": "تبديل مسار الترجمة"
+  },
+  "Dark": {
+    "Dark": "داكن"
+  },
+  "Date": {
+    "Date": "التاريخ"
+  },
+  "Decrease playback speed": {
+    "Decrease playback speed": "خفض سرعة التشغيل"
+  },
+  "Distance from the bottom edge of the window.": {
+    "Distance from the bottom edge of the window.": "المسافة من الحافة السفلية للنافذة."
+  },
+  "Drop a file or open one with dvideo": {
+    "Drop a file or open one with dvideo": "أفلت ملفًا أو افتح واحدًا باستخدام dvideo"
+  },
+  "Duration": {
+    "Duration": "المدة"
+  },
+  "Dux Video": {
+    "Dux Video": "Dux Video"
+  },
+  "Dux Video Settings": {
+    "Dux Video Settings": "إعدادات Dux Video"
+  },
+  "Empty": {
+    "Empty": "فارغة"
+  },
+  "Encoder": {
+    "Encoder": "برنامج الترميز"
+  },
+  "Exit fullscreen": {
+    "Exit fullscreen": "الخروج من ملء الشاشة"
+  },
+  "Fade out the controls during playback. Move the mouse to bring them back.": {
+    "Fade out the controls during playback. Move the mouse to bring them back.": "إخفاء عناصر التحكم تدريجيًا أثناء التشغيل. حرّك الفأرة لإعادة إظهارها."
+  },
+  "File": {
+    "File": "الملف"
+  },
+  "Fit window to video": {
+    "Fit window to video": "ملاءمة النافذة للفيديو"
+  },
+  "Format": {
+    "Format": "التنسيق"
+  },
+  "Framerate": {
+    "Framerate": "معدل الإطارات"
+  },
+  "Fullscreen": {
+    "Fullscreen": "ملء الشاشة"
+  },
+  "General": {
+    "General": "عام"
+  },
+  "Genre": {
+    "Genre": "النوع"
+  },
+  "GitHub": {
+    "GitHub": "GitHub"
+  },
+  "Green": {
+    "Green": "أخضر"
+  },
+  "HW decode": {
+    "HW decode": "فك الترميز بالعتاد"
+  },
+  "How long the controls stay visible during playback before fading out.": {
+    "How long the controls stay visible during playback before fading out.": "المدة التي تبقى فيها عناصر التحكم ظاهرة أثناء التشغيل قبل أن تختفي تدريجيًا."
+  },
+  "Increase playback speed": {
+    "Increase playback speed": "زيادة سرعة التشغيل"
+  },
+  "Info": {
+    "Info": "معلومات"
+  },
+  "Interface": {
+    "Interface": "الواجهة"
+  },
+  "Interface and window": {
+    "Interface and window": "الواجهة والنافذة"
+  },
+  "Keyboard": {
+    "Keyboard": "لوحة المفاتيح"
+  },
+  "Language": {
+    "Language": "اللغة"
+  },
+  "Leave fullscreen or close panels": {
+    "Leave fullscreen or close panels": "الخروج من ملء الشاشة أو إغلاق اللوحات"
+  },
+  "Light": {
+    "Light": "فاتح"
+  },
+  "Loop file": {
+    "Loop file": "تكرار الملف"
+  },
+  "Loop off": {
+    "Loop off": "التكرار متوقف"
+  },
+  "Loop playlist": {
+    "Loop playlist": "تكرار قائمة التشغيل"
+  },
+  "MIT License": {
+    "MIT License": "رخصة MIT"
+  },
+  "Media information": {
+    "Media information": "معلومات الوسائط"
+  },
+  "Menu": {
+    "Menu": "القائمة"
+  },
+  "Metadata": {
+    "Metadata": "البيانات الوصفية"
+  },
+  "Minimize": {
+    "Minimize": "تصغير"
+  },
+  "Monochrome": {
+    "Monochrome": "أحادي اللون"
+  },
+  "Move to next section": {
+    "Move to next section": "الانتقال إلى القسم التالي"
+  },
+  "Move to previous section": {
+    "Move to previous section": "الانتقال إلى القسم السابق"
+  },
+  "Mute": {
+    "Mute": "كتم الصوت"
+  },
+  "Mute or unmute": {
+    "Mute or unmute": "كتم الصوت أو إلغاء كتمه"
+  },
+  "Muted": {
+    "Muted": "الصوت مكتوم"
+  },
+  "Name": {
+    "Name": "الاسم"
+  },
+  "Next in playlist": {
+    "Next in playlist": "التالي في قائمة التشغيل"
+  },
+  "No results": {
+    "No results": "لا توجد نتائج"
+  },
+  "OSD position": {
+    "OSD position": "موضع العرض على الشاشة"
+  },
+  "Off": {
+    "Off": "إيقاف"
+  },
+  "Offline": {
+    "Offline": "غير متصل"
+  },
+  "On-screen display": {
+    "On-screen display": "العرض على الشاشة"
+  },
+  "Open Media": {
+    "Open Media": "فتح الوسائط"
+  },
+  "Open file": {
+    "Open file": "فتح ملف"
+  },
+  "Open highlighted section": {
+    "Open highlighted section": "فتح القسم المحدد"
+  },
+  "Opening files while playing": {
+    "Opening files while playing": "فتح الملفات أثناء التشغيل"
+  },
+  "Orange": {
+    "Orange": "برتقالي"
+  },
+  "Original": {
+    "Original": "الأصلية"
+  },
+  "Path": {
+    "Path": "المسار"
+  },
+  "Pause": {
+    "Pause": "إيقاف مؤقت"
+  },
+  "Pink": {
+    "Pink": "وردي"
+  },
+  "Pixel aspect ratio": {
+    "Pixel aspect ratio": "نسبة عرض البكسل إلى ارتفاعه"
+  },
+  "Pixel format": {
+    "Pixel format": "تنسيق البكسل"
+  },
+  "Play": {
+    "Play": "تشغيل"
+  },
+  "Play or pause": {
+    "Play or pause": "التشغيل أو الإيقاف المؤقت"
+  },
+  "Playback": {
+    "Playback": "التشغيل"
+  },
+  "Playback options": {
+    "Playback options": "خيارات التشغيل"
+  },
+  "Playlist": {
+    "Playlist": "قائمة التشغيل"
+  },
+  "Playlist (%1)": {
+    "Playlist (%1)": "قائمة التشغيل (%1)"
+  },
+  "Position": {
+    "Position": "الموضع"
+  },
+  "Previous in playlist": {
+    "Previous in playlist": "السابق في قائمة التشغيل"
+  },
+  "Profile": {
+    "Profile": "الملف التعريفي"
+  },
+  "Purple": {
+    "Purple": "بنفسجي"
+  },
+  "Quit": {
+    "Quit": "إنهاء"
+  },
+  "Red": {
+    "Red": "أحمر"
+  },
+  "Remember volume": {
+    "Remember volume": "تذكر مستوى الصوت"
+  },
+  "Remove from playlist": {
+    "Remove from playlist": "إزالة من قائمة التشغيل"
+  },
+  "Replace playlist": {
+    "Replace playlist": "استبدال قائمة التشغيل"
+  },
+  "Resize window to video": {
+    "Resize window to video": "تغيير حجم النافذة ليناسب الفيديو"
+  },
+  "Resolution": {
+    "Resolution": "الدقة"
+  },
+  "Restore the last volume when the player starts.": {
+    "Restore the last volume when the player starts.": "استعادة آخر مستوى للصوت عند فتح المشغل."
+  },
+  "Rotation": {
+    "Rotation": "التدوير"
+  },
+  "Sample format": {
+    "Sample format": "تنسيق العينة"
+  },
+  "Sample rate": {
+    "Sample rate": "معدل أخذ العينات"
+  },
+  "Screenshot saved to %1": {
+    "Screenshot saved to %1": "تم حفظ لقطة الشاشة في %1"
+  },
+  "Search results": {
+    "Search results": "نتائج البحث"
+  },
+  "Search settings": {
+    "Search settings": "البحث في الإعدادات"
+  },
+  "Seconds to skip with the left and right arrow keys.": {
+    "Seconds to skip with the left and right arrow keys.": "عدد الثواني التي يتخطاها مفتاحا الأسهم الأيسر والأيمن."
+  },
+  "Seek backward": {
+    "Seek backward": "الرجوع إلى الخلف"
+  },
+  "Seek backward one minute": {
+    "Seek backward one minute": "الرجوع إلى الخلف دقيقة واحدة"
+  },
+  "Seek backward one second": {
+    "Seek backward one second": "الرجوع إلى الخلف ثانية واحدة"
+  },
+  "Seek forward": {
+    "Seek forward": "التقدم إلى الأمام"
+  },
+  "Seek forward one minute": {
+    "Seek forward one minute": "التقدم إلى الأمام دقيقة واحدة"
+  },
+  "Seek forward one second": {
+    "Seek forward one second": "التقدم إلى الأمام ثانية واحدة"
+  },
+  "Seek step": {
+    "Seek step": "خطوة الانتقال الزمني"
+  },
+  "Select the first subtitle track when a file starts playing.": {
+    "Select the first subtitle track when a file starts playing.": "تحديد أول مسار ترجمة عند بدء تشغيل ملف."
+  },
+  "Settings": {
+    "Settings": "الإعدادات"
+  },
+  "Shortcut reference": {
+    "Shortcut reference": "مرجع الاختصارات"
+  },
+  "Show brief playback feedback messages over the video.": {
+    "Show brief playback feedback messages over the video.": "عرض رسائل قصيرة عن حالة التشغيل فوق الفيديو."
+  },
+  "Show or hide playlist": {
+    "Show or hide playlist": "إظهار قائمة التشغيل أو إخفاؤها"
+  },
+  "Show or hide subtitles": {
+    "Show or hide subtitles": "إظهار الترجمات أو إخفائها"
+  },
+  "Show subtitles automatically": {
+    "Show subtitles automatically": "إظهار الترجمات تلقائيًا"
+  },
+  "Shuffle": {
+    "Shuffle": "تشغيل عشوائي"
+  },
+  "Shuffle off": {
+    "Shuffle off": "التشغيل العشوائي متوقف"
+  },
+  "Shuffle on": {
+    "Shuffle on": "التشغيل العشوائي مفعّل"
+  },
+  "Size": {
+    "Size": "الحجم"
+  },
+  "Socket": {
+    "Socket": "المقبس"
+  },
+  "Speed": {
+    "Speed": "السرعة"
+  },
+  "Speed %1×": {
+    "Speed %1×": "السرعة %1×"
+  },
+  "Status": {
+    "Status": "الحالة"
+  },
+  "Step backward one frame": {
+    "Step backward one frame": "الرجوع إلى الخلف إطارًا واحدًا"
+  },
+  "Step forward one frame": {
+    "Step forward one frame": "التقدم إلى الأمام إطارًا واحدًا"
+  },
+  "Stopped": {
+    "Stopped": "تم الإيقاف"
+  },
+  "Stretch": {
+    "Stretch": "تمديد"
+  },
+  "Subtitle %1": {
+    "Subtitle %1": "مسار الترجمة %1"
+  },
+  "Subtitle font size": {
+    "Subtitle font size": "حجم خط الترجمة"
+  },
+  "Subtitle position": {
+    "Subtitle position": "موضع الترجمة"
+  },
+  "Subtitles": {
+    "Subtitles": "الترجمات"
+  },
+  "Subtitles off": {
+    "Subtitles off": "الترجمات غير مفعّلة"
+  },
+  "Subtitles unavailable": {
+    "Subtitles unavailable": "الترجمات غير متاحة"
+  },
+  "Subtitles: %1": {
+    "Subtitles: %1": "الترجمة: %1"
+  },
+  "System": {
+    "System": "النظام"
+  },
+  "System default": {
+    "System default": "افتراضي النظام"
+  },
+  "Text size and position": {
+    "Text size and position": "حجم النص وموضعه"
+  },
+  "Text size of the subtitle overlay.": {
+    "Text size of the subtitle overlay.": "حجم نص الترجمة المعروضة."
+  },
+  "Theme": {
+    "Theme": "السمة"
+  },
+  "Theme and on-screen display": {
+    "Theme and on-screen display": "السمة والعرض على الشاشة"
+  },
+  "Title": {
+    "Title": "العنوان"
+  },
+  "Top": {
+    "Top": "أعلى"
+  },
+  "Tracks": {
+    "Tracks": "المسارات"
+  },
+  "Unmute": {
+    "Unmute": "إلغاء كتم الصوت"
+  },
+  "Version": {
+    "Version": "الإصدار"
+  },
+  "Version and links": {
+    "Version and links": "الإصدار والروابط"
+  },
+  "Video": {
+    "Video": "الفيديو"
+  },
+  "Video %1": {
+    "Video %1": "مسار الفيديو %1"
+  },
+  "Volume %1%": {
+    "Volume %1%": "مستوى الصوت %1%"
+  },
+  "Volume change per scroll step.": {
+    "Volume change per scroll step.": "مقدار تغيير مستوى الصوت في كل خطوة تمرير."
+  },
+  "Volume step": {
+    "Volume step": "خطوة مستوى الصوت"
+  },
+  "Volume, seeking, and opening files": {
+    "Volume, seeking, and opening files": "مستوى الصوت والانتقال وفتح الملفات"
+  },
+  "What happens when you open new files while something is already playing.": {
+    "What happens when you open new files while something is already playing.": "ما يحدث عند فتح ملفات جديدة أثناء تشغيل محتوى آخر."
+  },
+  "Where on-screen messages appear.": {
+    "Where on-screen messages appear.": "موضع ظهور الرسائل على الشاشة."
+  },
+  "Window": {
+    "Window": "النافذة"
+  },
+  "aspect ratio fit size dimensions": {
+    "aspect ratio fit size dimensions": "نسبة عرض ارتفاع ملاءمة حجم أبعاد"
+  },
+  "audio level restore startup": {
+    "audio level restore startup": "صوت مستوى استعادة بدء تشغيل"
+  },
+  "audio scroll wheel increment percent": {
+    "audio scroll wheel increment percent": "صوت عجلة تمرير زيادة نسبة مئوية"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "خدمة خلفية متصل غير متصل مقبس"
+  },
+  "daemon path unix": {
+    "daemon path unix": "خدمة خلفية مسار unix يونكس"
+  },
+  "daemon protocol": {
+    "daemon protocol": "خدمة خلفية بروتوكول"
+  },
+  "daemon release build": {
+    "daemon release build": "خدمة خلفية إصدار بناء"
+  },
+  "dark light color scheme mode": {
+    "dark light color scheme mode": "داكن فاتح لون ألوان سمة نمط"
+  },
+  "default": {
+    "default": "افتراضي"
+  },
+  "external": {
+    "external": "خارجي"
+  },
+  "fade interface overlay buttons mouse": {
+    "fade interface overlay buttons mouse": "إخفاء تلاشي واجهة طبقة أزرار فأرة"
+  },
+  "fade timeout seconds overlay disappear autohide": {
+    "fade timeout seconds overlay disappear autohide": "تلاشي مهلة ثواني طبقة اختفاء إخفاء تلقائي"
+  },
+  "forced": {
+    "forced": "إجباري"
+  },
+  "hearing impaired": {
+    "hearing impaired": "لضعاف السمع"
+  },
+  "keyboard shortcut hotkey key binding": {
+    "keyboard shortcut hotkey key binding": "لوحة مفاتيح اختصار زر مفاتيح ربط"
+  },
+  "locale translation interface": {
+    "locale translation interface": "لغة ترجمة واجهة إقليمية"
+  },
+  "osd overlay messages volume feedback": {
+    "osd overlay messages volume feedback": "عرض شاشة طبقة رسائل صوت استجابة"
+  },
+  "osd top bottom overlay placement": {
+    "osd top bottom overlay placement": "عرض شاشة أعلى أسفل طبقة موضع"
+  },
+  "playlist queue append replace double click file manager": {
+    "playlist queue append replace double click file manager": "قائمة تشغيل طابور إضافة استبدال نقرة مزدوجة ملفات مدير"
+  },
+  "skip jump arrow keys seconds rewind forward": {
+    "skip jump arrow keys seconds rewind forward": "تخطي قفز أسهم مفاتيح ثواني ترجيع تقديم"
+  },
+  "source code repository issues": {
+    "source code repository issues": "مصدر شيفرة مستودع مشكلات"
+  },
+  "subtitles automatic first track captions enable": {
+    "subtitles automatic first track captions enable": "ترجمة ترجمات تلقائي أول مسار تعليق تفعيل"
+  },
+  "subtitles bottom margin vertical offset captions": {
+    "subtitles bottom margin vertical offset captions": "ترجمة ترجمات أسفل هامش عمودي إزاحة نص"
+  },
+  "subtitles text size captions scale": {
+    "subtitles text size captions scale": "ترجمة ترجمات نص حجم تكبير مقياس"
+  },
+  "visually impaired": {
+    "visually impaired": "لضعاف البصر"
+  }
+}

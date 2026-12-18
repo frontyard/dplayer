@@ -16,8 +16,13 @@ DMenu {
     function openAbove(anchor) {
         parent = anchor;
         const anchorX = anchor.mapToItem(null, 0, 0).x;
-        const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
-        x = fitsRight ? 0 : anchor.width - width;
+        if (I18n.isRtl) {
+            const fitsLeft = anchorX + anchor.width - width >= Style.menuScreenMargin;
+            x = fitsLeft ? anchor.width - width : 0;
+        } else {
+            const fitsRight = anchorX + width + Style.menuScreenMargin <= anchor.Window.width;
+            x = fitsRight ? 0 : anchor.width - width;
+        }
         y = Qt.binding(() => -height - 8);
         open();
     }
