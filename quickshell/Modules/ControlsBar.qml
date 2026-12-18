@@ -28,7 +28,9 @@ Rectangle {
     readonly property string fullTimeText: positionText + " / " + durationText
     readonly property string speedText: player.speed !== 1 ? I18n.tr("%1×", "playback speed").arg(player.speed.toFixed(2)) : ""
     readonly property real actionWidth: openButton.implicitWidth
-    readonly property real transportWidth: Style.buttonHeightXS * 4 + playButton.implicitWidth + controlSpacing * 4
+    readonly property bool playlistNavigable: player.playlistCount > 1
+    readonly property int transportSmallButtons: playlistNavigable ? 4 : 2
+    readonly property real transportWidth: Style.buttonHeightXS * transportSmallButtons + playButton.implicitWidth + controlSpacing * transportSmallButtons
     readonly property real fullTimeWidth: Math.ceil(fullTimeMeasure.implicitWidth)
     readonly property real shortTimeWidth: Math.ceil(shortTimeMeasure.implicitWidth)
     readonly property real speedWidth: Math.ceil(speedMeasure.implicitWidth)
@@ -103,6 +105,7 @@ Rectangle {
     onTightChanged: queueControlsLayout()
     onSmallChanged: queueControlsLayout()
     onMicroChanged: queueControlsLayout()
+    onPlaylistNavigableChanged: queueControlsLayout()
     onAudioPickableChanged: queueControlsLayout()
     onSubsPickableChanged: queueControlsLayout()
     onActionWidthChanged: queueControlsLayout()
@@ -270,6 +273,7 @@ Rectangle {
                 BarButton {
                     iconName: "skip_previous"
                     tooltipText: I18n.tr("Previous in playlist", "controls bar tooltip")
+                    visible: bar.playlistNavigable
                     enabled: player.playlistPos > 0
                     variant: "tonal"
                     buttonSize: Style.buttonHeightXS
@@ -309,6 +313,7 @@ Rectangle {
                 BarButton {
                     iconName: "skip_next"
                     tooltipText: I18n.tr("Next in playlist", "controls bar tooltip")
+                    visible: bar.playlistNavigable
                     enabled: player.playlistPos < player.playlistCount - 1 || player.loopPlaylist === "inf"
                     variant: "tonal"
                     buttonSize: Style.buttonHeightXS

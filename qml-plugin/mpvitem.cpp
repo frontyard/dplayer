@@ -289,7 +289,7 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     observe("hwdec-current", MPV_FORMAT_STRING);
 
     connect(this, &MpvItem::renderUpdateRequested, this, [this] { update(); });
-    connect(this, &MpvItem::eventUpdateRequested, this, &MpvItem::dispatchMpvEvents);
+    connect(this, &MpvItem::eventUpdateRequested, this, &MpvItem::dispatchMpvEvents, Qt::QueuedConnection);
     connect(this, &MpvItem::renderContextReady, this, [this] {
         const QList<PendingOpen> pending = m_pendingOpens;
         m_pendingOpens.clear();
@@ -303,10 +303,11 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     });
 
     // mpv invokes the wakeup callback on the empty->non-empty event-queue
-    // transition only, so the queue must be drained to re-arm it. Connecting
-    // first and draining once also covers wakeups delivered before this point.
+    // transition only, so the queue must be drained to re-arm it. It can invoke
+    // the callback synchronously with mpv's lock held; every drain stays queued
+    // so dispatch never reenters mpv from inside the callback.
     mpv_set_wakeup_callback(m_mpv, wakeupCallback, this);
-    dispatchMpvEvents();
+    emit eventUpdateRequested();
 
     m_ready = true;
     emit readyChanged();

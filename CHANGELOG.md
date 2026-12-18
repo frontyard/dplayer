@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Playlist previous/next buttons now appear only when the playlist contains
+  more than one entry; the control bar no longer reserves their space in its
+  responsive width tiers for a single-entry or empty playlist
 - The audio track and subtitle buttons are now hidden instead of disabled
   when they have no use: the audio button only appears with more than one
   audio track, the subtitle button only when subtitles exist. Their
@@ -24,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The seek bar no longer sits away from zero when the player opens without
   a video: it now syncs once at startup instead of waiting for the first
   position/duration change, which never arrives in the idle player
+- Cold starts no longer intermittently deadlock inside mpv initialization:
+  libmpv can invoke its wakeup callback synchronously while holding its lock,
+  so event draining is now always queued instead of reentering mpv from the
+  callback
 
 ## [0.8.0] - 2026-12-18
 
