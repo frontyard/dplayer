@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QMutex>
 #include <QQuickFramebufferObject>
+#include <QSet>
 #include <QVariant>
 #include <QVariantMap>
 
@@ -176,6 +177,13 @@ private:
     void observe(const char *name, mpv_format format);
     void handlePropertyChange(const mpv_event_property *prop);
     bool loadOption(const char *name, const char *value);
+    void playlistStep(int direction);
+    qint64 playlistEntryId(qint64 index) const;
+    qint64 playlistEntryIndex(qint64 id) const;
+    bool playlistEntryFailed(qint64 index) const;
+    qint64 playlistStepIndex(qint64 pos, int direction) const;
+    qint64 playlistStepTarget(qint64 pos, int direction) const;
+    void continuePlaylistPrev(qint64 failedId);
 
     mpv_handle *m_mpv = nullptr;
     // The render context lives on the item (not the renderer) so ~MpvItem can
@@ -208,6 +216,8 @@ private:
     qint64 m_playlistCount = 0;
     qint64 m_playlistPos = -1;
     QVariantList m_playlist;
+    QSet<qint64> m_failedPlaylistEntries;
+    qint64 m_pendingPlaylistPrevEntryId = -1;
     QVariantList m_trackList;
     QVariantMap m_metadata;
     QVariantMap m_videoParams;

@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Playlist previous/next navigation now skips entries mpv reports as having
+  no playable audio or video data; stepping backward onto such an entry no
+  longer immediately ejects playback forward again
 - The seek bar no longer sits away from zero when the player opens without
   a video: it now syncs once at startup instead of waiting for the first
   position/duration change, which never arrives in the idle player

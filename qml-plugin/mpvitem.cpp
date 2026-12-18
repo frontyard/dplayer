@@ -369,6 +369,17 @@ void MpvItem::dispatchMpvEvents() {
             const auto *ef = static_cast<mpv_event_end_file *>(event->data);
             QString reason = QStringLiteral("unknown");
             if (ef) {
+                const bool nothingToPlay = ef->error == MPV_ERROR_NOTHING_TO_PLAY && ef->playlist_entry_id > 0;
+                if (nothingToPlay)
+                    m_failedPlaylistEntries.insert(ef->playlist_entry_id);
+                else if (ef->error == MPV_ERROR_SUCCESS && ef->playlist_entry_id > 0)
+                    m_failedPlaylistEntries.remove(ef->playlist_entry_id);
+                if (ef->playlist_entry_id == m_pendingPlaylistPrevEntryId) {
+                    if (nothingToPlay)
+                        continuePlaylistPrev(ef->playlist_entry_id);
+                    else
+                        m_pendingPlaylistPrevEntryId = -1;
+                }
                 switch (ef->reason) {
                 case MPV_END_FILE_REASON_EOF: reason = QStringLiteral("eof"); break;
                 case MPV_END_FILE_REASON_STOP: reason = QStringLiteral("stop"); break;
@@ -416,7 +427,16 @@ void MpvItem::handlePropertyChange(const mpv_event_property *prop) {
     if (prop->format == MPV_FORMAT_NODE && prop->data) {
         const QVariant value = nodeToVariant(static_cast<const mpv_node *>(prop->data));
         if (name == QLatin1String("playlist")) {
-            updateMember(m_playlist, value.toList(), this, &MpvItem::playlistChanged);
+            const QVariantList entries = value.toList();
+            updateMember(m_playlist, entries, this, &MpvItem::playlistChanged);
+            QSet<qint64> entryIds;
+            for (const QVariant &entry : entries)
+                entryIds.insert(entry.toMap().value(QStringLiteral("id")).toLongLong());
+            const QSet<qint64> failed = m_failedPlaylistEntries;
+            for (qint64 id : failed) {
+                if (!entryIds.contains(id))
+                    m_failedPlaylistEntries.remove(id);
+            }
         } else if (name == QLatin1String("track-list")) {
             const QVariantList tracks = value.toList();
             updateMember(m_trackList, tracks, this, &MpvItem::trackListChanged);
@@ -539,6 +559,7 @@ QVariant MpvItem::getMpvProperty(const QString &name) const {
 }
 
 void MpvItem::open(const QString &url) {
+    m_pendingPlaylistPrevEntryId = -1;
     if (!m_ctxReady.load() || m_openQueueActive) {
         m_openQueueActive = true;
         m_pendingOpens.append({url, false});
@@ -562,11 +583,103 @@ void MpvItem::seekAbsolute(double seconds) { command({QStringLiteral("seek"), se
 void MpvItem::seekPercent(double percent) { command({QStringLiteral("seek"), percent, QStringLiteral("absolute-percent")}); }
 void MpvItem::frameStep() { command({QStringLiteral("frame-step")}); }
 void MpvItem::frameBackStep() { command({QStringLiteral("frame-back-step")}); }
-void MpvItem::playlistNext() { command({QStringLiteral("playlist-next")}); }
-void MpvItem::playlistPrev() { command({QStringLiteral("playlist-prev")}); }
-void MpvItem::playlistPlayIndex(qint64 index) { setMpvProperty(QStringLiteral("playlist-pos"), index); }
+
+qint64 MpvItem::playlistEntryId(qint64 index) const {
+    if (index < 0 || index >= m_playlist.size())
+        return -1;
+    return m_playlist.at(index).toMap().value(QStringLiteral("id")).toLongLong();
+}
+
+qint64 MpvItem::playlistEntryIndex(qint64 id) const {
+    for (qint64 index = 0; index < m_playlist.size(); ++index) {
+        if (playlistEntryId(index) == id)
+            return index;
+    }
+    return -1;
+}
+
+bool MpvItem::playlistEntryFailed(qint64 index) const {
+    const qint64 id = playlistEntryId(index);
+    return id > 0 && m_failedPlaylistEntries.contains(id);
+}
+
+qint64 MpvItem::playlistStepIndex(qint64 pos, int direction) const {
+    const qint64 count = m_playlist.size();
+    if (pos < 0 || count <= 0)
+        return -1;
+    qint64 index = pos + direction;
+    if (m_loopPlaylist == QLatin1String("inf")) {
+        index %= count;
+        if (index < 0)
+            index += count;
+        return index;
+    }
+    return index >= 0 && index < count ? index : -1;
+}
+
+qint64 MpvItem::playlistStepTarget(qint64 pos, int direction) const {
+    qint64 index = pos;
+    for (qint64 step = 1; step < m_playlist.size(); ++step) {
+        index = playlistStepIndex(index, direction);
+        if (index < 0 || index == pos)
+            return -1;
+        if (!playlistEntryFailed(index))
+            return index;
+    }
+    return -1;
+}
+
+void MpvItem::continuePlaylistPrev(qint64 failedId) {
+    m_pendingPlaylistPrevEntryId = -1;
+    const qint64 failedIndex = playlistEntryIndex(failedId);
+    if (failedIndex < 0)
+        return;
+    const qint64 target = playlistStepTarget(failedIndex, -1);
+    if (target < 0)
+        return;
+    const qint64 targetId = playlistEntryId(target);
+    if (targetId < 0)
+        return;
+    m_pendingPlaylistPrevEntryId = targetId;
+    command({QStringLiteral("playlist-play-index"), target});
+}
+
+void MpvItem::playlistStep(int direction) {
+    bool posOk = false;
+    const qint64 directPos = getMpvProperty(QStringLiteral("playlist-pos")).toLongLong(&posOk);
+    const qint64 pos = posOk ? directPos : m_playlistPos;
+    const qint64 first = playlistStepIndex(pos, direction);
+    const qint64 target = playlistStepTarget(pos, direction);
+
+    if (target >= 0) {
+        m_pendingPlaylistPrevEntryId = direction < 0 ? playlistEntryId(target) : -1;
+        if (target != first) {
+            command({QStringLiteral("playlist-play-index"), target});
+        } else {
+            command({direction > 0 ? QStringLiteral("playlist-next") : QStringLiteral("playlist-prev")});
+        }
+        return;
+    }
+
+    m_pendingPlaylistPrevEntryId = -1;
+    // Every entry in this direction failed: stay where we are instead of
+    // bouncing back here through the next broken entry.
+    if (first >= 0 && m_playlist.size() > 1)
+        return;
+    command({direction > 0 ? QStringLiteral("playlist-next") : QStringLiteral("playlist-prev")});
+}
+
+void MpvItem::playlistNext() { playlistStep(1); }
+void MpvItem::playlistPrev() { playlistStep(-1); }
+void MpvItem::playlistPlayIndex(qint64 index) {
+    m_pendingPlaylistPrevEntryId = -1;
+    setMpvProperty(QStringLiteral("playlist-pos"), index);
+}
 void MpvItem::playlistRemove(qint64 index) { command({QStringLiteral("playlist-remove"), index}); }
-void MpvItem::playlistClear() { command({QStringLiteral("playlist-clear")}); }
+void MpvItem::playlistClear() {
+    m_pendingPlaylistPrevEntryId = -1;
+    command({QStringLiteral("playlist-clear")});
+}
 void MpvItem::playlistMove(qint64 from, qint64 to) { command({QStringLiteral("playlist-move"), from, to}); }
 void MpvItem::cycleAudio() { command({QStringLiteral("cycle"), QStringLiteral("aid")}); }
 void MpvItem::cycleSubtitle() { command({QStringLiteral("cycle"), QStringLiteral("sid")}); }
