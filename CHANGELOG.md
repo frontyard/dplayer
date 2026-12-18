@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- App volume is now mpv's internal softvol (`volume`) instead of the
+  pipewire stream volume (`ao-volume`): the player no longer writes the
+  system mixer's per-app stream volume, and mixer-side changes no longer
+  move the in-app slider. `rememberVolume` now restores only the app's own
+  gain
 - The bundled Quickshell runtime is now `libdux-qt-runtime.so.0`, built from
   `dux-qt-runtime` v0.4.85 (the renamed `dux-qt-base` project). The upgrade
   picks up render-control fixes for stray-item startup crashes, hidden-window

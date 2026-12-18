@@ -254,7 +254,7 @@ FloatingWindow {
 
         function showVolumeOsd(level) {
             if (typeof level !== "number" || !isFinite(level))
-                level = mpvNumber("ao-volume", volume);
+                level = mpvNumber("volume", volume);
             window.showOsd(I18n.tr("Volume %1%", "osd volume level").arg(Math.round(level)));
         }
 
@@ -470,7 +470,7 @@ FloatingWindow {
         }
 
         function currentVolume() {
-            return mpvNumber("ao-volume", volume);
+            return mpvNumber("volume", volume);
         }
 
         function setVolume(volume, feedback) {

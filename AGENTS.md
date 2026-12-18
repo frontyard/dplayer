@@ -57,9 +57,9 @@ the QML engine through `QML2_IMPORT_PATH`. Hardware decoding via
 `hwdec=auto-safe`, override with `DVIDEO_HWDEC`.
 
 mpv specifics learned the hard way:
-- Volume must go through the `ao-volume` property, not `volume` — only
-  `ao-volume` propagates to the pipewire stream volume so the system mixer
-  stays in sync
+- Volume goes through mpv's internal `volume` softvol, not `ao-volume` —
+  the app never writes the pipewire stream volume, so the in-app slider
+  stays independent of the system mixer (and vice versa)
 - Track-list `id` fields are mpv's native stream ids, not contiguous
   per-type indexes. UI subtitle entry `id` is the menu ordinal across all
   subtitle tracks. The ffmpeg `-map 0:s:N` index the daemon's subs.cues

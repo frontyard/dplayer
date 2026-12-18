@@ -8,7 +8,6 @@
 #include <QOpenGLContext>
 #include <QOpenGLFramebufferObject>
 #include <QQuickWindow>
-#include <QTimer>
 #include <QDebug>
 
 namespace {
@@ -233,10 +232,8 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     // overrides (e.g. "no", "vaapi-copy").
     const QByteArray hwdecEnv = qgetenv("DVIDEO_HWDEC");
     loadOption("hwdec", hwdecEnv.isEmpty() ? "auto" : hwdecEnv.constData());
-    // pulse AO: stream volume is exposed via pipewire-pulse, so mixer-side
-    // changes propagate to ao-volume and back (native pipewire AO reports a
-    // linear curve that mismatches the mixer's cubic scale). DVIDEO_AO
-    // overrides (e.g. "pipewire").
+    // Volume rides mpv's internal softvol, so the AO is just the output
+    // path. DVIDEO_AO overrides (e.g. "pipewire").
     const QByteArray aoEnv = qgetenv("DVIDEO_AO");
     loadOption("ao", aoEnv.isEmpty() ? "pulse" : aoEnv.constData());
     loadOption("config", "no");
@@ -267,7 +264,7 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     observe("time-pos", MPV_FORMAT_DOUBLE);
     observe("duration", MPV_FORMAT_DOUBLE);
     observe("pause", MPV_FORMAT_FLAG);
-    observe("ao-volume", MPV_FORMAT_DOUBLE);
+    observe("volume", MPV_FORMAT_DOUBLE);
     observe("mute", MPV_FORMAT_FLAG);
     observe("speed", MPV_FORMAT_DOUBLE);
     observe("media-title", MPV_FORMAT_STRING);
@@ -310,20 +307,6 @@ MpvItem::MpvItem(QQuickItem *parent) : QQuickFramebufferObject(parent) {
     // first and draining once also covers wakeups delivered before this point.
     mpv_set_wakeup_callback(m_mpv, wakeupCallback, this);
     dispatchMpvEvents();
-
-    // ao-volume never emits property-change events when the mixer changes the
-    // stream volume externally — poll it so system->app volume sync works.
-    auto *volPoll = new QTimer(this);
-    volPoll->setInterval(500);
-    connect(volPoll, &QTimer::timeout, this, [this] {
-        double v = 0;
-        if (m_mpv && mpv_get_property(m_mpv, "ao-volume", MPV_FORMAT_DOUBLE, &v) >= 0
-                && v != m_volume) {
-            m_volume = v;
-            emit volumeChanged();
-        }
-    });
-    volPoll->start();
 
     m_ready = true;
     emit readyChanged();
@@ -461,7 +444,7 @@ void MpvItem::handlePropertyChange(const mpv_event_property *prop) {
             updateMember(m_position, v, this, &MpvItem::positionChanged);
         else if (name == QLatin1String("duration"))
             updateMember(m_duration, v, this, &MpvItem::durationChanged);
-        else if (name == QLatin1String("ao-volume"))
+        else if (name == QLatin1String("volume"))
             updateMember(m_volume, v, this, &MpvItem::volumeChanged);
         else if (name == QLatin1String("speed"))
             updateMember(m_speed, v, this, &MpvItem::speedChanged);
@@ -589,9 +572,10 @@ void MpvItem::cycleSubtitle() { command({QStringLiteral("cycle"), QStringLiteral
 void MpvItem::cycleSubVisibility() { command({QStringLiteral("cycle"), QStringLiteral("sub-visibility")}); }
 void MpvItem::setAudioId(int id) { setMpvProperty(QStringLiteral("aid"), id); }
 void MpvItem::setSubtitleId(int id) { setMpvProperty(QStringLiteral("sid"), id); }
-// ao-volume is the mixer (stream) volume; mpv's "volume" is an internal
-// softvol that does not propagate to the system mixer under ao=pulse.
-void MpvItem::setVolume(double volume) { setMpvProperty(QStringLiteral("ao-volume"), volume); }
+// "volume" is mpv's internal softvol: it scales the decoded audio without
+// touching the mixer's per-stream volume (ao-volume), so the two stay
+// independent.
+void MpvItem::setVolume(double volume) { setMpvProperty(QStringLiteral("volume"), volume); }
 void MpvItem::setMuted(bool muted) { setMpvProperty(QStringLiteral("mute"), muted); }
 void MpvItem::setPaused(bool paused) { setMpvProperty(QStringLiteral("pause"), paused); }
 void MpvItem::setSpeed(double speed) { setMpvProperty(QStringLiteral("speed"), speed); }
