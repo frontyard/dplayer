@@ -80,6 +80,9 @@
   "Auto-hide controls": {
     "Auto-hide controls": "컨트롤 자동 숨기기"
   },
+  "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": {
+    "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": "재생이 시작되면 창을 동영상의 화면 비율에 자동으로 맞추고 맞춤 버튼을 활성화합니다. dvideo 창이 플로팅 상태일 때만 동작하며, 타일로 배열된 창의 크기는 창 관리자가 결정합니다."
+  },
   "Backend": {
     "Backend": "백엔드"
   },
@@ -172,6 +175,9 @@
   },
   "Empty": {
     "Empty": "비어 있음"
+  },
+  "Enable window resizing in Settings": {
+    "Enable window resizing in Settings": "설정에서 창 크기 조절 활성화"
   },
   "Encoder": {
     "Encoder": "인코더"

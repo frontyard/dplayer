@@ -7,14 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.7.3] - 2026-12-18
-
 ### Changed
 
-- Window resizing to video is now opt-in and disabled unless explicitly
-  enabled in Settings → Window. The setting controls automatic fitting and the
-  header fit button, and explains that it cannot resize tiled windows
-  controlled by the window manager
 - The bundled Quickshell runtime is now `libdux-qt-runtime.so.0`, built from
   `dux-qt-runtime` v0.4.85 (the renamed `dux-qt-base` project). The upgrade
   picks up render-control fixes for stray-item startup crashes, hidden-window
@@ -30,6 +24,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The upstream-quickshell fallback: the fork runtime is now required.
   `dvideo run --qs-child` and `DVIDEO_QS_CHILD` no longer exist — packaged
   builds ship the runtime and dev builds stage it with `make shell-runtime`
+
+### Fixed
+
+- The 0.7.3 window-resizing labels (Settings → Window description and the
+  disabled fit-button tooltip) now ship translations for all supported
+  languages instead of falling back to English
+
+## [0.7.3] - 2026-12-18
+
+### Changed
+
+- Window resizing to video is now opt-in and disabled unless explicitly
+  enabled in Settings → Window. The setting controls automatic fitting and the
+  header fit button, and explains that it cannot resize tiled windows
+  controlled by the window manager
 
 ## [0.7.2] - 2026-12-17
 

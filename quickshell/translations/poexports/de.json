@@ -80,6 +80,9 @@
   "Auto-hide controls": {
     "Auto-hide controls": "Steuerung automatisch ausblenden"
   },
+  "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": {
+    "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": "Passt das Fenster beim Start der Wiedergabe automatisch an das Seitenverhältnis des Videos an und aktiviert die Anpassen-Schaltfläche. Dies funktioniert nur, wenn das dvideo-Fenster schwebt; gekachelte Fenster werden vom Fenstermanager in der Größe bestimmt."
+  },
   "Backend": {
     "Backend": "Backend"
   },
@@ -172,6 +175,9 @@
   },
   "Empty": {
     "Empty": "Leer"
+  },
+  "Enable window resizing in Settings": {
+    "Enable window resizing in Settings": "Fenstergrößenanpassung in den Einstellungen aktivieren"
   },
   "Encoder": {
     "Encoder": "Encoder"

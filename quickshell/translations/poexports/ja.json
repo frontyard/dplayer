@@ -80,6 +80,9 @@
   "Auto-hide controls": {
     "Auto-hide controls": "コントロールを自動的に隠す"
   },
+  "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": {
+    "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": "再生開始時に動画のアスペクト比に合わせてウィンドウを自動的に調整し、調整ボタンを有効にします。dvideo ウィンドウがフローティング状態の場合のみ有効です。タイル配置されたウィンドウのサイズはウィンドウマネージャーによって決まります。"
+  },
   "Backend": {
     "Backend": "バックエンド"
   },
@@ -172,6 +175,9 @@
   },
   "Empty": {
     "Empty": "空"
+  },
+  "Enable window resizing in Settings": {
+    "Enable window resizing in Settings": "設定でウィンドウのリサイズを有効にする"
   },
   "Encoder": {
     "Encoder": "エンコーダー"

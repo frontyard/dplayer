@@ -80,6 +80,9 @@
   "Auto-hide controls": {
     "Auto-hide controls": "自动隐藏控制栏"
   },
+  "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": {
+    "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.": "开始播放时自动将窗口调整为视频的宽高比，并启用适应按钮。仅当 dvideo 窗口处于浮动状态时有效；平铺窗口的尺寸由窗口管理器决定。"
+  },
   "Backend": {
     "Backend": "后端"
   },
@@ -172,6 +175,9 @@
   },
   "Empty": {
     "Empty": "空"
+  },
+  "Enable window resizing in Settings": {
+    "Enable window resizing in Settings": "在设置中启用窗口大小调整"
   },
   "Encoder": {
     "Encoder": "编码器"
