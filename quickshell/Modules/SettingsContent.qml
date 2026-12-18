@@ -251,13 +251,13 @@ Item {
                 title: I18n.tr("Window", "settings window card title")
 
                 DQS.SettingsToggleRow {
-                    settingKey: "autoFitWindow"
+                    settingKey: "resizeWindowToVideo"
                     iconName: "fit_screen"
                     text: I18n.tr("Resize window to video", "settings autofit row")
                     keywords: I18n.tr("aspect ratio fit size dimensions", "settings search keywords, space separated, add synonyms in your language")
-                    description: I18n.tr("Fit the window to the video's aspect ratio when playback starts.", "settings autofit description")
-                    checked: SettingsData.autoFitWindow
-                    onToggled: checked => SettingsData.autoFitWindow = checked
+                    description: I18n.tr("Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.", "settings autofit description")
+                    checked: SettingsData.resizeWindowToVideo
+                    onToggled: checked => SettingsData.resizeWindowToVideo = checked
                 }
 
                 DQS.SettingsToggleRow {

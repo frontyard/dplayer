@@ -196,6 +196,13 @@
     "comment": ""
   },
   {
+    "term": "Automatically fit the window to the video's aspect ratio when playback starts and enable the fit button. This only works when the dvideo window is floating; tiled windows are sized by the window manager.",
+    "translation": "",
+    "context": "settings autofit description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Backend",
     "translation": "",
     "context": "about page daemon section header",
@@ -448,6 +455,13 @@
     "comment": ""
   },
   {
+    "term": "Enable window resizing in Settings",
+    "translation": "",
+    "context": "window header fit button disabled tooltip",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Encoder",
     "translation": "",
     "context": "media information metadata encoder row",
@@ -472,13 +486,6 @@
     "term": "File",
     "translation": "",
     "context": "media information file section",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Fit the window to the video's aspect ratio when playback starts.",
-    "translation": "",
-    "context": "settings autofit description",
     "reference": "",
     "comment": ""
   },

@@ -52,7 +52,7 @@ Singleton {
     property alias volumeStep: adapter.volumeStep
     property alias seekStep: adapter.seekStep
     property alias rememberVolume: adapter.rememberVolume
-    property alias autoFitWindow: adapter.autoFitWindow
+    property alias resizeWindowToVideo: adapter.resizeWindowToVideo
     property alias openBehavior: adapter.openBehavior
     property alias osdEnabled: adapter.osdEnabled
     property alias osdPosition: adapter.osdPosition
@@ -198,7 +198,7 @@ Singleton {
             property int volumeStep: 5
             property int seekStep: 5
             property bool rememberVolume: true
-            property bool autoFitWindow: true
+            property bool resizeWindowToVideo: false
             property string openBehavior: "append"
             property bool osdEnabled: true
             property string osdPosition: "top"

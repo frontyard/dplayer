@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Window resizing to video is now opt-in and disabled unless explicitly
+  enabled in Settings → Window. The setting controls automatic fitting and the
+  header fit button, and explains that it cannot resize tiled windows
+  controlled by the window manager
+
 ## [0.7.2] - 2026-12-17
 
 ### Fixed

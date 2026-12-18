@@ -23,7 +23,7 @@ var STATIC = {
     volumeStep: 5,
     seekStep: 5,
     rememberVolume: true,
-    autoFitWindow: true,
+    resizeWindowToVideo: false,
     openBehavior: "append",
     osdEnabled: true,
     osdPosition: "top",

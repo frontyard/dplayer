@@ -1175,12 +1175,12 @@ FloatingWindow {
     // folding hasVideo into the key retries automatically when mpv reports the
     // dimensions before the selected video track.
     onVideoSizeKeyChanged: {
-        if (window.videoSizeKey !== "" && SettingsData.autoFitWindow)
+        if (window.videoSizeKey !== "" && SettingsData.resizeWindowToVideo)
             window.trimWindowToVideo();
     }
 
     function fitWindowToVideo() {
-        if (!player.hasVideo || window.fullscreen)
+        if (!player.hasVideo || window.fullscreen || !SettingsData.resizeWindowToVideo)
             return;
         const w = Math.round(mpv.width);
         const h = Math.round(mpv.height);
@@ -1335,14 +1335,38 @@ FloatingWindow {
             actionBackgroundColor: Theme.overlaySurface
             onCloseRequested: window.performClose()
 
-            DActionButton {
-                iconName: "fit_screen"
-                iconSize: Theme.iconSizeSmall
-                iconColor: Theme.surfaceVariantText
-                backgroundColor: Theme.overlaySurface
-                tooltipText: I18n.tr("Fit window to video", "window header fit button tooltip")
-                enabled: player.hasVideo
-                onClicked: window.fitWindowToVideo()
+            Item {
+                id: fitButtonContainer
+                readonly property string enableResizeTooltip: I18n.tr("Enable window resizing in Settings", "window header fit button disabled tooltip")
+                width: fitButton.implicitWidth
+                height: fitButton.implicitHeight
+
+                DActionButton {
+                    id: fitButton
+                    anchors.fill: parent
+                    iconName: "fit_screen"
+                    iconSize: Theme.iconSizeSmall
+                    iconColor: Theme.surfaceVariantText
+                    backgroundColor: Theme.overlaySurface
+                    tooltipText: SettingsData.resizeWindowToVideo ? I18n.tr("Fit window to video", "window header fit button tooltip") : fitButtonContainer.enableResizeTooltip
+                    enabled: player.hasVideo && SettingsData.resizeWindowToVideo
+                    onClicked: window.fitWindowToVideo()
+                }
+
+                MouseArea {
+                    id: fitDisabledHover
+                    anchors.fill: parent
+                    enabled: !SettingsData.resizeWindowToVideo
+                    hoverEnabled: enabled
+                    acceptedButtons: Qt.NoButton
+                }
+
+                DTooltipHost {
+                    text: fitButtonContainer.enableResizeTooltip
+                    target: fitButton
+                    hoverArea: fitDisabledHover
+                    enabled: !SettingsData.resizeWindowToVideo
+                }
             }
         }
 

@@ -241,11 +241,11 @@ Player keys: `space`/`k` play-pause, `←→` seek step (`shift` ±1 s),
 `a` aspect cycle (original/16:9/4:3/2.35:1/stretch), `[`/`]` speed,
 `.` / `,` frame step forward/back, `#` cycle audio tracks, `j` cycle subtitle
 tracks, `v` subtitle visibility, `b` playlist panel, `o` open file dialog,
-`q` quit, `esc` leave fullscreen / close panels. The fit button resizes the
-window to the video aspect. Drag-and-drop a file/URL onto the window to open
-it. Closing the window (or super+q) exits the whole app — there is no hidden
-or background playback. The same keyboard reference is available in
-Settings → Keyboard.
+`q` quit, `esc` leave fullscreen / close panels. When resizing is enabled in
+Settings → Window, the fit button resizes the window to the video aspect.
+Drag-and-drop a file/URL onto the window to open it. Closing the window (or
+super+q) exits the whole app — there is no hidden or background playback.
+The same keyboard reference is available in Settings → Keyboard.
 
 ### niri
 
@@ -255,6 +255,8 @@ so client resizes are ignored and "fit to video" cannot resize them.
 `make install` drops it at `$(PREFIX)/share/dvideo/niri.kdl`. Include it from
 `config.kdl`, copy it into `windows.kdl`, or add the same rule through
 DMS Settings → Window Rules — niri live-reloads config, no restart needed.
+Window resizing is off by default; enable "Resize window to video" in
+Settings → Window when running dvideo floating.
 
 ## IPC
 
